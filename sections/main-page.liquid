@@ -1,0 +1,19 @@
+<section class="section section--tight" style="--section-bg: {{ section.settings.background }};">
+  <div class="container container--narrow">
+    {%- if section.settings.show_title -%}
+      <h1 class="h-section">{{ page.title | escape }}</h1>
+    {%- endif -%}
+    <div class="rte rte--page card-box">{{ page.content }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page content",
+  "class": "section-main-page",
+  "settings": [
+    { "type": "checkbox", "id": "show_title", "label": "Show page title", "default": true, "info": "Turn off if a Page hero section shows the title." },
+    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" }
+  ]
+}
+{% endschema %}

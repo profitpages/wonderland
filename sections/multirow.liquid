@@ -1,0 +1,94 @@
+{{ 'section-multirow.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section" style="--section-bg: {{ s.background }};">
+  <div class="container">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, copy: s.text -%}
+    <div class="multirow{% if s.alternate %} multirow--alternate{% endif %}{% if s.image_first == false %} multirow--text-first{% endif %}">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <article class="multirow__row" style="--row-bg: {{ b.color }};" {{ block.shopify_attributes }}>
+          <div class="multirow__media" style="--ratio: {{ s.image_ratio }};">
+            {%- if b.image != blank -%}
+              {{ b.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 600, 900, 1200', sizes: '(min-width: 990px) 50vw, 100vw' }}
+            {%- else -%}
+              <div class="multirow__art">{%- render 'illustration', name: b.illustration -%}</div>
+            {%- endif -%}
+            {%- if b.sticker != blank -%}<span class="multirow__sticker">{{ b.sticker | escape }}</span>{%- endif -%}
+          </div>
+          <div class="multirow__copy">
+            {%- if b.kicker != blank -%}<p class="kicker">{{ b.kicker | escape }}</p>{%- endif -%}
+            {%- if b.heading != blank -%}<h3 class="h-section multirow__title">{{ b.heading | escape }}</h3>{%- endif -%}
+            {%- if b.text != blank -%}<div class="rte multirow__text">{{ b.text }}</div>{%- endif -%}
+            {%- if b.button_label != blank -%}
+              <a class="btn btn--{{ b.button_style }}" href="{{ b.button_link | default: routes.all_products_collection_url }}">{{ b.button_label | escape }}</a>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Multirow",
+  "class": "section-multirow",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why our toys are different" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "alternate", "label": "Alternate image side on each row", "default": true },
+    { "type": "checkbox", "id": "image_first", "label": "Start with image on the left", "default": true },
+    {
+      "type": "select", "id": "image_ratio", "label": "Image shape",
+      "options": [
+        { "value": "1.33", "label": "Landscape" },
+        { "value": "1", "label": "Square" },
+        { "value": "0.8", "label": "Portrait" }
+      ],
+      "default": "1.33"
+    },
+    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "select", "id": "illustration", "label": "Illustration (when no image)",
+          "options": [
+            { "value": "blocks", "label": "Blocks" }, { "value": "rocket", "label": "Rocket" }, { "value": "bear", "label": "Bear" },
+            { "value": "ball", "label": "Ball" }, { "value": "crayons", "label": "Crayons" }, { "value": "gift", "label": "Gift" }
+          ],
+          "default": "blocks"
+        },
+        { "type": "text", "id": "sticker", "label": "Round sticker", "info": "Short, e.g. 'Eco!'" },
+        { "type": "text", "id": "kicker", "label": "Kicker" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Built to be played with" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Sturdy materials and rounded edges mean these toys survive tea parties, pirate battles and everything in between.</p>" },
+        { "type": "text", "id": "button_label", "label": "Button label" },
+        { "type": "url", "id": "button_link", "label": "Button link" },
+        {
+          "type": "select", "id": "button_style", "label": "Button color",
+          "options": [{ "value": "primary", "label": "Coral" }, { "value": "yellow", "label": "Yellow" }, { "value": "secondary", "label": "White" }],
+          "default": "secondary"
+        },
+        { "type": "color", "id": "color", "label": "Row color", "default": "#aee4f5" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Multirow",
+      "blocks": [
+        { "type": "row", "settings": { "illustration": "blocks", "sticker": "Tough!", "kicker": "Quality", "heading": "Built to be played with", "color": "#aee4f5" } },
+        { "type": "row", "settings": { "illustration": "crayons", "kicker": "Creativity", "heading": "Open-ended by design", "text": "<p>No single right answer — just endless ways to build, imagine and tell stories.</p>", "color": "#ffd84d", "button_label": "Shop creative play" } },
+        { "type": "row", "settings": { "illustration": "bear", "sticker": "Safe", "kicker": "Peace of mind", "heading": "Safety-tested, parent-approved", "text": "<p>Every toy meets strict safety standards so you can relax while they play.</p>", "color": "#c9b7f7" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

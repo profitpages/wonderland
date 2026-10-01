@@ -1,0 +1,247 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Made for little wonderers",
+        "heading": "Big adventures start here",
+        "text": "<p>Thoughtfully chosen toys that spark imaginative play for curious kids and joyful grown-ups.</p>",
+        "button_label": "Shop toys",
+        "button2_label": "Explore gift guide",
+        "background": "#aee4f5",
+        "text_color": "#183153",
+        "show_dots": true
+      }
+    },
+    "categories": {
+      "type": "category-tiles",
+      "blocks": {
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "label": "Building & STEM",
+            "illustration": "blocks",
+            "color": "#ffd84d"
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "label": "Pretend Play",
+            "illustration": "rocket",
+            "color": "#ffb8a9"
+          }
+        },
+        "tile_3": {
+          "type": "tile",
+          "settings": {
+            "label": "Plush Friends",
+            "illustration": "bear",
+            "color": "#c9b7f7"
+          }
+        },
+        "tile_4": {
+          "type": "tile",
+          "settings": {
+            "label": "Outdoor Fun",
+            "illustration": "ball",
+            "color": "#9be1c3"
+          }
+        },
+        "tile_5": {
+          "type": "tile",
+          "settings": {
+            "label": "Arts & Crafts",
+            "illustration": "crayons",
+            "color": "#aee4f5"
+          }
+        }
+      },
+      "block_order": [
+        "tile_1",
+        "tile_2",
+        "tile_3",
+        "tile_4",
+        "tile_5"
+      ],
+      "settings": {
+        "heading": "A world of play, picked for them",
+        "text": "<p>Follow their latest fascination, from tiny builders to brilliant daydreamers.</p>",
+        "columns": 5,
+        "background": "#ffffff"
+      }
+    },
+    "favorites": {
+      "type": "product-tabs",
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "label": "All toys",
+            "tint": "#d9f1fc"
+          }
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "label": "Building",
+            "tint": "#fff4d6"
+          }
+        },
+        "tab_3": {
+          "type": "tab",
+          "settings": {
+            "label": "Pretend",
+            "tint": "#ffe3dd"
+          }
+        },
+        "tab_4": {
+          "type": "tab",
+          "settings": {
+            "label": "Plush",
+            "tint": "#ece5ff"
+          }
+        },
+        "tab_5": {
+          "type": "tab",
+          "settings": {
+            "label": "Arts & crafts",
+            "tint": "#dcf5ea"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2",
+        "tab_3",
+        "tab_4",
+        "tab_5"
+      ],
+      "settings": {
+        "heading": "The toy box favorites",
+        "text": "<p>Little-loved treasures with big potential for play.</p>",
+        "limit": 8,
+        "columns": 4,
+        "show_search": true,
+        "view_all_label": "Shop all toys",
+        "background": "#fff2e4"
+      }
+    },
+    "benefits": {
+      "type": "feature-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "sparkles",
+            "title": "Play with possibility",
+            "text": "<p>Open-ended toys that leave plenty of room for wild ideas and everyday magic.</p>",
+            "color": "#aee4f5"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "heart",
+            "title": "Kid-safe, parent-approved",
+            "text": "<p>Beautifully made materials chosen with little hands and big peace of mind in mind.</p>",
+            "color": "#ffd84d"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "gift",
+            "title": "Gifting made joyful",
+            "text": "<p>Find their next favorite with thoughtful ideas for every age, stage, and celebration.</p>",
+            "color": "#c9b7f7"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "settings": {
+        "heading": "Why families love us",
+        "columns": 3,
+        "background": "#ffffff"
+      }
+    },
+    "gift": {
+      "type": "gift-banner",
+      "settings": {
+        "illustration": "gift",
+        "image_position": "left",
+        "eyebrow": "Gift giving, simplified",
+        "heading": "Find a little something wonderful",
+        "text": "<p>From first birthdays to just-because surprises, our guide makes choosing feel easy.</p>",
+        "button_label": "Browse gift ideas",
+        "color": "#c9b7f7",
+        "background": "#ffffff"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "quote_1": {
+          "type": "quote",
+          "settings": {
+            "quote": "The rainbow stacker has been part of every game this week — castle, bridge, ice cream shop, you name it.",
+            "name": "Maya R.",
+            "role": "Parent of a tiny architect",
+            "stars": 5
+          }
+        },
+        "quote_2": {
+          "type": "quote",
+          "settings": {
+            "quote": "The gift guide saved me. It felt personal, playful, and it arrived ready to make someone smile.",
+            "name": "Noah D.",
+            "role": "Uncle and expert spoiler",
+            "stars": 5
+          }
+        },
+        "quote_3": {
+          "type": "quote",
+          "settings": {
+            "quote": "Everything feels so thoughtfully selected. We always find something that grows with their imagination.",
+            "name": "Sofia K.",
+            "role": "Grandmother of three",
+            "stars": 5
+          }
+        }
+      },
+      "block_order": [
+        "quote_1",
+        "quote_2",
+        "quote_3"
+      ],
+      "settings": {
+        "heading": "Loved by little dreamers",
+        "background": "#fff8dc"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "style": "band",
+        "heading": "Stay in the loop-de-loop",
+        "text": "<p>Fresh play ideas, new toy drops, and cheerful gifting inspiration — straight to your inbox.</p>",
+        "button_label": "Join the fun",
+        "background": "#183153",
+        "card_color": "#c9b7f7"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "categories",
+    "favorites",
+    "benefits",
+    "gift",
+    "testimonials",
+    "newsletter"
+  ]
+}

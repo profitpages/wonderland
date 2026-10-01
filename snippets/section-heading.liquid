@@ -1,0 +1,20 @@
+{%- comment -%}
+  Shared heading block: kicker + title + copy (+ optional link on the right).
+  Usage: {% render 'section-heading', kicker: s.kicker, title: s.title, copy: s.copy, link_label: s.link_label, link: s.link, tag: 'h2', align: 'left' %}
+{%- endcomment -%}
+{%- assign htag = tag | default: 'h2' -%}
+{%- if kicker != blank or title != blank or copy != blank -%}
+  <div class="section-heading{% if align == 'center' %} section-heading--center{% endif %}{% if side_copy %} section-heading--split{% endif %}">
+    <div class="section-heading__main">
+      {%- if kicker != blank -%}<p class="kicker">{{ kicker | escape }}</p>{%- endif -%}
+      {%- if title != blank -%}<{{ htag }} class="h-section">{{ title | escape }}</{{ htag }}>{%- endif -%}
+      {%- if copy != blank and side_copy == blank -%}<div class="section-heading__copy rte">{{ copy }}</div>{%- endif -%}
+    </div>
+    {%- if side_copy -%}
+      <div class="section-heading__side rte">{{ copy }}</div>
+    {%- endif -%}
+    {%- if link_label != blank and link != blank -%}
+      <a class="btn btn--secondary btn--small" href="{{ link }}">{{ link_label | escape }}</a>
+    {%- endif -%}
+  </div>
+{%- endif -%}

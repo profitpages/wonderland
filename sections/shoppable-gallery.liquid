@@ -1,0 +1,77 @@
+{{ 'section-shoppable-gallery.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section" style="--section-bg: {{ s.background }};">
+  <div class="container">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, copy: s.text, link_label: s.link_label, link: s.link -%}
+    <ul class="ugc-grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="ugc-tile" style="--tilt: {% cycle '-1.5deg', '1deg', '-.5deg', '1.5deg', '-1deg' %}; --tile: {% cycle '#aee4f5', '#ffd84d', '#c9b7f7', '#9be1c3', '#ffb8a9' %};" {{ block.shopify_attributes }}>
+          <div class="ugc-tile__media">
+            {%- if b.image != blank -%}
+              {%- assign ugc_alt = b.caption | default: b.image.alt -%}
+              {{ b.image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '300, 450, 600, 700', sizes: '(min-width: 990px) 20vw, 50vw', alt: ugc_alt }}
+            {%- else -%}
+              {%- assign illos = 'blocks,bear,rocket,ball,crayons' | split: ',' -%}
+              {%- assign illo_i = forloop.index0 | modulo: 5 -%}
+              <div class="ugc-tile__art">{%- render 'illustration', name: illos[illo_i] -%}</div>
+            {%- endif -%}
+          </div>
+          {%- if b.handle != blank -%}<span class="ugc-tile__handle">{{ b.handle | escape }}</span>{%- endif -%}
+          {%- if b.product != blank -%}
+            <a class="ugc-tile__product" href="{{ b.product.url }}">
+              <span class="ugc-tile__thumb">
+                {%- if b.product.featured_media -%}{{ b.product.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+              </span>
+              <span class="ugc-tile__info">
+                <span class="ugc-tile__title">{{ b.product.title | escape }}</span>
+                <span class="ugc-tile__price">{{ b.product.price | money }}</span>
+              </span>
+              <span class="ugc-tile__go" aria-hidden="true">{% render 'icon', name: 'bag', size: 16 %}</span>
+            </a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shoppable gallery",
+  "class": "section-shoppable-gallery",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "#WonderlandAtPlay" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Spotted in the wild" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Real playrooms, real giggles. Tap a photo to shop the toy.</p>" },
+    { "type": "text", "id": "link_label", "label": "Button label", "default": "Follow us" },
+    { "type": "url", "id": "link", "label": "Button link" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "handle", "label": "Credit", "default": "@happyplayroom" },
+        { "type": "text", "id": "caption", "label": "Image description (for screen readers)" },
+        { "type": "product", "id": "product", "label": "Tagged product" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shoppable gallery",
+      "blocks": [
+        { "type": "photo", "settings": { "handle": "@maya.makes" } },
+        { "type": "photo", "settings": { "handle": "@tinyarchitects" } },
+        { "type": "photo", "settings": { "handle": "@playwithnoah" } },
+        { "type": "photo", "settings": { "handle": "@sofias.nursery" } },
+        { "type": "photo", "settings": { "handle": "@little.explorers" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

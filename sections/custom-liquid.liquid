@@ -1,0 +1,19 @@
+<div class="section" style="--section-bg: {{ section.settings.background }};{% if section.settings.no_padding %} padding: 0;{% endif %}">
+  <div class="{% if section.settings.contain %}container{% endif %}">
+    {{ section.settings.custom_liquid }}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Liquid",
+  "class": "section-custom-liquid",
+  "settings": [
+    { "type": "liquid", "id": "custom_liquid", "label": "Custom Liquid", "info": "Add app snippets or other Liquid code." },
+    { "type": "checkbox", "id": "contain", "label": "Keep within page width", "default": true },
+    { "type": "checkbox", "id": "no_padding", "label": "Remove section spacing", "default": false },
+    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" }
+  ],
+  "presets": [{ "name": "Custom Liquid" }]
+}
+{% endschema %}

@@ -1,0 +1,482 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Wonderland",
+    "theme_version": "1.0.0",
+    "theme_author": "Profit Pages",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Getting started",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "👋 Welcome to Wonderland! Five quick steps get your store looking like the demo."
+      },
+      {
+        "type": "header",
+        "content": "1. Menus"
+      },
+      {
+        "type": "paragraph",
+        "content": "Go to Online Store › Navigation › Main menu. Point your shop link to Collections (/collections) for the illustrated collections page, or to a single collection. Suggested items: Shop, New Arrivals, Best Sellers, Gift Guide, Collections. A Collections link is also added to the header automatically — see Header › Collections link."
+      },
+      {
+        "type": "header",
+        "content": "2. Collections"
+      },
+      {
+        "type": "paragraph",
+        "content": "Create collections such as Building & STEM, Pretend Play, Plush Friends, Outdoor Fun and Arts & Crafts, then pick them in the Category tiles, Product tabs and Collection cards sections."
+      },
+      {
+        "type": "header",
+        "content": "3. Age badges"
+      },
+      {
+        "type": "paragraph",
+        "content": "Settings › Custom data › Products › Add definition: name 'Age range', namespace and key custom.age_range, type Single line text (e.g. 3-5, 6+). It powers the age badge and the Shop by age / Gift finder filters."
+      },
+      {
+        "type": "header",
+        "content": "4. Filters & 'Complete the adventure'"
+      },
+      {
+        "type": "paragraph",
+        "content": "Install the free Shopify Search & Discovery app. Add filters (Availability, Price, Product type, Age range, Color) and set complementary products to fill the 'Complete the adventure' row."
+      },
+      {
+        "type": "header",
+        "content": "5. Reviews & wishlist"
+      },
+      {
+        "type": "paragraph",
+        "content": "Install a reviews app (Judge.me, Okendo, Shopify Product Reviews…) — star ratings appear automatically. Add its block to the Product reviews section. For the wishlist, create a page using the 'page.wishlist' template and select it under Theme settings › Wishlist."
+      }
+    ]
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image",
+        "info": "Leave empty to use the playful star mark + shop name."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 60,
+        "max": 260,
+        "step": 5,
+        "unit": "px",
+        "label": "Logo width",
+        "default": 150
+      },
+      {
+        "type": "select",
+        "id": "brand_mark_style",
+        "label": "Brand mark (when no logo image)",
+        "options": [
+          {
+            "value": "star",
+            "label": "Coral star tile"
+          },
+          {
+            "value": "sparkle",
+            "label": "Yellow sparkle tile"
+          },
+          {
+            "value": "face",
+            "label": "Smiley tile"
+          },
+          {
+            "value": "none",
+            "label": "None"
+          }
+        ],
+        "default": "star"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "32 × 32px .png recommended"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Core palette"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Ink (text, outlines, shadows)",
+        "default": "#183153"
+      },
+      {
+        "type": "color",
+        "id": "color_ink_soft",
+        "label": "Soft ink (secondary text)",
+        "default": "#49617e"
+      },
+      {
+        "type": "color",
+        "id": "color_cream",
+        "label": "Cream (page background)",
+        "default": "#fff9ee"
+      },
+      {
+        "type": "color",
+        "id": "color_paper",
+        "label": "Paper (cards)",
+        "default": "#fffdf8"
+      },
+      {
+        "type": "header",
+        "content": "Playful accents"
+      },
+      {
+        "type": "color",
+        "id": "color_coral",
+        "label": "Coral",
+        "default": "#ff826f"
+      },
+      {
+        "type": "color",
+        "id": "color_yellow",
+        "label": "Sunshine yellow",
+        "default": "#ffd84d"
+      },
+      {
+        "type": "color",
+        "id": "color_sky",
+        "label": "Sky blue",
+        "default": "#aee4f5"
+      },
+      {
+        "type": "color",
+        "id": "color_mint",
+        "label": "Mint",
+        "default": "#9be1c3"
+      },
+      {
+        "type": "color",
+        "id": "color_lavender",
+        "label": "Lavender",
+        "default": "#c9b7f7"
+      },
+      {
+        "type": "header",
+        "content": "Buttons"
+      },
+      {
+        "type": "color",
+        "id": "color_button_primary_text",
+        "label": "Primary (coral) button text",
+        "default": "#183153",
+        "info": "Ink passes accessibility contrast on coral. White matches the original Canva look but is harder to read."
+      },
+      {
+        "type": "color",
+        "id": "color_card_button",
+        "label": "Product card button",
+        "default": "#9be1c3"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale badge",
+        "default": "#ff826f"
+      },
+      {
+        "type": "color",
+        "id": "color_stars",
+        "label": "Rating stars",
+        "default": "#ef9b16"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "use_wonderland_fonts",
+        "label": "Use Wonderland fonts (Fredoka + Nunito)",
+        "default": true,
+        "info": "Loaded from Google Fonts. Untick to use the Shopify font pickers below instead."
+      },
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "label": "Heading font",
+        "default": "nunito_n8"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Body font",
+        "default": "nunito_n6"
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "min": 80,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "label": "Heading size",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "body_scale",
+        "min": 90,
+        "max": 120,
+        "step": 5,
+        "unit": "%",
+        "label": "Body text size",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "Shape & playfulness",
+    "settings": [
+      {
+        "type": "range",
+        "id": "radius_card",
+        "min": 0,
+        "max": 36,
+        "step": 1,
+        "unit": "px",
+        "label": "Card corner radius",
+        "default": 24
+      },
+      {
+        "type": "range",
+        "id": "radius_button",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "label": "Button corner radius",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "shadow_offset",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "unit": "px",
+        "label": "Chunky shadow depth",
+        "default": 5
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_wiggle",
+        "label": "Playful hover animations",
+        "default": true,
+        "info": "Always switched off for visitors who prefer reduced motion."
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "min": 1000,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "label": "Page width",
+        "default": 1240
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_image_ratio",
+        "label": "Image shape",
+        "options": [
+          {
+            "value": "square",
+            "label": "Square"
+          },
+          {
+            "value": "portrait",
+            "label": "Portrait"
+          },
+          {
+            "value": "landscape",
+            "label": "Landscape"
+          }
+        ],
+        "default": "landscape"
+      },
+      {
+        "type": "select",
+        "id": "card_image_fit",
+        "label": "Image fit",
+        "options": [
+          {
+            "value": "cover",
+            "label": "Fill"
+          },
+          {
+            "value": "contain",
+            "label": "Fit (good for cut-out product shots)"
+          }
+        ],
+        "default": "cover"
+      },
+      {
+        "type": "color",
+        "id": "card_image_bg",
+        "label": "Image background tint",
+        "default": "#d9f1fc"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_rating",
+        "label": "Show rating",
+        "default": true,
+        "info": "Uses the standard reviews metafield written by most review apps."
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_quick_add",
+        "label": "Show quick add button",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_secondary_image",
+        "label": "Show second image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_vendor",
+        "label": "Show vendor",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Wishlist",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "wishlist_enable",
+        "label": "Enable wishlist hearts",
+        "default": true,
+        "info": "Saved in the shopper's browser. Create a page using the 'wishlist' template and select it below."
+      },
+      {
+        "type": "page",
+        "id": "wishlist_page",
+        "label": "Wishlist page"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Drawer"
+          },
+          {
+            "value": "page",
+            "label": "Page"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "info": "In your store's currency. Shows a progress bar in the cart. Set to 0 to hide.",
+        "default": 50
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_note",
+        "label": "Enable gift note",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "cart_reassurance",
+        "label": "Reassurance line",
+        "default": "Safe checkout · Easy returns · Big smiles"
+      }
+    ]
+  },
+  {
+    "name": "Search",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "predictive_search_enabled",
+        "label": "Enable search suggestions",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram",
+        "placeholder": "https://instagram.com/shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "Facebook",
+        "placeholder": "https://facebook.com/shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "Pinterest",
+        "placeholder": "https://pinterest.com/shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok_link",
+        "label": "TikTok",
+        "placeholder": "https://tiktok.com/@shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube_link",
+        "label": "YouTube",
+        "placeholder": "https://youtube.com/shopify"
+      }
+    ]
+  }
+]

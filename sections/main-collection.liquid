@@ -1,0 +1,183 @@
+{%- assign s = section.settings -%}
+<section class="section section--tight" style="--section-bg: {{ s.background }};" id="ProductGridSection">
+  <div class="container">
+    {%- paginate collection.products by s.per_page -%}
+      {%- assign show_filters = false -%}
+      {%- if s.enable_filters and collection.filters.size > 0 -%}{%- assign show_filters = true -%}{%- endif -%}
+      <facet-form class="collection-layout{% unless show_filters %} collection-layout--no-filters{% endunless %}">
+          <div class="collection-toolbar">
+            {%- if show_filters -%}
+              <button class="btn btn--secondary btn--small filter-toggle" type="button" data-filter-open aria-controls="FilterPanel" aria-expanded="false">
+                {%- render 'icon', name: 'filter', size: 18 -%} {{ 'collections.filters' | t }}
+              </button>
+            {%- endif -%}
+            <p class="collection-toolbar__count" role="status">{{ 'collections.product_count' | t: count: collection.products_count }}</p>
+            {%- if s.enable_sorting -%}
+              <div class="collection-toolbar__sort">
+                <label for="SortBy">{{ 'collections.sort_by' | t }}</label>
+                {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+                <select class="select" id="SortBy" name="sort_by" form="FacetsForm" data-facet-input>
+                  {%- for option in collection.sort_options -%}
+                    <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endif -%}
+          </div>
+
+          {%- liquid
+            assign has_active = false
+            for filter in collection.filters
+              if filter.active_values.size > 0
+                assign has_active = true
+              endif
+              if filter.type == 'price_range'
+                if filter.min_value.value != null or filter.max_value.value != null
+                  assign has_active = true
+                endif
+              endif
+            endfor
+          -%}
+          {%- if has_active -%}
+            <div class="active-filters">
+              {%- for filter in collection.filters -%}
+                {%- for v in filter.active_values -%}
+                  <a class="chip chip--active" href="{{ v.url_to_remove }}">
+                    {{ v.label | escape }} {% render 'icon', name: 'close', size: 14 %}
+                    <span class="visually-hidden">{{ 'collections.remove_filter' | t }}</span>
+                  </a>
+                {%- endfor -%}
+                {%- if filter.type == 'price_range' -%}
+                  {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+                    <a class="chip chip--active" href="{{ filter.url_to_remove }}">
+                      {{ filter.min_value.value | default: 0 | money }}–{{ filter.max_value.value | default: filter.range_max | money }}
+                      {% render 'icon', name: 'close', size: 14 %}
+                    </a>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+              <a class="link-btn" href="{{ collection.url }}?sort_by={{ collection.sort_by }}">{{ 'collections.clear_all' | t }}</a>
+            </div>
+          {%- endif -%}
+
+          <div class="collection-body">
+            <form id="FacetsForm" action="{{ collection.url }}" method="get" data-facets-form{% unless show_filters %} hidden{% endunless %}>
+              {%- if collection.current_vendor or collection.current_type -%}
+                <input type="hidden" name="q" value="{{ collection.current_vendor | default: collection.current_type | escape }}">
+              {%- endif -%}
+            {%- if show_filters -%}
+              <aside class="filter-panel" id="FilterPanel" data-filter-panel aria-label="{{ 'collections.filters' | t }}">
+                <div class="filter-panel__head">
+                  <h2 class="filter-panel__title">{{ 'collections.filters' | t }}</h2>
+                  <button class="icon-btn icon-btn--bordered" type="button" data-filter-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', size: 20 %}</button>
+                </div>
+
+                {%- for filter in collection.filters -%}
+                  <details class="filter-group"{% if forloop.index <= 3 or filter.active_values.size > 0 %} open{% endif %}>
+                    <summary class="filter-group__title">
+                      {{ filter.label | escape }}
+                      {%- if filter.active_values.size > 0 -%}<span class="filter-group__badge">{{ filter.active_values.size }}</span>{%- endif -%}
+                      {%- render 'icon', name: 'chevron-down', size: 16 -%}
+                    </summary>
+                    <div class="filter-group__body">
+                      {%- case filter.type -%}
+                        {%- when 'price_range' -%}
+                          <div class="price-range">
+                            <label>
+                              <span>{{ 'collections.price_from' | t }}</span>
+                              <input class="input" type="number" inputmode="decimal" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | money_without_currency | remove: ',' }}" placeholder="0" min="0" data-facet-input>
+                            </label>
+                            <label>
+                              <span>{{ 'collections.price_to' | t }}</span>
+                              <input class="input" type="number" inputmode="decimal" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | money_without_currency | remove: ',' }}" placeholder="{{ filter.range_max | money_without_currency | remove: ',' }}" min="0" data-facet-input>
+                            </label>
+                          </div>
+                        {%- else -%}
+                          <ul class="filter-options{% if filter.presentation == 'swatch' %} filter-options--swatch{% endif %}" role="list">
+                            {%- for value in filter.values -%}
+                              <li>
+                                <label class="check{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                                  <input
+                                    type="checkbox"
+                                    name="{{ value.param_name }}"
+                                    value="{{ value.value }}"
+                                    {% if value.active %}checked{% endif %}
+                                    {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                                    data-facet-input
+                                  >
+                                  {%- if filter.presentation == 'swatch' and value.swatch.color -%}
+                                    <span class="swatch-dot" style="--swatch: {{ value.swatch.color }};"></span>
+                                  {%- else -%}
+                                    <span class="check__box" aria-hidden="true">{% render 'icon', name: 'check', size: 14 %}</span>
+                                  {%- endif -%}
+                                  <span class="check__label">{{ value.label | escape }}</span>
+                                  <span class="check__count">({{ value.count }})</span>
+                                </label>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                      {%- endcase -%}
+                    </div>
+                  </details>
+                {%- endfor -%}
+
+                <div class="filter-panel__foot">
+                  <a class="btn btn--secondary btn--small" href="{{ collection.url }}">{{ 'collections.clear_all' | t }}</a>
+                  <button class="btn btn--primary btn--small" type="submit">{{ 'collections.apply' | t }}</button>
+                </div>
+              </aside>
+            {%- endif -%}
+            </form>
+
+            <div class="collection-results">
+              {%- if collection.products.size > 0 -%}
+                <ul class="product-grid" role="list" style="--cols: {{ s.columns }};">
+                  {%- for product in collection.products -%}
+                    {%- assign lazy = true -%}
+                    {%- if forloop.index <= 4 -%}{%- assign lazy = false -%}{%- endif -%}
+                    <li class="product-grid__item">
+                      {%- render 'product-card', product: product, section_id: section.id, layout: s.card_layout, lazy: lazy -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+                {%- render 'pagination', paginate: paginate, anchor: '#ProductGridSection' -%}
+              {%- else -%}
+                <div class="empty-state">
+                  {%- render 'illustration', name: 'bear' -%}
+                  <h2 class="h-sub">{{ 'collections.empty_title' | t }}</h2>
+                  <p>{{ 'collections.empty_text' | t }}</p>
+                  {%- if has_active -%}
+                    <a class="btn btn--primary" href="{{ collection.url }}">{{ 'collections.clear_all' | t }}</a>
+                  {%- else -%}
+                    <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.empty_cta' | t }}</a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+      </facet-form>
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product grid",
+  "class": "section-main-collection",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 16 },
+    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 3 },
+    {
+      "type": "select", "id": "card_layout", "label": "Card style",
+      "options": [
+        { "value": "inline", "label": "Compact (price + Add)" },
+        { "value": "stacked", "label": "Full-width add button" }
+      ],
+      "default": "stacked"
+    },
+    { "type": "checkbox", "id": "enable_filters", "label": "Enable filters", "default": true, "info": "Set up filters with the Shopify Search & Discovery app (e.g. Age, Price, Product type)." },
+    { "type": "checkbox", "id": "enable_sorting", "label": "Enable sorting", "default": true },
+    { "type": "color", "id": "background", "label": "Background", "default": "#ffffff" }
+  ]
+}
+{% endschema %}

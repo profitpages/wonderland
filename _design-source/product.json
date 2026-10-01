@@ -1,0 +1,467 @@
+{
+ "add-to-cart-button": {
+  "text": "Add to cart"
+ },
+ "v": {
+  "color": "#17345c",
+  "weight": "ultrabold",
+  "size": 16.0
+ },
+ "adventure-heading": {
+  "text": "Complete the Adventure"
+ },
+ "adventure-kicker": {
+  "text": "BUILD A BIGGER DAY"
+ },
+ "age-badge": {
+  "text": "Ages 6+"
+ },
+ "age-label": {
+  "text": "Age"
+ },
+ "also-heading": {
+  "text": "You May Also Like"
+ },
+ "also-kicker": {
+  "text": "MORE WONDER AWAITS"
+ },
+ "brand-name": {
+  "text": "Wonderland Toys"
+ },
+ "buy-now-button": {
+  "text": "Buy it now"
+ },
+ "carousel-dino-add": {
+  "text": "Quick Add"
+ },
+ "carousel-dino-card": {
+  "bg": "#fffdf7"
+ },
+ "carousel-dino-price": {
+  "text": "$26.00"
+ },
+ "carousel-dino-rating": {
+  "text": "★★★★★ 4.6 · demo"
+ },
+ "carousel-dino-title": {
+  "text": "Dino Dig Discovery Set"
+ },
+ "carousel-garden-add": {
+  "text": "Quick Add"
+ },
+ "carousel-garden-card": {
+  "bg": "#fffdf7"
+ },
+ "carousel-garden-price": {
+  "text": "$23.00"
+ },
+ "carousel-garden-rating": {
+  "text": "★★★★★ 4.7 · demo"
+ },
+ "carousel-garden-title": {
+  "text": "Little Garden Lab"
+ },
+ "carousel-moon-add": {
+  "text": "Quick Add"
+ },
+ "carousel-moon-card": {
+  "bg": "#fffdf7"
+ },
+ "carousel-moon-price": {
+  "text": "$21.00"
+ },
+ "carousel-moon-rating": {
+  "text": "★★★★★ 4.8 · demo"
+ },
+ "carousel-moon-title": {
+  "text": "Moonlight Puzzle Quest"
+ },
+ "cart-empty": {
+  "text": "Your toy box is empty. Let’s find something wonderful."
+ },
+ "cart-heading": {
+  "text": "Your toy box"
+ },
+ "checkout-button": {
+  "text": "Continue to demo checkout"
+ },
+ "checkout-message": {
+  "text": "This is a fictional demo checkout. Your cart is ready, but no payment will be taken."
+ },
+ "colour-label": {
+  "text": "Colour"
+ },
+ "crumb-category": {
+  "text": "STEM & Building"
+ },
+ "crumb-home": {
+  "text": "Home"
+ },
+ "crumb-product": {
+  "text": "Build-a-Bot Explorer Kit"
+ },
+ "detail-care-copy": {
+  "text": "Wipe with a soft dry cloth. Store pieces in the included sample box after play."
+ },
+ "detail-care-title": {
+  "text": "Care instructions"
+ },
+ "detail-description-copy": {
+  "text": "A fictional build-and-play robot kit designed for imaginative, screen-free STEM adventures."
+ },
+ "detail-description-title": {
+  "text": "Description"
+ },
+ "detail-dimensions-copy": {
+  "text": "Finished Rover build: approximately 20 cm tall. Demo packaging: 28 × 22 × 9 cm."
+ },
+ "detail-dimensions-title": {
+  "text": "Dimensions"
+ },
+ "detail-included-copy": {
+  "text": "42 build pieces, 2 wheels, 1 sticker sheet, 1 illustrated build guide, and 1 pretend mission card."
+ },
+ "detail-included-title": {
+  "text": "What’s included"
+ },
+ "detail-materials-copy": {
+  "text": "Demo product data: durable, kid-friendly plastic pieces with smooth rounded edges."
+ },
+ "detail-materials-title": {
+  "text": "Materials"
+ },
+ "detail-product-copy": {
+  "text": "This sample kit features 42 snap-fit components, two rolling wheels, explorer stickers, and an illustrated build guide."
+ },
+ "detail-product-title": {
+  "text": "Product details"
+ },
+ "detail-returns-copy": {
+  "text": "Demo policy: unopened items would be eligible for return within 30 days."
+ },
+ "detail-returns-title": {
+  "text": "Returns"
+ },
+ "detail-shipping-copy": {
+  "text": "Demo policy: orders would dispatch in 1–2 business days. Delivery timing depends on destination."
+ },
+ "detail-shipping-title": {
+  "text": "Shipping"
+ },
+ "details-heading": {
+  "text": "Product Details"
+ },
+ "faq-age-copy": {
+  "text": "This fictional kit is designed for curious makers aged 6+. Adult help can make early builds even more fun."
+ },
+ "faq-age-title": {
+  "text": "What age is Build-a-Bot suitable for?"
+ },
+ "faq-heading": {
+  "text": "Questions Parents Ask"
+ },
+ "faq-kicker": {
+  "text": "HELPFUL ANSWERS"
+ },
+ "faq-materials-copy": {
+  "text": "The fictional product uses smooth, durable kid-friendly plastic parts with rounded edges."
+ },
+ "faq-materials-title": {
+  "text": "What materials are used?"
+ },
+ "faq-returns-copy": {
+  "text": "For this sample experience, unopened items would be eligible for return within 30 days."
+ },
+ "faq-returns-title": {
+  "text": "What is the returns policy?"
+ },
+ "faq-section": {
+  "bg": "#fffdf7"
+ },
+ "faq-shipping-copy": {
+  "text": "In this demo, orders would dispatch in 1–2 business days. Final delivery timing would vary by location."
+ },
+ "faq-shipping-title": {
+  "text": "How long does shipping take?"
+ },
+ "faq-size-copy": {
+  "text": "The finished demo Rover is approximately 20 cm tall, with compact pieces designed for play at home or on the go."
+ },
+ "faq-size-title": {
+  "text": "What are the dimensions?"
+ },
+ "feature-creativity-card": {
+  "bg": "#ffd451"
+ },
+ "feature-creativity-copy": {
+  "text": "Three suggested modes become hundreds of stories, inventions, and adventures."
+ },
+ "feature-creativity-title": {
+  "text": "Sparks Creativity"
+ },
+ "feature-fun-card": {
+  "bg": "#92d9f6"
+ },
+ "feature-fun-copy": {
+  "text": "A build guide gets play started, then imagination keeps the adventure moving."
+ },
+ "feature-fun-title": {
+  "text": "Hours of Fun"
+ },
+ "feature-hands-card": {
+  "bg": "#c9b8f5"
+ },
+ "feature-hands-copy": {
+  "text": "Chunky snap-fit pieces are easy to hold, connect, take apart, and rebuild."
+ },
+ "feature-hands-title": {
+  "text": "Made for Little Hands"
+ },
+ "feature-learning-card": {
+  "bg": "#a7e9ca"
+ },
+ "feature-learning-copy": {
+  "text": "Little builders explore simple mechanics, patterns, and problem-solving as they play."
+ },
+ "feature-learning-title": {
+  "text": "Encourages Learning"
+ },
+ "final-cta-button": {
+  "text": "Add Build-a-Bot to cart"
+ },
+ "final-cta-copy": {
+  "text": "Find something they’ll love, learn from and remember."
+ },
+ "final-cta-heading": {
+  "text": "Ready for Their Next Adventure?"
+ },
+ "final-cta-section": {
+  "bg": "#ff765f"
+ },
+ "header-note": {
+  "text": "A playful product-page prototype"
+ },
+ "header-section": {
+  "bg": "#fff8e9"
+ },
+ "love-heading": {
+  "text": "Why They’ll Love It"
+ },
+ "love-kicker": {
+  "text": "PLAYFUL PURPOSE"
+ },
+ "product-cloud-add": {
+  "text": "Quick Add"
+ },
+ "product-cloud-card": {
+  "bg": "#fffdf7"
+ },
+ "product-cloud-compare": {
+  "text": "$22.00"
+ },
+ "product-cloud-price": {
+  "text": "$19.99"
+ },
+ "product-cloud-rating": {
+  "text": "★★★★★ 4.8 · demo"
+ },
+ "product-cloud-sale": {
+  "text": "SALE"
+ },
+ "product-cloud-title": {
+  "text": "Cosy Cloud Plush"
+ },
+ "product-description": {
+  "text": "A friendly robot adventure with snap-together parts, curious build challenges, and plenty of make-it-your-own moments."
+ },
+ "product-information": {
+  "bg": "#fffdf7"
+ },
+ "product-maker-add": {
+  "text": "Quick Add"
+ },
+ "product-maker-card": {
+  "bg": "#fffdf7"
+ },
+ "product-maker-price": {
+  "text": "$24.99"
+ },
+ "product-maker-rating": {
+  "text": "★★★★★ 4.9 · demo"
+ },
+ "product-maker-title": {
+  "text": "Mini Maker Art Studio"
+ },
+ "product-run-add": {
+  "text": "Quick Add"
+ },
+ "product-run-card": {
+  "bg": "#fffdf7"
+ },
+ "product-run-compare": {
+  "text": "$32.00"
+ },
+ "product-run-price": {
+  "text": "$28.00"
+ },
+ "product-run-rating": {
+  "text": "★★★★★ 4.7 · demo"
+ },
+ "product-run-sale": {
+  "text": "SALE"
+ },
+ "product-run-title": {
+  "text": "Rainbow Marble Run"
+ },
+ "product-title": {
+  "text": "Build-a-Bot Explorer Kit"
+ },
+ "purchase-note": {
+  "text": "Secure demo checkout · no real payment or order is processed"
+ },
+ "rating-label": {
+  "text": "4.8 stars · 124 demo reviews"
+ },
+ "review-app-label": {
+  "text": "Future Shopify review app integration point"
+ },
+ "review-one-card": {
+  "bg": "#fffdf7"
+ },
+ "review-one-copy": {
+  "text": "“A whole afternoon of ideas. The guide got us started and then the stories took over.”"
+ },
+ "review-one-date": {
+  "text": "Sample date · 18 Aug 2026"
+ },
+ "review-one-name": {
+  "text": "Sam R. · Demo parent"
+ },
+ "review-three-card": {
+  "bg": "#fffdf7"
+ },
+ "review-three-copy": {
+  "text": "“Bright, simple, and full of personality. It made a lovely pretend birthday gift.”"
+ },
+ "review-three-date": {
+  "text": "Sample date · 21 Jul 2026"
+ },
+ "review-three-name": {
+  "text": "Alex M. · Demo parent"
+ },
+ "review-two-card": {
+  "bg": "#fffdf7"
+ },
+ "review-two-copy": {
+  "text": "“Just the right kind of challenge. The chunky pieces felt easy for little hands.”"
+ },
+ "review-two-date": {
+  "text": "Sample date · 03 Aug 2026"
+ },
+ "review-two-name": {
+  "text": "Priya K. · Demo parent"
+ },
+ "reviews-count": {
+  "text": "Based on 124 demo reviews"
+ },
+ "reviews-disclosure": {
+  "text": "These are fictional review placeholders for this product-page prototype. Replace this section with a future Shopify review-app block when connected to live product data."
+ },
+ "reviews-heading": {
+  "text": "Parents Are Saying"
+ },
+ "reviews-kicker": {
+  "text": "SAMPLE SOCIAL PROOF"
+ },
+ "reviews-summary": {
+  "bg": "#c9b8f5"
+ },
+ "sample-badge": {
+  "text": "SAMPLE PRODUCT DATA"
+ },
+ "size-label": {
+  "text": "Size"
+ },
+ "sticky-add": {
+  "text": "Add"
+ },
+ "sticky-title": {
+  "text": "Build-a-Bot Explorer Kit"
+ },
+ "story-button": {
+  "text": "Start their adventure"
+ },
+ "story-copy": {
+  "text": "Build-a-Bot begins with a simple click, then follows wherever a curious mind goes: across a sofa mountain, into a blanket fort, or onto an imaginary new planet."
+ },
+ "story-heading": {
+  "text": "Made for Big Little Adventures"
+ },
+ "story-kicker": {
+  "text": "THE WONDERLAND WAY"
+ },
+ "story-point-one": {
+  "text": "Build together or independently"
+ },
+ "story-point-three": {
+  "text": "Tell a different story every time"
+ },
+ "story-point-two": {
+  "text": "Make three explorer modes"
+ },
+ "story-section": {
+  "bg": "#92d9f6"
+ },
+ "style-label": {
+  "text": "Style"
+ },
+ "subtotal-label": {
+  "text": "Subtotal"
+ },
+ "trust-loved": {
+  "bg": "#fffdf7"
+ },
+ "trust-loved-copy": {
+  "text": "124 sample reviews shown"
+ },
+ "trust-loved-title": {
+  "text": "Loved by Families"
+ },
+ "trust-returns": {
+  "bg": "#fffdf7"
+ },
+ "trust-returns-copy": {
+  "text": "30 days for unopened toys"
+ },
+ "trust-returns-title": {
+  "text": "Easy Returns"
+ },
+ "trust-secure": {
+  "bg": "#fffdf7"
+ },
+ "trust-secure-copy": {
+  "text": "Safe demo purchase flow"
+ },
+ "trust-secure-title": {
+  "text": "Secure Checkout"
+ },
+ "trust-shipping": {
+  "bg": "#fffdf7"
+ },
+ "trust-shipping-copy": {
+  "text": "Ships in 1–2 playful days"
+ },
+ "trust-shipping-title": {
+  "text": "Fast Shipping"
+ },
+ "video-copy": {
+  "text": "A future product-video media block would play here."
+ },
+ "video-title": {
+  "text": "Demo video media"
+ },
+ "wishlist-button": {
+  "color": "#17345c",
+  "bg": "#c9b8f5"
+ }
+}

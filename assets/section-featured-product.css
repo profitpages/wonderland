@@ -1,0 +1,15 @@
+.spotlight { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(340px, .95fr); gap: 32px; align-items: center; }
+.spotlight .gallery__stage { max-height: 560px; }
+.spotlight__panel { position: static; }
+.spotlight__title { font-size: calc(clamp(1.9rem, 3.4vw, 2.8rem) * var(--heading-scale)); }
+.spotlight__title a { text-decoration: none; }
+.spotlight__title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.spotlight__sticker {
+  position: absolute; left: 18px; top: 18px; z-index: 3; width: 92px; height: 92px;
+  display: grid; place-items: center; text-align: center; padding: 10px;
+  background: var(--coral); color: var(--ink); border: 3px solid var(--ink); border-radius: 50%;
+  font: 700 1rem/1.05 var(--font-heading); transform: rotate(-12deg); box-shadow: var(--shadow-sm);
+}
+.spotlight--placeholder .gallery__stage { aspect-ratio: 1; }
+@media (max-width: 989px) { .spotlight { grid-template-columns: 1fr; } }
+@media (max-width: 749px) { .spotlight__sticker { width: 74px; height: 74px; font-size: .85rem; } }

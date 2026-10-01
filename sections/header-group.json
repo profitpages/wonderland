@@ -1,0 +1,40 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "msg1": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free shipping on orders over $50 ✦ Let the play begin!",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "msg1"
+      ],
+      "settings": {
+        "background": "#183153",
+        "text_color": "#ffffff",
+        "interval": 5
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "sticky": true,
+        "background": "#fff9ee",
+        "show_collections_link": true,
+        "collections_label": "Collections"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

@@ -1,0 +1,26 @@
+<section class="section" style="--section-bg: {{ section.settings.background }};">
+  <div class="container">
+    <div class="empty-state empty-state--big">
+      {%- render 'illustration', name: 'rocket' -%}
+      <p class="kicker">404</p>
+      <h1 class="h-section">{%- if section.settings.heading != blank -%}{{ section.settings.heading | escape }}{%- else -%}{{ 'templates.404_title' | t }}{%- endif -%}</h1>
+      <div class="rte">{{ section.settings.text }}</div>
+      <div class="button-row button-row--center">
+        <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{%- render 'icon', name: 'sparkles', size: 19 -%} {{ 'cart.empty_cta' | t }}</a>
+        <a class="btn btn--secondary" href="{{ routes.root_url }}">{{ 'general.back_home' | t }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404 page",
+  "class": "section-404",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Oops! This page blasted off" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>We couldn't find that page — but there's plenty of play waiting back on Earth.</p>" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#aee4f5" }
+  ]
+}
+{% endschema %}

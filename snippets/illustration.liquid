@@ -1,0 +1,81 @@
+{%- comment -%}
+  Hand-drawn CSS toys from the Wonderland Canva design.
+  Usage: {% render 'illustration', name: 'rocket' %}
+  Names: hero-stage, blocks, rocket, bear, ball, crayons, gift, robot, robot-scene, story-scene
+  All decorative — always aria-hidden.
+{%- endcomment -%}
+{%- case name -%}
+  {%- when 'hero-stage' -%}
+    <div class="toy-stage" aria-hidden="true">
+      <div class="scene-piece cloud cloud-one"></div>
+      <div class="scene-piece cloud cloud-two"></div>
+      <div class="scene-piece star star-one">★</div>
+      <div class="scene-piece star star-two">★</div>
+      <div class="scene-piece hill hill-back"></div>
+      <div class="scene-piece hill hill-front"></div>
+      <div class="scene-piece rocket">
+        <div class="rocket-body"></div>
+        <div class="rocket-window"></div>
+        <div class="rocket-fin fin-left"></div>
+        <div class="rocket-fin fin-right"></div>
+        <div class="flame"></div>
+      </div>
+      <div class="scene-piece teddy">
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+        <div class="bear-head"></div>
+        <div class="bear-face">••</div>
+        <div class="bear-body"></div>
+      </div>
+      <div class="scene-piece block block-a">A</div>
+      <div class="scene-piece block block-b">B</div>
+      <div class="scene-piece block block-c">C</div>
+    </div>
+  {%- when 'robot' -%}
+    <div class="robot" aria-hidden="true">
+      <div class="antenna"></div>
+      <div class="robot-head"></div>
+      <div class="arm left"></div>
+      <div class="arm right"></div>
+      <div class="robot-body"></div>
+      <div class="wheel one"></div>
+      <div class="wheel two"></div>
+    </div>
+  {%- when 'robot-scene' -%}
+    <div class="robot-scene" aria-hidden="true">
+      <span class="outline-cloud one"></span>
+      <span class="outline-cloud two"></span>
+      <span class="spark one">✦</span>
+      <span class="spark two">✦</span>
+      {% render 'illustration', name: 'robot' %}
+    </div>
+  {%- when 'story-scene' -%}
+    <div class="story-art" aria-hidden="true">
+      <span class="story-star one">★</span>
+      <span class="story-star two">★</span>
+      <div class="story-planet"></div>
+      {% render 'illustration', name: 'robot' %}
+    </div>
+  {%- else -%}
+    <div class="toy-scene toy-scene--{{ name }}" aria-hidden="true">
+      <div class="toy-shadow"></div>
+      {%- case name -%}
+        {%- when 'blocks' -%}
+          <div class="mini-block one"></div>
+          <div class="mini-block two"></div>
+          <div class="mini-block three"></div>
+        {%- when 'rocket' -%}
+          <div class="mini-rocket"></div>
+        {%- when 'bear' -%}
+          <div class="mini-bear"></div>
+        {%- when 'ball' -%}
+          <div class="mini-ball"></div>
+        {%- when 'crayons' -%}
+          <div class="crayon c1"></div>
+          <div class="crayon c2"></div>
+          <div class="crayon c3"></div>
+        {%- when 'gift' -%}
+          <div class="mini-gift"></div>
+      {%- endcase -%}
+    </div>
+{%- endcase -%}

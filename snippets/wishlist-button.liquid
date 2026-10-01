@@ -1,0 +1,11 @@
+{%- if settings.wishlist_enable -%}
+  <button
+    type="button"
+    class="wishlist-btn{% if class %} {{ class }}{% endif %}"
+    data-wishlist-toggle="{{ product.handle }}"
+    aria-pressed="false"
+    aria-label="{{ 'products.wishlist_add' | t: title: product.title | escape }}"
+  >
+    {%- render 'icon', name: 'heart', size: 19 -%}
+  </button>
+{%- endif -%}

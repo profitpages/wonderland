@@ -1,0 +1,36 @@
+<section class="section section--tight" style="--section-bg: {{ section.settings.background }};">
+  <div class="container">
+    {%- paginate blog.articles by section.settings.per_page -%}
+      {%- if blog.all_tags.size > 0 -%}
+        <div class="chip-row chip-row--scroll blog-tags">
+          <a class="chip{% if current_tags == blank %} is-active{% endif %}" href="{{ blog.url }}">{{ 'blogs.all' | t }}</a>
+          {%- for tag in blog.all_tags -%}
+            <a class="chip{% if current_tags contains tag %} is-active{% endif %}" href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag | escape }}</a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <ul class="article-grid" role="list">
+        {%- for article in blog.articles -%}
+          <li>{%- render 'article-card', article: article, show_date: section.settings.show_date, show_author: section.settings.show_author -%}</li>
+        {%- else -%}
+          <li class="empty-note">{{ 'blogs.empty' | t }}</li>
+        {%- endfor -%}
+      </ul>
+      {%- render 'pagination', paginate: paginate -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "class": "section-main-blog",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Posts per page", "min": 3, "max": 24, "step": 3, "default": 9 },
+    { "type": "checkbox", "id": "show_date", "label": "Show date", "default": true },
+    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": false },
+    { "type": "color", "id": "background", "label": "Background", "default": "#ffffff" }
+  ]
+}
+{% endschema %}

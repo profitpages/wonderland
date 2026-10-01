@@ -1,0 +1,70 @@
+<article class="section section--tight" style="--section-bg: {{ section.settings.background }};">
+  <div class="container container--narrow">
+    <nav class="breadcrumbs" aria-label="{{ 'general.breadcrumb' | t }}">
+      <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+      {%- render 'icon', name: 'chevron-right', size: 15 -%}
+      <a href="{{ blog.url }}">{{ blog.title | escape }}</a>
+    </nav>
+    <header class="article-head">
+      <h1 class="h-section">{{ article.title | escape }}</h1>
+      <p class="article-card__meta">{{ article.published_at | time_tag: format: 'date' }}{% if section.settings.show_author %} · {{ article.author }}{% endif %}</p>
+    </header>
+    {%- if article.image -%}
+      <div class="article-hero-img">
+        {{ article.image | image_url: width: 1600 | image_tag: loading: 'eager', widths: '600, 900, 1200, 1600', sizes: '(min-width: 900px) 860px, 100vw' }}
+      </div>
+    {%- endif -%}
+    <div class="rte rte--page card-box">{{ article.content }}</div>
+
+    {%- if article.tags.size > 0 -%}
+      <div class="chip-row article-tags">
+        {%- for tag in article.tags -%}
+          <a class="chip" href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag | escape }}</a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if blog.comments_enabled? -%}
+      <section class="comments" aria-labelledby="CommentsTitle">
+        <h2 class="h-sub" id="CommentsTitle">{{ 'blogs.comments' | t: count: article.comments_count }}</h2>
+        {%- paginate article.comments by 10 -%}
+          {%- for comment in article.comments -%}
+            <div class="review-card">
+              <p class="review-card__name"><span class="avatar" aria-hidden="true">{{ comment.author | slice: 0 }}</span>{{ comment.author | escape }}</p>
+              <div class="rte">{{ comment.content }}</div>
+              <p class="review-card__date">{{ comment.created_at | time_tag: format: 'date' }}</p>
+            </div>
+          {%- endfor -%}
+          {%- render 'pagination', paginate: paginate -%}
+        {%- endpaginate -%}
+
+        {%- form 'new_comment', article, class: 'comment-form card-box' -%}
+          <h3 class="h-sub">{{ 'blogs.leave_comment' | t }}</h3>
+          {%- if form.posted_successfully? -%}
+            <p class="form-message form-message--success" role="status">
+              {%- if blog.moderated? -%}{{ 'blogs.comment_moderated' | t }}{%- else -%}{{ 'blogs.comment_posted' | t }}{%- endif -%}
+            </p>
+          {%- endif -%}
+          {{ form.errors | default_errors }}
+          <div class="field-grid">
+            <label class="field"><span class="field-label">{{ 'customer.name' | t }}</span><input class="input" type="text" name="comment[author]" value="{{ form.author }}" required autocomplete="name"></label>
+            <label class="field"><span class="field-label">{{ 'customer.email' | t }}</span><input class="input" type="email" name="comment[email]" value="{{ form.email }}" required autocomplete="email"></label>
+          </div>
+          <label class="field"><span class="field-label">{{ 'blogs.comment' | t }}</span><textarea class="input" name="comment[body]" rows="5" required>{{ form.body }}</textarea></label>
+          <button class="btn btn--primary" type="submit">{{ 'blogs.post_comment' | t }}</button>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Blog post",
+  "class": "section-main-article",
+  "settings": [
+    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": true },
+    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,26 @@
+{%- comment -%}
+  Usage: {% render 'quantity-input', id: 'Quantity-x', name: 'quantity', value: 1, min: 1, form: 'form-id', label: 'Quantity' %}
+{%- endcomment -%}
+{%- assign qty_label = 'products.quantity' | t -%}
+{%- if label != blank -%}{%- assign qty_label = label -%}{%- endif -%}
+<quantity-input class="quantity{% if small %} quantity--small{% endif %}">
+  <button class="quantity__btn" type="button" name="minus" aria-label="{{ 'products.quantity_decrease' | t: title: qty_label | escape }}">
+    {%- render 'icon', name: 'minus', size: 16 -%}
+  </button>
+  <label class="visually-hidden" for="{{ id }}">{{ qty_label }}</label>
+  <input
+    class="quantity__input"
+    type="number"
+    id="{{ id }}"
+    name="{{ name | default: 'quantity' }}"
+    value="{{ value | default: 1 }}"
+    min="{{ min | default: 1 }}"
+    {% if max %}max="{{ max }}"{% endif %}
+    {% if form %}form="{{ form }}"{% endif %}
+    {% if line %}data-line="{{ line }}"{% endif %}
+    inputmode="numeric"
+  >
+  <button class="quantity__btn" type="button" name="plus" aria-label="{{ 'products.quantity_increase' | t: title: qty_label | escape }}">
+    {%- render 'icon', name: 'plus', size: 16 -%}
+  </button>
+</quantity-input>

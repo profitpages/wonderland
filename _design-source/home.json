@@ -1,0 +1,317 @@
+{
+ "announcement-bar": {
+  "text": "Free shipping on orders over $50 ✦ Let the play begin!"
+ },
+ "v": {
+  "color": "#183153",
+  "weight": "bold",
+  "size": 24.0
+ },
+ "benefit-gifting": {
+  "bg": "#c9b7f7"
+ },
+ "benefit-gifting-copy": {
+  "text": "Find their next favorite with thoughtful ideas for every age, stage, and celebration."
+ },
+ "benefit-gifting-title": {
+  "text": "Gifting made joyful"
+ },
+ "benefit-play": {
+  "bg": "#aee4f5"
+ },
+ "benefit-play-copy": {
+  "text": "Open-ended toys that leave plenty of room for wild ideas and everyday magic."
+ },
+ "benefit-play-title": {
+  "text": "Play with possibility"
+ },
+ "benefit-safe": {
+  "bg": "#ffd84d"
+ },
+ "benefit-safe-copy": {
+  "text": "Beautifully made materials chosen with little hands and big peace of mind in mind."
+ },
+ "benefit-safe-title": {
+  "text": "Kid-safe, parent-approved"
+ },
+ "benefits-title": {
+  "text": "Why families love us"
+ },
+ "brand-name": {
+  "text": "Wonderland Toys"
+ },
+ "cart-empty": {
+  "text": "Your toy box is ready for something wonderful."
+ },
+ "cart-title": {
+  "text": "Your toy box"
+ },
+ "cart-total-label": {
+  "text": "Subtotal"
+ },
+ "categories-copy": {
+  "text": "Follow their latest fascination, from tiny builders to brilliant daydreamers."
+ },
+ "categories-title": {
+  "text": "A world of play, picked for them"
+ },
+ "category-arts": {
+  "bg": "#aee4f5"
+ },
+ "category-arts-name": {
+  "text": "Arts & Crafts"
+ },
+ "category-building": {
+  "bg": "#ffd84d"
+ },
+ "category-building-name": {
+  "text": "Building & STEM"
+ },
+ "category-outdoor": {
+  "bg": "#9be1c3"
+ },
+ "category-outdoor-name": {
+  "text": "Outdoor Fun"
+ },
+ "category-plush": {
+  "bg": "#c9b7f7"
+ },
+ "category-plush-name": {
+  "text": "Plush Friends"
+ },
+ "category-pretend": {
+  "bg": "#ffb8a9"
+ },
+ "category-pretend-name": {
+  "text": "Pretend Play"
+ },
+ "checkout-button": {
+  "text": "Checkout securely"
+ },
+ "copyright": {
+  "text": "© 2026 Wonderland Toys"
+ },
+ "filter-all": {
+  "text": "All toys"
+ },
+ "filter-arts": {
+  "text": "Arts & crafts"
+ },
+ "filter-building": {
+  "text": "Building"
+ },
+ "filter-plush": {
+  "text": "Plush"
+ },
+ "filter-pretend": {
+  "text": "Pretend"
+ },
+ "footer-brand": {
+  "text": "Wonderland Toys"
+ },
+ "footer-copy": {
+  "text": "Playful pieces for bright beginnings and big imagination."
+ },
+ "footer-follow-title": {
+  "text": "Follow along"
+ },
+ "footer-help-one": {
+  "text": "Shipping & returns"
+ },
+ "footer-help-three": {
+  "text": "Toy safety"
+ },
+ "footer-help-title": {
+  "text": "Help"
+ },
+ "footer-help-two": {
+  "text": "Contact us"
+ },
+ "footer-shop-one": {
+  "text": "New arrivals"
+ },
+ "footer-shop-three": {
+  "text": "Gift guide"
+ },
+ "footer-shop-title": {
+  "text": "Shop"
+ },
+ "footer-shop-two": {
+  "text": "Best sellers"
+ },
+ "gift-banner": {
+  "bg": "#c9b7f7"
+ },
+ "gift-copy": {
+  "text": "From first birthdays to just-because surprises, our guide makes choosing feel easy."
+ },
+ "gift-cta": {
+  "text": "Browse gift ideas"
+ },
+ "gift-eyebrow": {
+  "text": "Gift giving, simplified"
+ },
+ "gift-title": {
+  "text": "Find a little something wonderful"
+ },
+ "hero-copy": {
+  "text": "Thoughtfully chosen toys that spark imaginative play for curious kids and joyful grown-ups."
+ },
+ "hero-eyebrow": {
+  "text": "Made for little wonderers"
+ },
+ "hero-primary-cta": {
+  "color": "#ffffff",
+  "bg": "#ff826f"
+ },
+ "hero-primary-cta-label": {
+  "text": "Shop toys"
+ },
+ "hero-secondary-cta": {
+  "text": "Explore gift guide"
+ },
+ "hero-section": {
+  "bg": "#aee4f5"
+ },
+ "hero-title": {
+  "text": "Big adventures start here"
+ },
+ "mobile-nav-best": {
+  "text": "Best Sellers"
+ },
+ "mobile-nav-collections": {
+  "text": "Collections"
+ },
+ "mobile-nav-gift": {
+  "text": "Gift Guide"
+ },
+ "mobile-nav-new": {
+  "text": "New Arrivals"
+ },
+ "mobile-nav-shop": {
+  "text": "Shop"
+ },
+ "nav-best": {
+  "text": "Best Sellers"
+ },
+ "nav-collections": {
+  "text": "Collections"
+ },
+ "nav-gift": {
+  "text": "Gift Guide"
+ },
+ "nav-new": {
+  "text": "New Arrivals"
+ },
+ "nav-shop": {
+  "text": "Shop"
+ },
+ "newsletter-button": {
+  "text": "Join the fun"
+ },
+ "newsletter-copy": {
+  "text": "Fresh play ideas, new toy drops, and cheerful gifting inspiration — straight to your inbox."
+ },
+ "newsletter-section": {
+  "bg": "#183153"
+ },
+ "newsletter-title": {
+  "text": "Stay in the loop-de-loop"
+ },
+ "no-results": {
+  "text": "No toys found — try another search!"
+ },
+ "payment-reassurance": {
+  "text": "Safe checkout · Easy returns · Big smiles"
+ },
+ "product-art-add": {
+  "text": "Add to cart"
+ },
+ "product-art-card": {
+  "bg": "#ffffff"
+ },
+ "product-art-name": {
+  "text": "Creative Art Box"
+ },
+ "product-art-price": {
+  "text": "$26.00"
+ },
+ "product-bear-add": {
+  "text": "Add to cart"
+ },
+ "product-bear-card": {
+  "bg": "#ffffff"
+ },
+ "product-bear-name": {
+  "text": "Cuddly Cloud Bear"
+ },
+ "product-bear-price": {
+  "text": "$28.00"
+ },
+ "product-space-add": {
+  "text": "Add to cart"
+ },
+ "product-space-card": {
+  "bg": "#ffffff"
+ },
+ "product-space-name": {
+  "text": "Space Explorer Set"
+ },
+ "product-space-price": {
+  "text": "$44.00"
+ },
+ "product-stacker-add": {
+  "text": "Add to cart"
+ },
+ "product-stacker-card": {
+  "bg": "#ffffff"
+ },
+ "product-stacker-name": {
+  "text": "Wooden Rainbow Stacker"
+ },
+ "product-stacker-price": {
+  "text": "$32.00"
+ },
+ "products-copy": {
+  "text": "Little-loved treasures with big potential for play."
+ },
+ "products-section": {
+  "bg": "#fff2e4"
+ },
+ "products-title": {
+  "text": "The toy box favorites"
+ },
+ "quote-one": {
+  "text": "“The rainbow stacker has been part of every game this week — castle, bridge, ice cream shop, you name it.”"
+ },
+ "quote-one-name": {
+  "text": "Maya R."
+ },
+ "quote-one-role": {
+  "text": "Parent of a tiny architect"
+ },
+ "quote-three": {
+  "text": "“Everything feels so thoughtfully selected. We always find something that grows with their imagination.”"
+ },
+ "quote-three-name": {
+  "text": "Sofia K."
+ },
+ "quote-three-role": {
+  "text": "Grandmother of three"
+ },
+ "quote-two": {
+  "text": "“The gift guide saved me. It felt personal, playful, and it arrived ready to make someone smile.”"
+ },
+ "quote-two-name": {
+  "text": "Noah D."
+ },
+ "quote-two-role": {
+  "text": "Uncle and expert spoiler"
+ },
+ "testimonials-section": {
+  "bg": "#fff8dc"
+ },
+ "testimonials-title": {
+  "text": "Loved by little dreamers"
+ }
+}

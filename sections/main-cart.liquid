@@ -1,0 +1,54 @@
+<section class="section section--tight" style="--section-bg: {{ section.settings.background }};">
+  <div class="container" data-cart-page>
+    <h1 class="h-section">{{ 'cart.title' | t }}</h1>
+
+    {%- if cart.item_count > 0 -%}
+      <div class="cart-page">
+        <form action="{{ routes.cart_url }}" method="post" id="CartPageForm" class="cart-page__items card-box" novalidate>
+          {%- render 'cart-line-items', id_prefix: 'PageQty' -%}
+          <noscript><button type="submit" class="btn btn--secondary btn--small" name="update">{{ 'cart.update' | t }}</button></noscript>
+        </form>
+
+        <aside class="cart-page__summary card-box">
+          {%- render 'free-shipping-bar' -%}
+          {%- if settings.cart_show_note -%}
+            <label class="field-label" for="CartPageNote">{{ 'cart.note_label' | t }}</label>
+            <textarea class="input" id="CartPageNote" name="note" form="CartPageForm" rows="3" data-cart-note placeholder="{{ 'cart.note_placeholder' | t }}">{{ cart.note }}</textarea>
+          {%- endif -%}
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <p class="cart-total-row cart-total-row--discount"><span>{{ discount.title }}</span><span>−{{ discount.total_allocated_amount | money }}</span></p>
+          {%- endfor -%}
+          <p class="cart-total-row"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money_with_currency }}</span></p>
+          <p class="cart-taxes">{{ 'cart.taxes_note' | t }}</p>
+          <button type="submit" name="checkout" form="CartPageForm" class="btn btn--primary btn--block">
+            {%- render 'icon', name: 'shield', size: 19 -%} {{ 'cart.checkout' | t }}
+          </button>
+          {%- if additional_checkout_buttons and section.settings.show_express -%}
+            <div class="cart-express">{{ content_for_additional_checkout_buttons }}</div>
+          {%- endif -%}
+          {%- if settings.cart_reassurance != blank -%}<p class="cart-reassure">{{ settings.cart_reassurance | escape }}</p>{%- endif -%}
+        </aside>
+      </div>
+    {%- else -%}
+      <div class="empty-state">
+        {%- render 'illustration', name: 'gift' -%}
+        <h2 class="h-sub">{{ 'cart.empty' | t }}</h2>
+        <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{%- render 'icon', name: 'sparkles', size: 19 -%} {{ 'cart.empty_cta' | t }}</a>
+        {%- if shop.customer_accounts_enabled and customer == nil -%}
+          <p class="empty-state__hint">{{ 'cart.login_hint_html' | t: link: routes.account_login_url }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "class": "section-main-cart",
+  "settings": [
+    { "type": "checkbox", "id": "show_express", "label": "Show express checkout buttons", "default": true },
+    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" }
+  ]
+}
+{% endschema %}

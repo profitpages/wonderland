@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wonderland Toys | Collections</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #17365f;
+      --sky: #91d9f7;
+      --cream: #fff8e9;
+      --yellow: #ffd95a;
+      --coral: #ff806f;
+      --mint: #9be4c6;
+      --lavender: #cdb8f5;
+      --ink: #17365f;
+      --shadow: 0 9px 0 rgba(23,54,95,.12), 0 18px 28px rgba(23,54,95,.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Nunito", sans-serif; color: var(--ink); overflow-x: hidden; }
+    button, input, select { font: inherit; }
+    button, a, input, select { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--navy); outline-offset: 3px;
+    }
+    .page-shell { width: 100%; min-height: calc(100 * min(var(--vh, 1vh), 1vh)); overflow: hidden; }
+    .paper-dots {
+      background-image: radial-gradient(rgba(23,54,95,.13) 1.4px, transparent 1.4px);
+      background-size: 20px 20px;
+    }
+    .top-wave { position: absolute; width: 220px; height: 220px; border-radius: 50%; background: var(--yellow); opacity: .75; filter: blur(1px); }
+    .brand-mark { width: 43px; height: 43px; display: grid; place-items: center; color: var(--navy); background: var(--yellow); border: 3px solid var(--navy); border-radius: 16px 16px 22px 22px; transform: rotate(-5deg); box-shadow: 3px 4px 0 var(--navy); }
+    .nav-link { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--navy); text-decoration: none; padding: .5rem .65rem; border-radius: 999px; }
+    .nav-link:hover { background: #e5f7ff; }
+    .icon-button { position: relative; width: 45px; height: 45px; display: grid; place-items: center; border: 2px solid transparent; border-radius: 15px; color: var(--navy); background: transparent; transition: transform .2s, background .2s; }
+    .icon-button:hover { transform: translateY(-2px); background: #e9f8ff; }
+    .count-bubble { position: absolute; right: 0; top: 0; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: var(--coral); color: white; font: 800 11px/19px "Nunito",sans-serif; }
+    .hero-card { background: var(--sky); border: 3px solid var(--navy); box-shadow: var(--shadow); overflow: hidden; }
+    .scribble { font-family: "Fredoka", sans-serif; letter-spacing: .02em; }
+    .cloud { position: absolute; width: 110px; height: 34px; border-radius: 999px; background: rgba(255,255,255,.86); }
+    .cloud:before,.cloud:after { content:""; position:absolute; bottom:0; border-radius:50%; background:inherit; }
+    .cloud:before { width:53px;height:53px; left:17px; }
+    .cloud:after { width:42px;height:42px; right:15px; }
+    .filter-row { scrollbar-width: thin; scrollbar-color: var(--navy) transparent; }
+    .filter-chip { white-space: nowrap; border: 2px solid var(--navy); border-radius: 999px; padding: .62rem 1rem; background: #fff; color: var(--navy); font: 600 .92rem "Fredoka",sans-serif; transition: transform .18s, background .18s; }
+    .filter-chip:hover, .filter-chip.active { background: var(--yellow); transform: translateY(-2px); box-shadow: 0 3px 0 var(--navy); }
+    .collection-card { min-height: 330px; position: relative; border: 3px solid var(--navy); border-radius: 30px; padding: 1.35rem; overflow: hidden; box-shadow: var(--shadow); transition: transform .22s ease, box-shadow .22s ease; }
+    .collection-card:hover { transform: translateY(-6px) rotate(-.35deg); box-shadow: 0 12px 0 rgba(23,54,95,.13), 0 24px 34px rgba(23,54,95,.14); }
+    .collection-card:nth-child(2n) { transform: rotate(.35deg); }
+    .collection-card:nth-child(2n):hover { transform: translateY(-6px) rotate(.1deg); }
+    .toy-scene { position: absolute; right: 18px; bottom: 18px; width: 142px; height: 142px; pointer-events: none; }
+    .toy-shadow { position:absolute; width:110px; height:18px; border-radius:50%; bottom:5px; left:15px; background:rgba(23,54,95,.15); filter:blur(2px); }
+    .block { position:absolute; border:3px solid var(--navy); box-shadow: 4px 5px 0 rgba(23,54,95,.16); }
+    .block.one { width:52px;height:52px;left:18px;bottom:27px;background:#ff806f;border-radius:9px; transform:rotate(-8deg); }
+    .block.two { width:57px;height:37px;left:61px;bottom:35px;background:#ffd95a;border-radius:9px; transform:rotate(7deg); }
+    .block.three { width:42px;height:42px;left:51px;bottom:67px;background:#9be4c6;border-radius:50% 50% 10px 10px; }
+    .rocket { position:absolute; width:62px;height:101px;left:41px;bottom:18px;background:#ff806f;border:3px solid var(--navy);border-radius:50% 50% 20px 20px;transform:rotate(25deg); }
+    .rocket:before { content:"";position:absolute;width:23px;height:23px;border:3px solid var(--navy);border-radius:50%;background:#91d9f7;left:16px;top:23px; }
+    .rocket:after { content:"";position:absolute;bottom:-24px;left:12px;border-left:16px solid transparent;border-right:16px solid transparent;border-top:31px solid #ffd95a; }
+    .bear { position:absolute; width:86px;height:81px;left:28px;bottom:18px;background:#bd855f;border:3px solid var(--navy);border-radius:45% 45% 38% 38%; }
+    .bear:before { content:"";position:absolute;width:25px;height:25px;left:-8px;top:-13px;background:#bd855f;border:3px solid var(--navy);border-radius:50%;box-shadow:75px 0 0 -3px #bd855f,75px 0 0 0 var(--navy); }
+    .bear:after { content:"●  ●";white-space:pre;font-size:14px;letter-spacing:11px;position:absolute;left:23px;top:27px;color:var(--navy); }
+    .ball { position:absolute; width:78px;height:78px;left:34px;bottom:23px;border:3px solid var(--navy);border-radius:50%; background:conic-gradient(var(--coral) 0 25%,var(--yellow) 0 50%,var(--mint) 0 75%,var(--lavender) 0); box-shadow:4px 5px 0 rgba(23,54,95,.15); }
+    .crayon { position:absolute; width:25px;height:100px;bottom:21px;border:3px solid var(--navy);border-radius:8px 8px 3px 3px; transform-origin:bottom; }
+    .crayon:before { content:"";position:absolute;top:-21px;left:-3px;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:21px solid var(--navy); }
+    .crayon:after { content:"";position:absolute;top:-16px;left:1px;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:15px solid #fff3d4; }
+    .gift { position:absolute;width:94px;height:82px;left:24px;bottom:22px;background:#cdb8f5;border:3px solid var(--navy);border-radius:11px;box-shadow:5px 5px 0 rgba(23,54,95,.16); }
+    .gift:before { content:"";position:absolute;top:-23px;left:34px;width:20px;height:126px;background:#ffd95a;border-left:3px solid var(--navy);border-right:3px solid var(--navy); }
+    .gift:after { content:"";position:absolute;top:-36px;left:20px;width:51px;height:30px;border:3px solid var(--navy);border-radius:50% 50% 10px 50%;background:#ff806f;transform:rotate(-11deg); }
+    .action-link { display:inline-flex; align-items:center; gap:.4rem; color:var(--navy); font:700 1rem "Fredoka",sans-serif; text-decoration:none; border-bottom:2px solid var(--navy); padding-bottom:2px; }
+    .product-card { border: 3px solid var(--navy); border-radius: 24px; overflow: hidden; background:white; box-shadow: 0 8px 0 rgba(23,54,95,.11); transition: transform .2s; }
+    .product-card:hover { transform: translateY(-4px); }
+    .product-image-wrap { position:relative; height:190px; background:#fff4d6; overflow:hidden; }
+    .product-image-wrap img { width:100%; height:100%; object-fit:cover; mix-blend-mode:multiply; }
+    .wish-button { position:absolute; right:10px; top:10px; width:42px;height:42px;border:2px solid var(--navy);border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--navy); }
+    .wish-button.is-wished { color:#e95067; background:#fff0f0; }
+    .add-button { border:2px solid var(--navy);border-radius:14px;background:var(--yellow);color:var(--navy);font:700 .93rem "Fredoka",sans-serif;padding:.67rem .8rem;min-height:43px;transition:transform .18s,background .18s; }
+    .add-button:hover { background:#ffca29;transform:translateY(-2px); }
+    .newsletter-box { border:3px solid var(--navy);border-radius:30px;box-shadow:var(--shadow); background:var(--lavender); }
+    .drawer-backdrop { background:rgba(23,54,95,.42); opacity:0; pointer-events:none; transition:opacity .25s; }
+    .drawer-backdrop.open { opacity:1;pointer-events:auto; }
+    .cart-drawer { transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+    .cart-drawer.open { transform:translateX(0); }
+    .cart-row { border-bottom:2px dashed rgba(23,54,95,.25); }
+    .quantity-button { width:29px;height:29px;border-radius:9px;border:2px solid var(--navy);background:#fff;display:grid;place-items:center;color:var(--navy);font-weight:800; }
+    .mobile-menu { max-height:0; overflow:hidden; transition:max-height .28s ease; }
+    .mobile-menu.open { max-height:300px; }
+    .toast { opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .2s,transform .2s; }
+    .toast.show { opacity:1; transform:translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *,*:before,*:after { animation-duration:.001ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.001ms!important; }
+    }
+    @media (max-width: 640px) {
+      .hero-card { border-radius:27px; }
+      .collection-card { min-height:290px; border-radius:25px; }
+      .toy-scene { transform:scale(.82); transform-origin:bottom right; right:3px; bottom:4px; }
+      .product-image-wrap { height:145px; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/codelet/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..aOCdGKOgcfkgtKJ-.E7OjqvBHRe4LrnC9M0en9HO7ZBjAXMXJUWC5pqexKIxqN1-pp6D-YYQvoJ0Jrc7oCRGrHLQe3Do30HqDeM5hBWPEVZrTsOrFpBMB77JiSXHqOwQEvNAwrGxtKqpVRUBQm9JglyhyeTZJ-Sq-UhghcNu8YMAkGYZw9rtfzCWT18kspd3o0WEYmNtPwuISLBEfqSsozTBZ76IHSAooCJm9FP3FbDEk3JnWlXJLuROvMHzsB5L2qHcGNo7FNOlGI86sHeCRv0Pzm21HO792BGw4eVQYRvZYbEcPqlKha-E1KrSk5dACMEKIFW2YvSjkSDqZ3EqAikQ214U3Aceg0R7kEXSIeaoCRgjIkTSpjVDRtXU72xsKz3hhHt6IBj0gtj7D_ZlJBFxklQbQnm1BTeu0GRDaVsud0uC94s0q12Eylhy1XlxuB2Wi9EeldUjXByvHAO2Bp2xi1inkPO3sR6kyxYcFMUI94wPEAw.8Z1rAmPbeZLpoNPuklQelw/data_sdk.js?pin_id=ecfa0a5ebc911f3ad49657b7ff3986ec" type="text/javascript"></script>
+  <script src="/codelet/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..aOCdGKOgcfkgtKJ-.E7OjqvBHRe4LrnC9M0en9HO7ZBjAXMXJUWC5pqexKIxqN1-pp6D-YYQvoJ0Jrc7oCRGrHLQe3Do30HqDeM5hBWPEVZrTsOrFpBMB77JiSXHqOwQEvNAwrGxtKqpVRUBQm9JglyhyeTZJ-Sq-UhghcNu8YMAkGYZw9rtfzCWT18kspd3o0WEYmNtPwuISLBEfqSsozTBZ76IHSAooCJm9FP3FbDEk3JnWlXJLuROvMHzsB5L2qHcGNo7FNOlGI86sHeCRv0Pzm21HO792BGw4eVQYRvZYbEcPqlKha-E1KrSk5dACMEKIFW2YvSjkSDqZ3EqAikQ214U3Aceg0R7kEXSIeaoCRgjIkTSpjVDRtXU72xsKz3hhHt6IBj0gtj7D_ZlJBFxklQbQnm1BTeu0GRDaVsud0uC94s0q12Eylhy1XlxuB2Wi9EeldUjXByvHAO2Bp2xi1inkPO3sR6kyxYcFMUI94wPEAw.8Z1rAmPbeZLpoNPuklQelw/editing_sdk.js?pin_id=ecfa0a5ebc911f3ad49657b7ff3986ec" type="text/javascript"></script>
+  <script src="/codelet/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..aOCdGKOgcfkgtKJ-.E7OjqvBHRe4LrnC9M0en9HO7ZBjAXMXJUWC5pqexKIxqN1-pp6D-YYQvoJ0Jrc7oCRGrHLQe3Do30HqDeM5hBWPEVZrTsOrFpBMB77JiSXHqOwQEvNAwrGxtKqpVRUBQm9JglyhyeTZJ-Sq-UhghcNu8YMAkGYZw9rtfzCWT18kspd3o0WEYmNtPwuISLBEfqSsozTBZ76IHSAooCJm9FP3FbDEk3JnWlXJLuROvMHzsB5L2qHcGNo7FNOlGI86sHeCRv0Pzm21HO792BGw4eVQYRvZYbEcPqlKha-E1KrSk5dACMEKIFW2YvSjkSDqZ3EqAikQ214U3Aceg0R7kEXSIeaoCRgjIkTSpjVDRtXU72xsKz3hhHt6IBj0gtj7D_ZlJBFxklQbQnm1BTeu0GRDaVsud0uC94s0q12Eylhy1XlxuB2Wi9EeldUjXByvHAO2Bp2xi1inkPO3sR6kyxYcFMUI94wPEAw.8Z1rAmPbeZLpoNPuklQelw/resizing_sdk.js?pin_id=ecfa0a5ebc911f3ad49657b7ff3986ec" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="page-shell">
+  <header class="w-full bg-[#fff8e9] border-b-[3px] border-[#17365f] sticky top-0 z-30">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="h-[74px] flex items-center justify-between gap-3">
+     <a href="#home" class="flex items-center gap-3 no-underline shrink-0" aria-label="Wonderland Toys home"> <span class="brand-mark"><i data-lucide="sparkles" style="width:22px;height:22px"></i></span> <span data-template-id="brand-name" class="canva-text scribble text-[22px] sm:text-[25px] font-bold leading-none">Wonderland Toys</span> </a>
+     <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1">
+      <a data-template-id="nav-home" class="canva-link nav-link" href="#home">Home</a> <a data-template-id="nav-collections" class="canva-link nav-link" href="#collections">Collections</a> <a data-template-id="nav-new" class="canva-link nav-link" href="#seasonal">New &amp; Now</a> <a data-template-id="nav-gifts" class="canva-link nav-link" href="#gifts">Gift guide</a>
+     </nav>
+     <div class="flex items-center gap-1">
+      <button id="header-search-button" class="icon-button hidden sm:grid" type="button" aria-label="Focus collection search"> <i data-lucide="search" style="width:21px;height:21px"></i> </button> <button id="wishlist-summary" class="icon-button" type="button" aria-label="View saved wishlist items"> <i data-lucide="heart" style="width:21px;height:21px"></i> <span id="wishlist-count" class="count-bubble">0</span> </button> <button id="cart-open" class="icon-button" type="button" aria-label="Open cart"> <i data-lucide="shopping-bag" style="width:21px;height:21px"></i> <span id="cart-count" class="count-bubble">0</span> </button> <button id="menu-toggle" class="icon-button lg:hidden" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu"> <i data-lucide="menu" style="width:23px;height:23px"></i> </button>
+     </div>
+    </div>
+    <nav id="mobile-nav" aria-label="Mobile navigation" class="mobile-menu lg:hidden">
+     <div class="pb-4 grid grid-cols-2 gap-2">
+      <a data-template-id="mobile-nav-home" class="canva-link nav-link bg-white text-center border-2 border-[#17365f]" href="#home">Home</a> <a data-template-id="mobile-nav-collections" class="canva-link nav-link bg-white text-center border-2 border-[#17365f]" href="#collections">Collections</a> <a data-template-id="mobile-nav-new" class="canva-link nav-link bg-white text-center border-2 border-[#17365f]" href="#seasonal">New &amp; Now</a> <a data-template-id="mobile-nav-gifts" class="canva-link nav-link bg-white text-center border-2 border-[#17365f]" href="#gifts">Gift guide</a>
+     </div>
+    </nav>
+   </div>
+  </header>
+  <main id="home">
+   <section class="relative paper-dots bg-[#fff8e9] py-8 sm:py-12">
+    <div class="top-wave -left-24 -top-24"></div>
+    <div class="top-wave right-[-90px] bottom-[-145px] bg-[#cdb8f5]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative">
+     <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm font-bold mb-6">
+      <a data-template-id="breadcrumb-home" class="canva-link text-[#17365f] hover:underline" href="#home">Home</a> <i data-lucide="chevron-right" aria-hidden="true" style="width:15px;height:15px"></i> <span data-template-id="breadcrumb-current" class="canva-text text-[#4f6684]">Collections</span>
+     </nav>
+     <div class="hero-card relative rounded-[34px] px-6 py-10 sm:px-10 sm:py-14">
+      <span class="cloud top-9 right-[13%]"></span> <span class="cloud bottom-10 left-[3%] scale-75"></span>
+      <div class="relative max-w-2xl">
+       <p data-template-id="hero-eyebrow" class="canva-text scribble font-bold text-[15px] uppercase tracking-[.14em] mb-3">Play, sorted your way</p>
+       <h1 data-template-id="hero-title" class="canva-text scribble font-bold text-[clamp(2.45rem,6vw,5rem)] leading-[.94] max-w-xl">Shop by collection</h1>
+       <p data-template-id="hero-copy" class="canva-text mt-5 max-w-xl text-[17px] sm:text-[19px] font-bold leading-relaxed">Big ideas, tiny treasures, and every kind of make-believe. Find the right kind of play for the little wonder in your world.</p>
+      </div>
+      <div class="absolute right-4 bottom-2 sm:right-12 sm:bottom-7 w-40 h-40 sm:w-56 sm:h-56" aria-hidden="true">
+       <div class="toy-shadow !w-[150px] !h-[23px] bottom-0 left-8"></div>
+       <div class="block one !w-[72px] !h-[72px] !left-3 !bottom-8"></div>
+       <div class="block two !w-[82px] !h-[51px] !left-[69px] !bottom-12"></div>
+       <div class="block three !w-[60px] !h-[60px] !left-[61px] !bottom-[73px]"></div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="collections" class="w-full bg-white py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+     <div class="flex flex-col xl:flex-row xl:items-end xl:justify-between gap-5 mb-7">
+      <div>
+       <p data-template-id="collections-kicker" class="canva-text scribble text-[#ff806f] font-bold uppercase tracking-[.13em] text-sm mb-2">Pick a play path</p>
+       <h2 data-template-id="collections-heading" class="canva-text scribble font-bold text-[clamp(2rem,4vw,3.25rem)] leading-none">A whole world to explore</h2>
+      </div>
+      <p data-template-id="collections-note" class="canva-text max-w-md font-bold text-[#4f6684] leading-relaxed">Browse by what sparks their curiosity, then let the adventures begin.</p>
+     </div>
+     <div class="flex flex-col gap-4 mb-8">
+      <div class="filter-row flex gap-2 overflow-x-auto pb-2" aria-label="Filter collections">
+       <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">All play</button> <button class="filter-chip" type="button" data-filter="stem" aria-pressed="false">Building &amp; STEM</button> <button class="filter-chip" type="button" data-filter="pretend" aria-pressed="false">Pretend play</button> <button class="filter-chip" type="button" data-filter="soft" aria-pressed="false">Soft &amp; cuddly</button> <button class="filter-chip" type="button" data-filter="creative" aria-pressed="false">Creative time</button> <button class="filter-chip" type="button" data-filter="gifts" aria-pressed="false">Gifts</button>
+      </div>
+      <div class="grid sm:grid-cols-[1fr_200px] gap-3">
+       <div class="relative">
+        <label data-template-id="collection-search-label" class="canva-text sr-only" for="collection-search">Search collections</label> <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-[#17365f]" style="width:19px;height:19px"></i> <input id="collection-search" class="w-full min-h-[50px] pl-11 pr-4 rounded-2xl border-[2px] border-[#17365f] bg-[#fffdf8] font-bold placeholder:text-[#71849e]" type="search">
+       </div>
+       <div>
+        <label data-template-id="collection-sort-label" class="canva-text sr-only" for="collection-sort">Sort collections</label> <select id="collection-sort" class="w-full min-h-[50px] px-4 rounded-2xl border-[2px] border-[#17365f] bg-[#fffdf8] font-bold text-[#17365f]"> <option value="featured">Sort: Featured</option> <option value="az">Sort: A–Z</option> <option value="count">Sort: Most toys</option> </select>
+       </div>
+      </div>
+     </div>
+     <p id="collection-results" class="font-bold text-[#4f6684] mb-5" aria-live="polite">6 collections to explore</p>
+     <div id="collection-grid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <article id="building-stem" class="collection-card bg-[#c9efff]" data-category="stem" data-count="84" data-title="Building STEM">
+       <p data-template-id="collection-building-tag" class="canva-tag inline-block rounded-full bg-white border-2 border-[#17365f] px-3 py-1 scribble text-sm font-bold">Curious builders</p>
+       <h3 data-template-id="collection-building-title" class="canva-text scribble text-[30px] leading-none font-bold mt-5 max-w-[58%]">Building &amp; STEM</h3>
+       <p data-template-id="collection-building-copy" class="canva-text mt-3 max-w-[57%] font-bold leading-snug">Stack, click, test and invent bright new ideas.</p>
+       <p data-template-id="collection-building-count" class="canva-text mt-4 text-sm font-extrabold">84 playful picks</p><a data-template-id="collection-building-action" class="canva-link action-link absolute left-5 bottom-5" href="#seasonal">Shop collection →</a>
+       <div class="toy-scene" aria-hidden="true">
+        <div class="toy-shadow"></div>
+        <div class="block one"></div>
+        <div class="block two"></div>
+        <div class="block three"></div>
+       </div>
+      </article>
+      <article id="pretend-play" class="collection-card bg-[#ffe2a8]" data-category="pretend" data-count="62" data-title="Pretend Play">
+       <p data-template-id="collection-pretend-tag" class="canva-tag inline-block rounded-full bg-white border-2 border-[#17365f] px-3 py-1 scribble text-sm font-bold">Imagine more</p>
+       <h3 data-template-id="collection-pretend-title" class="canva-text scribble text-[30px] leading-none font-bold mt-5 max-w-[57%]">Pretend Play</h3>
+       <p data-template-id="collection-pretend-copy" class="canva-text mt-3 max-w-[56%] font-bold leading-snug">For tiny chefs, space captains, vets and heroes.</p>
+       <p data-template-id="collection-pretend-count" class="canva-text mt-4 text-sm font-extrabold">62 playful picks</p><a data-template-id="collection-pretend-action" class="canva-link action-link absolute left-5 bottom-5" href="#seasonal">Shop collection →</a>
+       <div class="toy-scene" aria-hidden="true">
+        <div class="toy-shadow"></div>
+        <div class="rocket"></div>
+       </div>
+      </article>
+      <article id="plush-friends" class="collection-card bg-[#f0ddff]" data-category="soft" data-count="47" data-title="Plush Friends">
+       <p data-template-id="collection-plush-tag" class="canva-tag inline-block rounded-full bg-white border-2 border-[#17365f] px-3 py-1 scribble text-sm font-bold">Soft sidekicks</p>
+       <h3 data-template-id="collection-plush-title" class="canva-text scribble text-[30px] leading-none font-bold mt-5 max-w-[58%]">Plush Friends</h3>
+       <p data-template-id="collection-plush-copy" class="canva-text mt-3 max-w-[56%] font-bold leading-snug">Cuddly companions for naptime, bedtime and beyond.</p>
+       <p data-template-id="collection-plush-count" class="canva-text mt-4 text-sm font-extrabold">47 playful picks</p><a data-template-id="collection-plush-action" class="canva-link action-link absolute left-5 bottom-5" href="#seasonal">Shop collection →</a>
+       <div class="toy-scene" aria-hidden="true">
+        <div class="toy-shadow"></div>
+        <div class="bear"></div>
+       </div>
+      </article>
+      <article id="outdoor-fun" class="collection-card bg-[#c9f3de]" data-category="outdoor" data-count="39" data-title="Outdoor Fun">
+       <p data-template-id="collection-outdoor-tag" class="canva-tag inline-block rounded-full bg-white border-2 border-[#17365f] px-3 py-1 scribble text-sm font-bold">Fresh-air fun</p>
+       <h3 data-template-id="collection-outdoor-title" class="canva-text scribble text-[30px] leading-none font-bold mt-5 max-w-[57%]">Outdoor Fun</h3>
+       <p data-template-id="collection-outdoor-copy" class="canva-text mt-3 max-w-[58%] font-bold leading-snug">Big backyard energy for every sunny-day explorer.</p>
+       <p data-template-id="collection-outdoor-count" class="canva-text mt-4 text-sm font-extrabold">39 playful picks</p><a data-template-id="collection-outdoor-action" class="canva-link action-link absolute left-5 bottom-5" href="#seasonal">Shop collection →</a>
+       <div class="toy-scene" aria-hidden="true">
+        <div class="toy-shadow"></div>
+        <div class="ball"></div>
+       </div>
+      </article>
+      <article id="arts-crafts" class="collection-card bg-[#ffd8d1]" data-category="creative" data-count="71" data-title="Arts Crafts">
+       <p data-template-id="collection-arts-tag" class="canva-tag inline-block rounded-full bg-white border-2 border-[#17365f] px-3 py-1 scribble text-sm font-bold">Make a mess</p>
+       <h3 data-template-id="collection-arts-title" class="canva-text scribble text-[30px] leading-none font-bold mt-5 max-w-[57%]">Arts &amp; Crafts</h3>
+       <p data-template-id="collection-arts-copy" class="canva-text mt-3 max-w-[57%] font-bold leading-snug">Colour, cut, stamp and make every day brighter.</p>
+       <p data-template-id="collection-arts-count" class="canva-text mt-4 text-sm font-extrabold">71 playful picks</p><a data-template-id="collection-arts-action" class="canva-link action-link absolute left-5 bottom-5" href="#seasonal">Shop collection →</a>
+       <div class="toy-scene" aria-hidden="true">
+        <div class="toy-shadow"></div>
+        <div class="crayon bg-[#ff806f] left-[31px] rotate-[-20deg]"></div>
+        <div class="crayon bg-[#ffd95a] left-[66px] rotate-[6deg]"></div>
+        <div class="crayon bg-[#91d9f7] left-[99px] rotate-[25deg]"></div>
+       </div>
+      </article>
+      <article id="gifts" class="collection-card bg-[#e4dcff]" data-category="gifts" data-count="55" data-title="Gifts Under 50">
+       <p data-template-id="collection-gifts-tag" class="canva-tag inline-block rounded-full bg-white border-2 border-[#17365f] px-3 py-1 scribble text-sm font-bold">Little big surprises</p>
+       <h3 data-template-id="collection-gifts-title" class="canva-text scribble text-[30px] leading-none font-bold mt-5 max-w-[59%]">Gifts Under $50</h3>
+       <p data-template-id="collection-gifts-copy" class="canva-text mt-3 max-w-[58%] font-bold leading-snug">Wonder-filled gifts that make every budget beam.</p>
+       <p data-template-id="collection-gifts-count" class="canva-text mt-4 text-sm font-extrabold">55 playful picks</p><a data-template-id="collection-gifts-action" class="canva-link action-link absolute left-5 bottom-5" href="#seasonal">Shop collection →</a>
+       <div class="toy-scene" aria-hidden="true">
+        <div class="toy-shadow"></div>
+        <div class="gift"></div>
+       </div>
+      </article>
+     </div>
+     <p id="no-collections" class="hidden rounded-3xl border-2 border-dashed border-[#17365f] p-10 text-center font-bold text-[#4f6684]">No collections match that search. Try another playful word!</p>
+    </div>
+   </section>
+   <section id="seasonal" class="w-full bg-[#fff3d5] py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+     <div class="rounded-[32px] border-[3px] border-[#17365f] bg-[#ff806f] p-6 sm:p-9 shadow-[0_10px_0_rgba(23,54,95,.12)]">
+      <div class="flex flex-col lg:flex-row gap-6 lg:items-end lg:justify-between mb-8">
+       <div class="max-w-2xl">
+        <p data-template-id="featured-eyebrow" class="canva-text scribble font-bold text-sm tracking-[.14em] uppercase mb-2">Fresh from the toybox</p>
+        <h2 data-template-id="featured-heading" class="canva-text scribble font-bold text-[clamp(2.1rem,5vw,4rem)] leading-[.94]">New adventures this season</h2>
+        <p data-template-id="featured-copy" class="canva-text mt-4 font-bold text-[17px] leading-relaxed max-w-xl">A joyful little lineup made for bright ideas, busy hands and big backyard stories.</p>
+       </div><a data-template-id="featured-link" class="canva-link inline-flex shrink-0 items-center justify-center min-h-[47px] rounded-2xl border-2 border-[#17365f] bg-white px-5 scribble font-bold text-[#17365f] no-underline hover:bg-[#fff8e9]" href="#collections">See all new toys</a>
+      </div>
+      <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+       <article class="product-card" data-product-id="rainbow-blocks" data-name="Rainbow Builder Set" data-price="32">
+        <div class="product-image-wrap">
+         <img data-template-id="product-blocks-image" class="canva-image" loading="lazy"> <button class="wish-button" type="button" data-wishlist="rainbow-blocks" aria-label="Save Rainbow Builder Set to wishlist"><i data-lucide="heart" style="width:19px;height:19px"></i></button>
+        </div>
+        <div class="p-3 sm:p-4">
+         <h3 data-template-id="product-blocks-name" class="canva-text scribble font-bold leading-tight text-[17px]">Rainbow Builder Set</h3>
+         <p data-template-id="product-blocks-rating" class="canva-text mt-2 text-sm font-extrabold text-[#17365f]">★★★★★  4.9</p>
+         <div class="flex flex-wrap items-end justify-between gap-2 mt-2">
+          <p data-template-id="product-blocks-price" class="canva-text scribble font-bold text-[20px]">$32</p><button data-template-id="product-blocks-add" class="canva-button add-button" type="button" data-add="rainbow-blocks">Add +</button>
+         </div>
+        </div>
+       </article>
+       <article class="product-card" data-product-id="snuggle-bear" data-name="Sunny Snuggle Bear" data-price="24">
+        <div class="product-image-wrap">
+         <img data-template-id="product-bear-image" class="canva-image" loading="lazy"> <button class="wish-button" type="button" data-wishlist="snuggle-bear" aria-label="Save Sunny Snuggle Bear to wishlist"><i data-lucide="heart" style="width:19px;height:19px"></i></button>
+        </div>
+        <div class="p-3 sm:p-4">
+         <h3 data-template-id="product-bear-name" class="canva-text scribble font-bold leading-tight text-[17px]">Sunny Snuggle Bear</h3>
+         <p data-template-id="product-bear-rating" class="canva-text mt-2 text-sm font-extrabold text-[#17365f]">★★★★★  4.8</p>
+         <div class="flex flex-wrap items-end justify-between gap-2 mt-2">
+          <p data-template-id="product-bear-price" class="canva-text scribble font-bold text-[20px]">$24</p><button data-template-id="product-bear-add" class="canva-button add-button" type="button" data-add="snuggle-bear">Add +</button>
+         </div>
+        </div>
+       </article>
+       <article class="product-card" data-product-id="paint-lab" data-name="Little Maker Paint Lab" data-price="28">
+        <div class="product-image-wrap">
+         <img data-template-id="product-paint-image" class="canva-image" loading="lazy"> <button class="wish-button" type="button" data-wishlist="paint-lab" aria-label="Save Little Maker Paint Lab to wishlist"><i data-lucide="heart" style="width:19px;height:19px"></i></button>
+        </div>
+        <div class="p-3 sm:p-4">
+         <h3 data-template-id="product-paint-name" class="canva-text scribble font-bold leading-tight text-[17px]">Little Maker Paint Lab</h3>
+         <p data-template-id="product-paint-rating" class="canva-text mt-2 text-sm font-extrabold text-[#17365f]">★★★★★  5.0</p>
+         <div class="flex flex-wrap items-end justify-between gap-2 mt-2">
+          <p data-template-id="product-paint-price" class="canva-text scribble font-bold text-[20px]">$28</p><button data-template-id="product-paint-add" class="canva-button add-button" type="button" data-add="paint-lab">Add +</button>
+         </div>
+        </div>
+       </article>
+       <article class="product-card" data-product-id="bounce-ball" data-name="Big Backyard Bounce Ball" data-price="18">
+        <div class="product-image-wrap">
+         <img data-template-id="product-ball-image" class="canva-image" loading="lazy"> <button class="wish-button" type="button" data-wishlist="bounce-ball" aria-label="Save Big Backyard Bounce Ball to wishlist"><i data-lucide="heart" style="width:19px;height:19px"></i></button>
+        </div>
+        <div class="p-3 sm:p-4">
+         <h3 data-template-id="product-ball-name" class="canva-text scribble font-bold leading-tight text-[17px]">Big Backyard Bounce Ball</h3>
+         <p data-template-id="product-ball-rating" class="canva-text mt-2 text-sm font-extrabold text-[#17365f]">★★★★☆  4.7</p>
+         <div class="flex flex-wrap items-end justify-between gap-2 mt-2">
+          <p data-template-id="product-ball-price" class="canva-text scribble font-bold text-[20px]">$18</p><button data-template-id="product-ball-add" class="canva-button add-button" type="button" data-add="bounce-ball">Add +</button>
+         </div>
+        </div>
+       </article>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="w-full bg-white py-12 sm:py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+     <div class="newsletter-box relative overflow-hidden p-6 sm:p-10">
+      <div class="absolute w-48 h-48 rounded-full bg-[#ffd95a] -right-16 -top-20 border-[3px] border-[#17365f]"></div>
+      <div class="relative max-w-2xl">
+       <p data-template-id="newsletter-kicker" class="canva-text scribble font-bold text-sm uppercase tracking-[.13em] mb-2">Tiny notes, big joy</p>
+       <h2 data-template-id="newsletter-heading" class="canva-text scribble font-bold text-[clamp(2rem,4vw,3.25rem)] leading-none">A little more wonder in your inbox</h2>
+       <p data-template-id="newsletter-copy" class="canva-text mt-3 font-bold leading-relaxed">Sign up for new toy drops, playful ideas and surprise-worthy gift picks.</p>
+       <form id="newsletter-form" class="mt-6 flex flex-col sm:flex-row gap-3" novalidate>
+        <div class="flex-1">
+         <label data-template-id="newsletter-label" class="canva-text sr-only" for="newsletter-email">Your email address</label> <input id="newsletter-email" class="w-full min-h-[52px] rounded-2xl border-[2px] border-[#17365f] bg-white px-4 font-bold placeholder:text-[#6b7c95]" type="email" autocomplete="email">
+        </div><button data-template-id="newsletter-button" class="canva-button min-h-[52px] rounded-2xl border-[2px] border-[#17365f] bg-[#ffd95a] px-6 scribble font-bold hover:bg-[#ffca29]" type="submit">Join the fun</button>
+       </form>
+       <p id="newsletter-feedback" class="mt-3 min-h-6 font-bold" aria-live="polite"></p>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="w-full bg-[#17365f] py-9">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row gap-5 items-start sm:items-center justify-between">
+    <p data-template-id="footer-brand" class="canva-text scribble text-white font-bold text-xl">Wonderland Toys</p>
+    <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 gap-y-2">
+     <a data-template-id="footer-home" class="canva-link text-white font-bold hover:underline" href="#home">Home</a> <a data-template-id="footer-collections" class="canva-link text-white font-bold hover:underline" href="#collections">Collections</a> <a data-template-id="footer-seasonal" class="canva-link text-white font-bold hover:underline" href="#seasonal">New adventures</a>
+    </nav>
+   </div>
+  </footer>
+  <div id="cart-backdrop" class="drawer-backdrop fixed inset-0 z-40" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="cart-drawer fixed right-0 top-0 z-50 h-full w-full max-w-md bg-[#fff8e9] border-l-[3px] border-[#17365f] shadow-[-12px_0_35px_rgba(23,54,95,.22)] flex flex-col" aria-label="Shopping cart" aria-hidden="true">
+   <div class="flex items-center justify-between px-5 py-5 border-b-[3px] border-[#17365f]">
+    <h2 data-template-id="cart-title" class="canva-text scribble font-bold text-2xl">Your toybox</h2><button id="cart-close" class="icon-button border-2 border-[#17365f] bg-white" type="button" aria-label="Close cart"><i data-lucide="x" style="width:21px;height:21px"></i></button>
+   </div>
+   <div id="cart-items" class="flex-1 overflow-y-auto px-5"></div>
+   <div id="cart-empty" class="p-8 text-center">
+    <div class="w-16 h-16 mx-auto grid place-items-center rounded-[22px] bg-[#c9efff] border-2 border-[#17365f]">
+     <i data-lucide="shopping-bag" style="width:28px;height:28px"></i>
+    </div>
+    <p data-template-id="cart-empty-title" class="canva-text scribble font-bold text-xl mt-4">Your toybox is empty</p>
+    <p data-template-id="cart-empty-copy" class="canva-text mt-2 font-bold text-[#4f6684]">Pick a playful find and it will land right here.</p>
+   </div>
+   <div class="p-5 border-t-[3px] border-[#17365f] bg-white">
+    <div class="flex justify-between gap-4 mb-4 text-lg">
+     <span data-template-id="cart-subtotal-label" class="canva-text scribble font-bold">Subtotal</span> <span id="cart-subtotal" class="scribble font-bold">$0.00</span>
+    </div><button data-template-id="cart-checkout" id="cart-checkout" class="canva-button w-full min-h-[51px] rounded-2xl border-2 border-[#17365f] bg-[#ffd95a] scribble font-bold" type="button">Ready for checkout</button>
+    <p id="cart-message" class="text-center mt-3 text-sm font-bold text-[#4f6684]" aria-live="polite"></p>
+   </div>
+  </aside>
+  <div id="toast" class="toast fixed z-[60] bottom-5 left-1/2 -translate-x-1/2 rounded-full border-2 border-[#17365f] bg-white px-5 py-3 font-bold shadow-lg" role="status" aria-live="polite"></div>
+  <script>
+    const productCatalog = {
+      "rainbow-blocks": { name: "Rainbow Builder Set", price: 32 },
+      "snuggle-bear": { name: "Sunny Snuggle Bear", price: 24 },
+      "paint-lab": { name: "Little Maker Paint Lab", price: 28 },
+      "bounce-ball": { name: "Big Backyard Bounce Ball", price: 18 }
+    };
+
+    const cart = {};
+    const wishlist = new Set();
+    const collectionGrid = document.getElementById("collection-grid");
+    const collectionCards = Array.from(collectionGrid.querySelectorAll(".collection-card"));
+    const searchInput = document.getElementById("collection-search");
+    const sortSelect = document.getElementById("collection-sort");
+    let activeFilter = "all";
+    let toastTimer;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+    }
+
+    function updateWishlist() {
+      document.getElementById("wishlist-count").textContent = wishlist.size;
+      document.querySelectorAll("[data-wishlist]").forEach(button => {
+        const saved = wishlist.has(button.dataset.wishlist);
+        button.classList.toggle("is-wished", saved);
+        button.setAttribute("aria-pressed", String(saved));
+        button.setAttribute("aria-label", `${saved ? "Remove" : "Save"} ${productCatalog[button.dataset.wishlist].name} ${saved ? "from" : "to"} wishlist`);
+      });
+    }
+
+    function updateCart() {
+      const count = Object.values(cart).reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-count").textContent = count;
+      const cartItems = document.getElementById("cart-items");
+      const existing = new Map([...cartItems.children].map(node => [node.dataset.cartId, node]));
+      let subtotal = 0;
+
+      Object.entries(cart).forEach(([id, item]) => {
+        subtotal += item.price * item.qty;
+        let row = existing.get(id);
+        if (!row) {
+          row = document.createElement("div");
+          row.dataset.cartId = id;
+          row.className = "cart-row py-4 flex gap-3 items-center";
+          row.innerHTML = `
+            <div class="w-12 h-12 shrink-0 rounded-xl border-2 border-[#17365f] bg-[#c9efff] grid place-items-center"><i data-lucide="sparkles" style="width:21px;height:21px"></i></div>
+            <div class="min-w-0 flex-1">
+              <p class="cart-item-name scribble font-bold leading-tight"></p>
+              <p class="cart-item-price text-sm font-bold text-[#4f6684] mt-1"></p>
+              <div class="flex items-center gap-2 mt-2">
+                <button class="quantity-button" type="button" data-cart-action="minus" aria-label="Decrease quantity">−</button>
+                <span class="cart-item-qty font-extrabold min-w-[18px] text-center"></span>
+                <button class="quantity-button" type="button" data-cart-action="plus" aria-label="Increase quantity">+</button>
+                <button class="ml-auto text-sm font-extrabold underline decoration-2 underline-offset-4" type="button" data-cart-action="remove">Remove</button>
+              </div>
+            </div>`;
+          row.querySelectorAll("[data-cart-action]").forEach(button => button.addEventListener("click", () => changeCart(id, button.dataset.cartAction)));
+          cartItems.appendChild(row);
+          lucide.createIcons();
+        }
+        row.querySelector(".cart-item-name").textContent = item.name;
+        row.querySelector(".cart-item-price").textContent = `$${item.price.toFixed(2)}`;
+        row.querySelector(".cart-item-qty").textContent = item.qty;
+        existing.delete(id);
+      });
+      existing.forEach(node => node.remove());
+      document.getElementById("cart-empty").classList.toggle("hidden", count > 0);
+      document.getElementById("cart-subtotal").textContent = `$${subtotal.toFixed(2)}`;
+    }
+
+    function changeCart(id, action) {
+      if (!cart[id]) return;
+      if (action === "plus") cart[id].qty += 1;
+      if (action === "minus") cart[id].qty -= 1;
+      if (action === "remove" || cart[id].qty <= 0) delete cart[id];
+      updateCart();
+    }
+
+    function addToCart(id) {
+      const product = productCatalog[id];
+      if (!cart[id]) cart[id] = { ...product, qty: 0 };
+      cart[id].qty += 1;
+      updateCart();
+      showToast(`${product.name} is in your cart!`);
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cart-drawer").classList.toggle("open", open);
+      document.getElementById("cart-drawer").setAttribute("aria-hidden", String(!open));
+      document.getElementById("cart-backdrop").classList.toggle("open", open);
+      document.getElementById("cart-backdrop").setAttribute("aria-hidden", String(!open));
+      if (open) document.getElementById("cart-close").focus();
+    }
+
+    function applyCollectionFilters() {
+      const term = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      collectionCards.forEach(card => {
+        const matchesFilter = activeFilter === "all" || card.dataset.category === activeFilter;
+        const matchesSearch = !term || card.textContent.toLowerCase().includes(term);
+        const show = matchesFilter && matchesSearch;
+        card.classList.toggle("hidden", !show);
+        if (show) visible++;
+      });
+      document.getElementById("collection-results").textContent = `${visible} collection${visible === 1 ? "" : "s"} to explore`;
+      document.getElementById("no-collections").classList.toggle("hidden", visible !== 0);
+    }
+
+    function sortCollections() {
+      const cards = [...collectionCards];
+      if (sortSelect.value === "az") cards.sort((a,b) => a.dataset.title.localeCompare(b.dataset.title));
+      if (sortSelect.value === "count") cards.sort((a,b) => Number(b.dataset.count) - Number(a.dataset.count));
+      if (sortSelect.value === "featured") cards.sort((a,b) => collectionCards.indexOf(a) - collectionCards.indexOf(b));
+      cards.forEach(card => collectionGrid.appendChild(card));
+      applyCollectionFilters();
+    }
+
+    document.getElementById("menu-toggle").addEventListener("click", () => {
+      const menu = document.getElementById("mobile-nav");
+      const open = menu.classList.toggle("open");
+      document.getElementById("menu-toggle").setAttribute("aria-expanded", String(open));
+    });
+    document.querySelectorAll("#mobile-nav a").forEach(link => link.addEventListener("click", () => {
+      document.getElementById("mobile-nav").classList.remove("open");
+      document.getElementById("menu-toggle").setAttribute("aria-expanded", "false");
+    }));
+    document.getElementById("header-search-button").addEventListener("click", () => {
+      document.getElementById("collections").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => searchInput.focus(), 250);
+    });
+    document.getElementById("cart-open").addEventListener("click", () => toggleCart(true));
+    document.getElementById("cart-close").addEventListener("click", () => toggleCart(false));
+    document.getElementById("cart-backdrop").addEventListener("click", () => toggleCart(false));
+    document.getElementById("wishlist-summary").addEventListener("click", () => {
+      showToast(wishlist.size ? `${wishlist.size} playful favourite${wishlist.size === 1 ? "" : "s"} saved!` : "Tap a heart to save a favourite.");
+    });
+    document.querySelectorAll("[data-wishlist]").forEach(button => button.addEventListener("click", () => {
+      const id = button.dataset.wishlist;
+      wishlist.has(id) ? wishlist.delete(id) : wishlist.add(id);
+      updateWishlist();
+      showToast(wishlist.has(id) ? "Saved to your wishlist!" : "Removed from your wishlist.");
+    }));
+    document.querySelectorAll("[data-add]").forEach(button => button.addEventListener("click", () => addToCart(button.dataset.add)));
+    document.querySelectorAll(".filter-chip").forEach(chip => chip.addEventListener("click", () => {
+      activeFilter = chip.dataset.filter;
+      document.querySelectorAll(".filter-chip").forEach(item => {
+        const selected = item === chip;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+      applyCollectionFilters();
+    }));
+    searchInput.addEventListener("input", applyCollectionFilters);
+    sortSelect.addEventListener("change", sortCollections);
+
+    document.getElementById("newsletter-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const email = document.getElementById("newsletter-email");
+      const feedback = document.getElementById("newsletter-feedback");
+      if (!email.validity.valid) {
+        feedback.textContent = "Please pop in a valid email address.";
+        feedback.className = "mt-3 min-h-6 font-bold text-[#a12727]";
+        email.focus();
+        return;
+      }
+      feedback.textContent = "You’re on the list for fresh play inspiration!";
+      feedback.className = "mt-3 min-h-6 font-bold text-[#17365f]";
+      email.value = "";
+    });
+
+    document.getElementById("cart-checkout").addEventListener("click", () => {
+      const hasItems = Object.keys(cart).length > 0;
+      document.getElementById("cart-message").textContent = hasItems ? "Your cart is ready for checkout in the Wonderland store." : "Add a playful find before heading to checkout.";
+    });
+
+    lucide.createIcons();
+    updateCart();
+    updateWishlist();
+  </script>
+ </body>
+</html>

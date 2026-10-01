@@ -1,0 +1,45 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "use_resource": true,
+        "kicker": "Play, sorted your way",
+        "heading": "Collection",
+        "text": "",
+        "illustration": "blocks",
+        "show_breadcrumb": true,
+        "card_color": "#aee4f5",
+        "background": "#fff9ee"
+      }
+    },
+    "grid": {
+      "type": "main-collection",
+      "settings": {
+        "per_page": 16,
+        "columns": 3,
+        "card_layout": "stacked",
+        "enable_filters": true,
+        "enable_sorting": true,
+        "background": "#ffffff"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "style": "card",
+        "kicker": "Tiny notes, big joy",
+        "heading": "A little more wonder in your inbox",
+        "text": "<p>Sign up for new toy drops, playful ideas and surprise-worthy gift picks.</p>",
+        "button_label": "Join the fun",
+        "background": "#ffffff",
+        "card_color": "#c9b7f7"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "grid",
+    "newsletter"
+  ]
+}

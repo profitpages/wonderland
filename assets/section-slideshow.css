@@ -1,0 +1,36 @@
+/* Slideshow — reuses .hero styles from base.css */
+.slideshow { display: block; position: relative; overflow: hidden; }
+.slideshow__track { display: grid; }
+.slideshow__slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s; }
+.slideshow__slide.is-active { opacity: 1; visibility: visible; }
+.slideshow--tall .slideshow__slide { min-height: min(80vh, 760px); display: grid; align-items: center; }
+.hero__grid--reverse .hero__media { order: -1; }
+.slideshow__toy, .slideshow__robot { position: relative; height: 360px; display: grid; place-items: center; }
+.slideshow__toy .toy-scene { position: relative; inset: auto; transform: scale(2.1); }
+.slideshow__robot .robot-scene { position: absolute; }
+
+.slideshow__controls {
+  position: absolute; left: 0; right: 0; bottom: 22px; z-index: 3;
+  display: flex; align-items: center; gap: 10px; pointer-events: none;
+}
+.slideshow__controls > * { pointer-events: auto; }
+.slideshow__dots { display: flex; gap: 8px; padding: 9px 12px; background: var(--paper); border: 2px solid var(--ink); border-radius: 999px; box-shadow: var(--shadow-sm); }
+.slideshow__dot { width: 12px; height: 12px; padding: 0; border: 2px solid var(--ink); border-radius: 999px; background: #fff; transition: width .25s, background-color .25s; }
+.slideshow__dot.is-active { width: 30px; background: var(--yellow); }
+.slideshow__pause { margin-left: auto; }
+.slideshow__pause-icon { width: 12px; height: 14px; border-left: 4px solid var(--ink); border-right: 4px solid var(--ink); }
+.slideshow.is-paused .slideshow__pause-icon { width: 0; height: 0; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent var(--ink); margin-left: 3px; }
+
+@media (max-width: 989px) {
+  .hero__grid--reverse .hero__media { order: 0; }
+  .slideshow__slide .hero__grid { padding-bottom: 50px; }
+}
+@media (max-width: 749px) {
+  .slideshow__toy, .slideshow__robot { height: 260px; }
+  .slideshow__toy .toy-scene { transform: scale(1.5); }
+  .slideshow__robot .robot { zoom: .8; }
+  .slideshow__controls { bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slideshow__slide { transition: none; }
+}

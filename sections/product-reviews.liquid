@@ -1,0 +1,79 @@
+{%- comment -%}
+  Reviews: drop your reviews app block (Judge.me, Okendo, Yotpo…) into this section.
+  Until an app block is added, a styled summary from the reviews metafields shows,
+  plus optional hand-picked quote blocks.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign has_app = false
+  for block in section.blocks
+    if block.type == '@app'
+      assign has_app = true
+    endif
+  endfor
+  assign r = product.metafields.reviews.rating.value
+  assign count = product.metafields.reviews.rating_count.value | default: 0
+-%}
+<section class="section" id="reviews" style="--section-bg: {{ s.background }};">
+  <div class="container">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading -%}
+
+    {%- unless has_app -%}
+      {%- if r != blank -%}
+        <div class="review-summary" style="--summary-bg: {{ s.summary_color }};">
+          <p class="review-summary__score">{{ r.rating | round: 1 }}</p>
+          <div>
+            {%- render 'rating', product: product -%}
+            <p class="review-summary__count">{{ 'products.based_on' | t: count: count }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endunless -%}
+
+    <div class="review-grid">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            <div class="review-app">{% render block %}</div>
+          {%- when 'review' -%}
+            <figure class="review-card" {{ block.shopify_attributes }}>
+              <figcaption class="review-card__name">
+                <span class="avatar" aria-hidden="true">{{ block.settings.name | slice: 0 }}</span>
+                {{ block.settings.name | escape }}
+              </figcaption>
+              <div class="quote-card__stars" aria-label="{{ 'products.rating' | t: rating: block.settings.stars, max: 5 }}">{%- for i in (1..block.settings.stars) -%}★{%- endfor -%}</div>
+              <blockquote>{{ block.settings.quote | escape }}</blockquote>
+              {%- if block.settings.detail != blank -%}<p class="review-card__date">{{ block.settings.detail | escape }}</p>{%- endif -%}
+            </figure>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product reviews",
+  "class": "section-product-reviews",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Real families, real play" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Parents are saying" },
+    { "type": "color", "id": "summary_color", "label": "Summary card color", "default": "#c9b7f7" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" },
+    { "type": "paragraph", "content": "Install a reviews app, then add its block here. The rating summary reads the standard reviews metafields." }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "review",
+      "name": "Featured review",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Sam R." },
+        { "type": "textarea", "id": "quote", "label": "Review", "default": "A whole afternoon of ideas. The guide got us started and then the stories took over." },
+        { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "text", "id": "detail", "label": "Detail", "default": "Verified buyer" }
+      ]
+    }
+  ]
+}
+{% endschema %}

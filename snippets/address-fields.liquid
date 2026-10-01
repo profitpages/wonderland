@@ -1,0 +1,25 @@
+{{ form.errors | default_errors }}
+<div class="field-grid">
+  <label class="field"><span class="field-label">{{ 'customer.first_name' | t }}</span><input class="input" type="text" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name"></label>
+  <label class="field"><span class="field-label">{{ 'customer.last_name' | t }}</span><input class="input" type="text" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name"></label>
+</div>
+<label class="field"><span class="field-label">{{ 'customer.company' | t }}</span><input class="input" type="text" name="address[company]" value="{{ form.company }}" autocomplete="organization"></label>
+<label class="field"><span class="field-label">{{ 'customer.address1' | t }}</span><input class="input" type="text" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1"></label>
+<label class="field"><span class="field-label">{{ 'customer.address2' | t }}</span><input class="input" type="text" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2"></label>
+<div class="field-grid">
+  <label class="field"><span class="field-label">{{ 'customer.city' | t }}</span><input class="input" type="text" name="address[city]" value="{{ form.city }}" autocomplete="address-level2"></label>
+  <label class="field"><span class="field-label">{{ 'customer.zip' | t }}</span><input class="input" type="text" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code"></label>
+</div>
+<div class="field-grid">
+  <label class="field"><span class="field-label">{{ 'customer.country' | t }}</span>
+    <select class="select" name="address[country]" data-default="{{ form.country }}" autocomplete="country">{{ all_country_option_tags }}</select>
+  </label>
+  <label class="field"><span class="field-label">{{ 'customer.province' | t }}</span>
+    <input class="input" type="text" name="address[province]" value="{{ form.province }}" autocomplete="address-level1">
+  </label>
+</div>
+<label class="field"><span class="field-label">{{ 'customer.phone' | t }}</span><input class="input" type="tel" name="address[phone]" value="{{ form.phone }}" autocomplete="tel"></label>
+<label class="check">
+  {{ form.set_as_default_checkbox }}
+  <span class="check__label">{{ 'customer.set_default' | t }}</span>
+</label>

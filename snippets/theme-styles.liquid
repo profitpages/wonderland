@@ -1,0 +1,61 @@
+{%- comment -%}
+  Fonts + design tokens generated from theme settings.
+{%- endcomment -%}
+{%- if settings.use_wonderland_fonts -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  {%- assign heading_family = '"Fredoka", "Nunito", system-ui, sans-serif' -%}
+  {%- assign body_family = '"Nunito", system-ui, sans-serif' -%}
+  {%- assign heading_weight = 700 -%}
+{%- else -%}
+  {%- assign heading_family = settings.type_header_font.family | append: ', ' | append: settings.type_header_font.fallback_families -%}
+  {%- assign body_family = settings.type_body_font.family | append: ', ' | append: settings.type_body_font.fallback_families -%}
+  {%- assign heading_weight = settings.type_header_font.weight -%}
+{%- endif -%}
+
+{%- liquid
+  assign so = settings.shadow_offset
+  assign so_y = so | plus: 1
+-%}
+
+<style>
+  {%- unless settings.use_wonderland_fonts -%}
+    {{ settings.type_header_font | font_face: font_display: 'swap' }}
+    {{ settings.type_body_font | font_face: font_display: 'swap' }}
+    {%- assign body_bold = settings.type_body_font | font_modify: 'weight', 'bolder' -%}
+    {{ body_bold | font_face: font_display: 'swap' }}
+  {%- endunless -%}
+
+  :root {
+    --ink: {{ settings.color_ink }};
+    --ink-rgb: {{ settings.color_ink.red }}, {{ settings.color_ink.green }}, {{ settings.color_ink.blue }};
+    --ink-soft: {{ settings.color_ink_soft }};
+    --cream: {{ settings.color_cream }};
+    --paper: {{ settings.color_paper }};
+    --coral: {{ settings.color_coral }};
+    --yellow: {{ settings.color_yellow }};
+    --sky: {{ settings.color_sky }};
+    --mint: {{ settings.color_mint }};
+    --lavender: {{ settings.color_lavender }};
+    --btn-primary-text: {{ settings.color_button_primary_text }};
+    --card-btn: {{ settings.color_card_button }};
+    --sale: {{ settings.color_sale }};
+    --stars: {{ settings.color_stars }};
+    --card-image-bg: {{ settings.card_image_bg }};
+
+    --font-heading: {{ heading_family }};
+    --font-heading-weight: {{ heading_weight }};
+    --font-body: {{ body_family }};
+    --heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+    --body-scale: {{ settings.body_scale | divided_by: 100.0 }};
+
+    --radius-card: {{ settings.radius_card }}px;
+    --radius-btn: {{ settings.radius_button }}px;
+    --so: {{ so }}px;
+    --shadow: {{ so }}px {{ so_y }}px 0 var(--ink);
+    --shadow-sm: {{ so | times: 0.6 | round }}px {{ so | times: 0.8 | round }}px 0 var(--ink);
+    --shadow-soft: {{ so }}px {{ so_y }}px 0 rgba(var(--ink-rgb), .14);
+    --page-width: {{ settings.page_width }}px;
+  }
+</style>

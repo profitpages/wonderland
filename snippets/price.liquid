@@ -1,0 +1,48 @@
+{%- comment -%}
+  Usage: {% render 'price', product: product, variant: variant, size: 'large', show_badge: true %}
+{%- endcomment -%}
+{%- liquid
+  if variant
+    assign price = variant.price
+    assign compare = variant.compare_at_price
+    assign available = variant.available
+  else
+    assign price = product.price
+    assign compare = product.compare_at_price
+    assign available = product.available
+  endif
+  assign on_sale = false
+  if compare > price
+    assign on_sale = true
+  endif
+  assign varies = false
+  if variant == blank and product.price_varies
+    assign varies = true
+  endif
+-%}
+<div class="price{% if size == 'large' %} price--large{% endif %}{% if on_sale %} price--on-sale{% endif %}" data-price>
+  {%- if on_sale -%}
+    <span class="visually-hidden">{{ 'products.sale_price' | t }}</span>
+  {%- endif -%}
+  <span class="price__current">
+    {%- if varies -%}{%- assign price_money = price | money -%}{{ 'products.from_price' | t: price: price_money }}{%- else -%}{{ price | money }}{%- endif -%}
+  </span>
+  {%- if on_sale -%}
+    <span class="visually-hidden">{{ 'products.regular_price' | t }}</span>
+    <s class="price__compare">{{ compare | money }}</s>
+    {%- if show_badge -%}
+      {%- assign saved = compare | minus: price | money -%}
+      <span class="price__badge">{{ 'products.save_amount' | t: amount: saved }}</span>
+    {%- endif -%}
+  {%- endif -%}
+  {%- if show_badge and available == false -%}
+    <span class="price__badge price__badge--soldout">{{ 'products.sold_out' | t }}</span>
+  {%- endif -%}
+  {%- if variant.unit_price_measurement -%}
+    <small class="price__unit">
+      {{ variant.unit_price | money }}/
+      {%- if variant.unit_price_measurement.reference_value != 1 -%}{{ variant.unit_price_measurement.reference_value }}{%- endif -%}
+      {{ variant.unit_price_measurement.reference_unit }}
+    </small>
+  {%- endif -%}
+</div>

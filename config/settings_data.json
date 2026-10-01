@@ -1,0 +1,19 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_ink": "#183153",
+      "color_ink_soft": "#49617e",
+      "color_cream": "#fff9ee",
+      "color_paper": "#fffdf8",
+      "color_coral": "#ff826f",
+      "color_yellow": "#ffd84d",
+      "color_sky": "#aee4f5",
+      "color_mint": "#9be1c3",
+      "color_lavender": "#c9b7f7",
+      "use_wonderland_fonts": true,
+      "cart_type": "drawer",
+      "free_shipping_threshold": 50
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Shopify CLI
+.shopify/
+# Build output
+*.zip
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/

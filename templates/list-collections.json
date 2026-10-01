@@ -1,0 +1,139 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "use_resource": false,
+        "kicker": "Play, sorted your way",
+        "heading": "Shop by collection",
+        "text": "<p>Big ideas, tiny treasures, and every kind of make-believe. Find the right kind of play for the little wonder in your world.</p>",
+        "illustration": "blocks",
+        "show_breadcrumb": true,
+        "card_color": "#aee4f5",
+        "background": "#fff9ee"
+      }
+    },
+    "cards": {
+      "type": "collection-cards",
+      "blocks": {
+        "collection_1": {
+          "type": "collection",
+          "settings": {
+            "title": "Building & STEM",
+            "tag": "Curious builders",
+            "text": "Stack, click, test and invent bright new ideas.",
+            "group": "Building & STEM",
+            "illustration": "blocks",
+            "color": "#c9efff"
+          }
+        },
+        "collection_2": {
+          "type": "collection",
+          "settings": {
+            "title": "Pretend Play",
+            "tag": "Imagine more",
+            "text": "For tiny chefs, space captains, vets and heroes.",
+            "group": "Pretend play",
+            "illustration": "rocket",
+            "color": "#ffe2a8"
+          }
+        },
+        "collection_3": {
+          "type": "collection",
+          "settings": {
+            "title": "Plush Friends",
+            "tag": "Soft sidekicks",
+            "text": "Cuddly companions for naptime, bedtime and beyond.",
+            "group": "Soft & cuddly",
+            "illustration": "bear",
+            "color": "#f0ddff"
+          }
+        },
+        "collection_4": {
+          "type": "collection",
+          "settings": {
+            "title": "Outdoor Fun",
+            "tag": "Fresh-air fun",
+            "text": "Big backyard energy for every sunny-day explorer.",
+            "group": "Building & STEM",
+            "illustration": "ball",
+            "color": "#c9f3de"
+          }
+        },
+        "collection_5": {
+          "type": "collection",
+          "settings": {
+            "title": "Arts & Crafts",
+            "tag": "Make a mess",
+            "text": "Colour, cut, stamp and make every day brighter.",
+            "group": "Creative time",
+            "illustration": "crayons",
+            "color": "#ffd8d1"
+          }
+        },
+        "collection_6": {
+          "type": "collection",
+          "settings": {
+            "title": "Gifts Under $50",
+            "tag": "Little big surprises",
+            "text": "Wonder-filled gifts that make every budget beam.",
+            "group": "Gifts",
+            "illustration": "gift",
+            "color": "#e4dcff"
+          }
+        }
+      },
+      "block_order": [
+        "collection_1",
+        "collection_2",
+        "collection_3",
+        "collection_4",
+        "collection_5",
+        "collection_6"
+      ],
+      "settings": {
+        "kicker": "Pick a play path",
+        "heading": "A whole world to explore",
+        "text": "<p>Browse by what sparks their curiosity, then let the adventures begin.</p>",
+        "show_tools": true,
+        "all_label": "All play",
+        "background": "#ffffff"
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "kicker": "Fresh from the toybox",
+        "heading": "New adventures this season",
+        "text": "<p>A joyful little lineup made for bright ideas, busy hands and big backyard stories.</p>",
+        "link_label": "See all new toys",
+        "limit": 4,
+        "columns": 4,
+        "layout": "grid",
+        "card_layout": "inline",
+        "panel": true,
+        "panel_color": "#ff826f",
+        "tint": "#fff4d6",
+        "background": "#fff3d5"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "style": "card",
+        "kicker": "Tiny notes, big joy",
+        "heading": "A little more wonder in your inbox",
+        "text": "<p>Sign up for new toy drops, playful ideas and surprise-worthy gift picks.</p>",
+        "button_label": "Join the fun",
+        "background": "#ffffff",
+        "card_color": "#c9b7f7"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "cards",
+    "featured",
+    "newsletter"
+  ]
+}

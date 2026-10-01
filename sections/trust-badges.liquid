@@ -1,0 +1,63 @@
+{%- assign s = section.settings -%}
+<section class="section section--compact" style="--section-bg: {{ s.background }};">
+  <div class="container">
+    <ul class="trust-grid" role="list">
+      {%- for block in section.blocks -%}
+        <li class="trust-card" {{ block.shopify_attributes }}>
+          <span class="trust-card__icon" style="--icon-bg: {{ block.settings.color }};">{%- render 'icon', name: block.settings.icon, size: 22 -%}</span>
+          <span>
+            <strong>{{ block.settings.title | escape }}</strong>
+            {%- if block.settings.text != blank -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
+          </span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust badges",
+  "class": "section-trust-badges",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon",
+          "options": [
+            { "value": "truck", "label": "Truck" },
+            { "value": "return", "label": "Return" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "star", "label": "Star" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "smile", "label": "Smile" }
+          ],
+          "default": "truck"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Fast shipping" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Ships in 1–2 playful days" },
+        { "type": "color", "id": "color", "label": "Icon background", "default": "#ffd84d" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust badges",
+      "blocks": [
+        { "type": "badge", "settings": { "icon": "truck", "title": "Fast shipping", "text": "Ships in 1–2 playful days", "color": "#ffd84d" } },
+        { "type": "badge", "settings": { "icon": "return", "title": "Easy returns", "text": "30 days for unopened toys", "color": "#9be1c3" } },
+        { "type": "badge", "settings": { "icon": "shield", "title": "Secure checkout", "text": "Safe, encrypted payments", "color": "#aee4f5" } },
+        { "type": "badge", "settings": { "icon": "heart", "title": "Loved by families", "text": "Thousands of happy players", "color": "#c9b7f7" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

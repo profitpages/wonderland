@@ -1,0 +1,5 @@
+{%- render 'icon', name: 'bag', size: 21 -%}
+<span class="count-bubble"{% if cart.item_count == 0 %} hidden{% endif %} data-cart-count>
+  <span aria-hidden="true">{% if cart.item_count < 100 %}{{ cart.item_count }}{% else %}99+{% endif %}</span>
+  <span class="visually-hidden">{{ 'cart.item_count' | t: count: cart.item_count }}</span>
+</span>

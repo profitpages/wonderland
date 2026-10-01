@@ -1,0 +1,364 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "badges_1": {
+          "type": "badges",
+          "settings": {
+            "text": "",
+            "color": "#c9b7f7",
+            "show_age": true,
+            "show_type": true
+          }
+        },
+        "title_2": {
+          "type": "title",
+          "settings": {}
+        },
+        "rating_3": {
+          "type": "rating",
+          "settings": {}
+        },
+        "description_4": {
+          "type": "description",
+          "settings": {
+            "words": 30
+          }
+        },
+        "price_5": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_6": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "inventory_7": {
+          "type": "inventory",
+          "settings": {
+            "threshold": 5
+          }
+        },
+        "buy_buttons_8": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_wishlist": true,
+            "micro_copy": "Secure checkout · Free returns on unopened toys"
+          }
+        },
+        "share_9": {
+          "type": "share",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "badges_1",
+        "title_2",
+        "rating_3",
+        "description_4",
+        "price_5",
+        "variant_picker_6",
+        "inventory_7",
+        "buy_buttons_8",
+        "share_9"
+      ],
+      "settings": {
+        "show_breadcrumb": true,
+        "enable_zoom": true,
+        "enable_sticky": true,
+        "gallery_bg": "#d9f3ff",
+        "background": "#fff9ee"
+      }
+    },
+    "trust": {
+      "type": "trust-badges",
+      "blocks": {
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "title": "Fast shipping",
+            "text": "Ships in 1–2 playful days",
+            "color": "#ffd84d"
+          }
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "icon": "return",
+            "title": "Easy returns",
+            "text": "30 days for unopened toys",
+            "color": "#9be1c3"
+          }
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure checkout",
+            "text": "Safe, encrypted payments",
+            "color": "#aee4f5"
+          }
+        },
+        "badge_4": {
+          "type": "badge",
+          "settings": {
+            "icon": "heart",
+            "title": "Loved by families",
+            "text": "Thousands of happy players",
+            "color": "#c9b7f7"
+          }
+        }
+      },
+      "block_order": [
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4"
+      ],
+      "settings": {
+        "background": "#fff9ee"
+      }
+    },
+    "love": {
+      "type": "feature-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "lightbulb",
+            "title": "Encourages learning",
+            "text": "<p>Little builders explore simple mechanics, patterns, and problem-solving as they play.</p>",
+            "color": "#9be1c3"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "sparkles",
+            "title": "Sparks creativity",
+            "text": "<p>A few suggested builds become hundreds of stories, inventions, and adventures.</p>",
+            "color": "#ffd84d"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "hand",
+            "title": "Made for little hands",
+            "text": "<p>Chunky pieces are easy to hold, connect, take apart, and rebuild.</p>",
+            "color": "#c9b7f7"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "icon": "clock",
+            "title": "Hours of fun",
+            "text": "<p>A guide gets play started, then imagination keeps the adventure moving.</p>",
+            "color": "#aee4f5"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
+      ],
+      "settings": {
+        "kicker": "Playful purpose",
+        "heading": "Why they’ll love it",
+        "columns": 4,
+        "background": "#fff9ee"
+      }
+    },
+    "story": {
+      "type": "story",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "text": "Build together or independently"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "text": "Make three explorer modes"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "text": "Tell a different story every time"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "kicker": "The Wonderland way",
+        "heading": "Made for big little adventures",
+        "text": "<p>It begins with a simple click, then follows wherever a curious mind goes: across a sofa mountain, into a blanket fort, or onto an imaginary new planet.</p>",
+        "button_label": "Start their adventure",
+        "image_first": false,
+        "color": "#aee4f5",
+        "background": "#fff9ee"
+      }
+    },
+    "details": {
+      "type": "collapsible-content",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "heading": "Description",
+            "use_description": true,
+            "open": true
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "heading": "Care instructions",
+            "content": "<p>Wipe with a soft dry cloth. Store pieces in the box after play.</p>"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "heading": "Shipping",
+            "content": "<p>Orders dispatch in 1–2 business days. Delivery timing depends on destination.</p>"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "heading": "Returns",
+            "content": "<p>Unopened items can be returned within 30 days.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ],
+      "settings": {
+        "style": "plain",
+        "heading": "Product details",
+        "faq_schema": false,
+        "background": "#fff9ee"
+      }
+    },
+    "complete": {
+      "type": "product-recommendations",
+      "settings": {
+        "intent": "complementary",
+        "kicker": "Build a bigger day",
+        "heading": "Complete the adventure",
+        "limit": 3,
+        "columns": 3,
+        "layout": "grid",
+        "background": "#fff9ee"
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "intent": "related",
+        "kicker": "More wonder awaits",
+        "heading": "You may also like",
+        "limit": 8,
+        "columns": 3,
+        "layout": "carousel",
+        "background": "#fff9ee"
+      }
+    },
+    "reviews": {
+      "type": "product-reviews",
+      "settings": {
+        "kicker": "Real families, real play",
+        "heading": "Parents are saying",
+        "summary_color": "#c9b7f7",
+        "background": "#fff9ee"
+      }
+    },
+    "faq": {
+      "type": "collapsible-content",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "heading": "What age is this suitable for?",
+            "content": "<p>Check the age badge at the top of the page. Adult help can make early play even more fun.</p>"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "heading": "How long does shipping take?",
+            "content": "<p>Orders dispatch in 1–2 business days. Final delivery timing varies by location.</p>"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "heading": "What is the returns policy?",
+            "content": "<p>Unopened items are eligible for return within 30 days.</p>"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "heading": "Is it safe for little ones?",
+            "content": "<p>Every toy is chosen for durable, kid-friendly materials with smooth, rounded edges. Always check age guidance.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ],
+      "settings": {
+        "style": "card",
+        "kicker": "Helpful answers",
+        "heading": "Questions parents ask",
+        "faq_schema": true,
+        "background": "#fff9ee"
+      }
+    },
+    "cta": {
+      "type": "cta-banner",
+      "settings": {
+        "heading": "Ready for their next adventure?",
+        "text": "<p>Find something they’ll love, learn from and remember.</p>",
+        "add_to_cart": true,
+        "color": "#ff826f",
+        "text_color": "#183153",
+        "background": "#fff9ee"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "trust",
+    "love",
+    "story",
+    "details",
+    "complete",
+    "related",
+    "reviews",
+    "faq",
+    "cta"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": { "type": "menu", "settings": { "heading": "Shop", "menu": "main-menu" } },
+        "help": { "type": "menu", "settings": { "heading": "Help", "menu": "footer" } },
+        "social": { "type": "social", "settings": { "heading": "Follow along" } }
+      },
+      "block_order": ["shop", "help", "social"],
+      "settings": {
+        "background": "#fff9ee",
+        "brand_copy": "<p>Playful pieces for bright beginnings and big imagination.</p>",
+        "bottom_text": "Safe checkout · Easy returns · Big smiles",
+        "show_policies": true,
+        "show_payment_icons": false
+      }
+    }
+  },
+  "order": ["footer"]
+}

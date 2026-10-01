@@ -1,0 +1,256 @@
+{
+ "brand-name": {
+  "text": "Wonderland Toys"
+ },
+ "v": {
+  "color": "#17365f",
+  "weight": "ultrabold",
+  "size": 16.0
+ },
+ "breadcrumb-current": {
+  "text": "Collections"
+ },
+ "breadcrumb-home": {
+  "text": "Home"
+ },
+ "cart-checkout": {
+  "text": "Ready for checkout"
+ },
+ "cart-empty-copy": {
+  "text": "Pick a playful find and it will land right here."
+ },
+ "cart-empty-title": {
+  "text": "Your toybox is empty"
+ },
+ "cart-subtotal-label": {
+  "text": "Subtotal"
+ },
+ "cart-title": {
+  "text": "Your toybox"
+ },
+ "collection-arts-action": {
+  "text": "Shop collection →"
+ },
+ "collection-arts-copy": {
+  "text": "Colour, cut, stamp and make every day brighter."
+ },
+ "collection-arts-count": {
+  "text": "71 playful picks"
+ },
+ "collection-arts-tag": {
+  "text": "Make a mess"
+ },
+ "collection-arts-title": {
+  "text": "Arts & Crafts"
+ },
+ "collection-building-action": {
+  "text": "Shop collection →"
+ },
+ "collection-building-copy": {
+  "text": "Stack, click, test and invent bright new ideas."
+ },
+ "collection-building-count": {
+  "text": "84 playful picks"
+ },
+ "collection-building-tag": {
+  "text": "Curious builders"
+ },
+ "collection-building-title": {
+  "text": "Building & STEM"
+ },
+ "collection-gifts-action": {
+  "text": "Shop collection →"
+ },
+ "collection-gifts-copy": {
+  "text": "Wonder-filled gifts that make every budget beam."
+ },
+ "collection-gifts-count": {
+  "text": "55 playful picks"
+ },
+ "collection-gifts-tag": {
+  "text": "Little big surprises"
+ },
+ "collection-gifts-title": {
+  "text": "Gifts Under $50"
+ },
+ "collection-outdoor-action": {
+  "text": "Shop collection →"
+ },
+ "collection-outdoor-copy": {
+  "text": "Big backyard energy for every sunny-day explorer."
+ },
+ "collection-outdoor-count": {
+  "text": "39 playful picks"
+ },
+ "collection-outdoor-tag": {
+  "text": "Fresh-air fun"
+ },
+ "collection-outdoor-title": {
+  "text": "Outdoor Fun"
+ },
+ "collection-plush-action": {
+  "text": "Shop collection →"
+ },
+ "collection-plush-copy": {
+  "text": "Cuddly companions for naptime, bedtime and beyond."
+ },
+ "collection-plush-count": {
+  "text": "47 playful picks"
+ },
+ "collection-plush-tag": {
+  "text": "Soft sidekicks"
+ },
+ "collection-plush-title": {
+  "text": "Plush Friends"
+ },
+ "collection-pretend-action": {
+  "text": "Shop collection →"
+ },
+ "collection-pretend-copy": {
+  "text": "For tiny chefs, space captains, vets and heroes."
+ },
+ "collection-pretend-count": {
+  "text": "62 playful picks"
+ },
+ "collection-pretend-tag": {
+  "text": "Imagine more"
+ },
+ "collection-pretend-title": {
+  "text": "Pretend Play"
+ },
+ "collection-search-label": {
+  "text": "Search collections"
+ },
+ "collection-sort-label": {
+  "text": "Sort collections"
+ },
+ "collections-heading": {
+  "text": "A whole world to explore"
+ },
+ "collections-kicker": {
+  "text": "Pick a play path"
+ },
+ "collections-note": {
+  "text": "Browse by what sparks their curiosity, then let the adventures begin."
+ },
+ "featured-copy": {
+  "text": "A joyful little lineup made for bright ideas, busy hands and big backyard stories."
+ },
+ "featured-eyebrow": {
+  "text": "Fresh from the toybox"
+ },
+ "featured-heading": {
+  "text": "New adventures this season"
+ },
+ "featured-link": {
+  "text": "See all new toys"
+ },
+ "footer-brand": {
+  "text": "Wonderland Toys"
+ },
+ "footer-collections": {
+  "text": "Collections"
+ },
+ "footer-home": {
+  "text": "Home"
+ },
+ "footer-seasonal": {
+  "text": "New adventures"
+ },
+ "hero-copy": {
+  "text": "Big ideas, tiny treasures, and every kind of make-believe. Find the right kind of play for the little wonder in your world."
+ },
+ "hero-eyebrow": {
+  "text": "Play, sorted your way"
+ },
+ "hero-title": {
+  "text": "Shop by collection"
+ },
+ "mobile-nav-collections": {
+  "text": "Collections"
+ },
+ "mobile-nav-gifts": {
+  "text": "Gift guide"
+ },
+ "mobile-nav-home": {
+  "text": "Home"
+ },
+ "mobile-nav-new": {
+  "text": "New & Now"
+ },
+ "nav-collections": {
+  "text": "Collections"
+ },
+ "nav-gifts": {
+  "text": "Gift guide"
+ },
+ "nav-home": {
+  "text": "Home"
+ },
+ "nav-new": {
+  "text": "New & Now"
+ },
+ "newsletter-button": {
+  "text": "Join the fun"
+ },
+ "newsletter-copy": {
+  "text": "Sign up for new toy drops, playful ideas and surprise-worthy gift picks."
+ },
+ "newsletter-heading": {
+  "text": "A little more wonder in your inbox"
+ },
+ "newsletter-kicker": {
+  "text": "Tiny notes, big joy"
+ },
+ "newsletter-label": {
+  "text": "Your email address"
+ },
+ "product-ball-add": {
+  "text": "Add +"
+ },
+ "product-ball-name": {
+  "text": "Big Backyard Bounce Ball"
+ },
+ "product-ball-price": {
+  "text": "$18"
+ },
+ "product-ball-rating": {
+  "text": "★★★★☆  4.7"
+ },
+ "product-bear-add": {
+  "text": "Add +"
+ },
+ "product-bear-name": {
+  "text": "Sunny Snuggle Bear"
+ },
+ "product-bear-price": {
+  "text": "$24"
+ },
+ "product-bear-rating": {
+  "text": "★★★★★  4.8"
+ },
+ "product-blocks-add": {
+  "text": "Add +"
+ },
+ "product-blocks-name": {
+  "text": "Rainbow Builder Set"
+ },
+ "product-blocks-price": {
+  "text": "$32"
+ },
+ "product-blocks-rating": {
+  "text": "★★★★★  4.9"
+ },
+ "product-paint-add": {
+  "text": "Add +"
+ },
+ "product-paint-name": {
+  "text": "Little Maker Paint Lab"
+ },
+ "product-paint-price": {
+  "text": "$28"
+ },
+ "product-paint-rating": {
+  "text": "★★★★★  5.0"
+ }
+}

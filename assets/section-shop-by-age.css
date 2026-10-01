@@ -1,0 +1,31 @@
+.age-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; }
+.age-tile {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  min-height: 230px; padding: 22px 22px 24px; overflow: hidden;
+  background: var(--tile); color: var(--ink); text-decoration: none;
+  border: 3px solid var(--ink); border-radius: calc(var(--radius-card) + 6px);
+  box-shadow: var(--shadow); transform: rotate(var(--tilt, 0deg));
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.age-tile::after {
+  content: ''; position: absolute; right: -36px; bottom: -36px; width: 130px; height: 130px;
+  border-radius: 50%; background: rgba(255, 255, 255, .45); border: 3px solid var(--ink);
+}
+.has-wiggle .age-tile:hover { transform: translateY(-6px) rotate(0deg); box-shadow: calc(var(--so) + 3px) calc(var(--so) + 5px) 0 var(--ink); }
+.age-tile__badge { background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 11px; font: 700 .8rem var(--font-heading); text-transform: uppercase; letter-spacing: .08em; }
+.age-tile__number { font: 700 calc(clamp(3.4rem, 6vw, 4.8rem) * var(--heading-scale))/0.95 var(--font-heading); letter-spacing: -.04em; margin-top: 14px; text-shadow: 3px 3px 0 #fff; }
+.age-tile__unit { font-weight: 900; font-size: 1rem; }
+.age-tile__label { margin-top: auto; padding-top: 12px; font: 600 1.15rem var(--font-heading); position: relative; z-index: 1; }
+.age-tile__cta {
+  position: absolute; right: 16px; bottom: 16px; z-index: 1; width: 42px; height: 42px;
+  display: grid; place-items: center; background: var(--paper); border: 2px solid var(--ink); border-radius: 50%;
+  transition: transform .2s;
+}
+.age-tile:hover .age-tile__cta { transform: translateX(3px); background: var(--yellow); }
+
+@media (max-width: 989px) { .age-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 749px) {
+  .age-grid { gap: 14px; }
+  .age-tile { min-height: 180px; padding: 16px; }
+  .age-tile__cta { width: 36px; height: 36px; right: 12px; bottom: 12px; }
+}

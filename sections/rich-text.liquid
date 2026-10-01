@@ -1,0 +1,83 @@
+{%- assign s = section.settings -%}
+<section class="section{% if s.show_dots %} dots-bg{% endif %}" style="--section-bg: {{ s.background }};">
+  <div class="container">
+    <div class="rich-text rich-text--{{ s.alignment }}{% if s.card %} rich-text--card{% endif %}" style="--card-bg: {{ s.card_color }}; max-width: {{ s.width }}px;">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'kicker' -%}
+            <p class="kicker" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+          {%- when 'pill' -%}
+            <span class="eyebrow-pill" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>
+          {%- when 'heading' -%}
+            {%- if block.settings.size == 'display' -%}
+              <h2 class="h-display rich-text__display" {{ block.shopify_attributes }}>{{ block.settings.heading | escape }}</h2>
+            {%- else -%}
+              <h2 class="h-section" {{ block.shopify_attributes }}>{{ block.settings.heading | escape }}</h2>
+            {%- endif -%}
+          {%- when 'text' -%}
+            <div class="rte rich-text__text" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+          {%- when 'buttons' -%}
+            <div class="button-row" {{ block.shopify_attributes }}>
+              {%- if block.settings.label != blank -%}<a class="btn btn--{{ block.settings.style }}" href="{{ block.settings.link | default: routes.all_products_collection_url }}">{{ block.settings.label | escape }}</a>{%- endif -%}
+              {%- if block.settings.label2 != blank -%}<a class="btn btn--secondary" href="{{ block.settings.link2 | default: routes.collections_url }}">{{ block.settings.label2 | escape }}</a>{%- endif -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .rich-text { display: grid; gap: 16px; justify-items: start; margin-inline: auto; }
+  .rich-text--center { text-align: center; justify-items: center; }
+  .rich-text--center .button-row { justify-content: center; }
+  .rich-text--card { background: var(--card-bg); border: 3px solid var(--ink); border-radius: calc(var(--radius-card) + 8px); padding: clamp(28px, 5vw, 56px); box-shadow: var(--shadow); }
+  .rich-text .h-section, .rich-text .h-display { margin: 0; }
+  .rich-text__display { max-width: 16ch; }
+  .rich-text__text { font-size: 1.1rem; font-weight: 700; max-width: 62ch; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Rich text",
+  "class": "section-rich-text",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "select", "id": "alignment", "label": "Alignment",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }],
+      "default": "center"
+    },
+    { "type": "range", "id": "width", "label": "Max width", "min": 500, "max": 1200, "step": 50, "unit": "px", "default": 850 },
+    { "type": "checkbox", "id": "card", "label": "Show as a card", "default": false },
+    { "type": "color", "id": "card_color", "label": "Card color", "default": "#c9b7f7" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" },
+    { "type": "checkbox", "id": "show_dots", "label": "Polka-dot texture", "default": false }
+  ],
+  "blocks": [
+    { "type": "kicker", "name": "Kicker", "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Our story" }] },
+    { "type": "pill", "name": "Badge", "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Made with love" }] },
+    {
+      "type": "heading", "name": "Heading",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Toys that grow with imagination" },
+        { "type": "select", "id": "size", "label": "Size", "options": [{ "value": "section", "label": "Section" }, { "value": "display", "label": "Big display" }], "default": "section" }
+      ]
+    },
+    { "type": "text", "name": "Text", "settings": [{ "type": "richtext", "id": "text", "label": "Text", "default": "<p>We believe the best toys leave room for wonder. Every piece in our shop is chosen for open-ended play, lasting quality and a whole lot of joy.</p>" }] },
+    {
+      "type": "buttons", "name": "Buttons",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Button label", "default": "Shop toys" },
+        { "type": "url", "id": "link", "label": "Button link" },
+        { "type": "select", "id": "style", "label": "Button color", "options": [{ "value": "primary", "label": "Coral" }, { "value": "yellow", "label": "Yellow" }, { "value": "secondary", "label": "White" }], "default": "primary" },
+        { "type": "text", "id": "label2", "label": "Second button label" },
+        { "type": "url", "id": "link2", "label": "Second button link" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Rich text", "blocks": [{ "type": "kicker" }, { "type": "heading" }, { "type": "text" }, { "type": "buttons" }] }
+  ]
+}
+{% endschema %}

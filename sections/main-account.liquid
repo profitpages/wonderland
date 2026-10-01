@@ -1,0 +1,61 @@
+<section class="section section--tight">
+  <div class="container">
+    <div class="account-head">
+      <div>
+        <p class="kicker">{{ 'customer.account_title' | t }}</p>
+        {%- assign greet_name = customer.first_name | default: customer.email -%}
+        <h1 class="h-section">{{ 'customer.hello' | t: name: greet_name }}</h1>
+      </div>
+      <a class="btn btn--secondary btn--small" href="{{ routes.account_logout_url }}">{{ 'customer.log_out' | t }}</a>
+    </div>
+
+    <div class="account-grid">
+      <div class="card-box">
+        <h2 class="h-sub">{{ 'customer.orders' | t }}</h2>
+        {%- paginate customer.orders by 10 -%}
+          {%- if customer.orders.size > 0 -%}
+            <div class="table-wrap">
+              <table class="order-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{{ 'customer.order' | t }}</th>
+                    <th scope="col">{{ 'customer.date' | t }}</th>
+                    <th scope="col">{{ 'customer.payment' | t }}</th>
+                    <th scope="col">{{ 'customer.fulfillment' | t }}</th>
+                    <th scope="col">{{ 'customer.total' | t }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {%- for order in customer.orders -%}
+                    <tr>
+                      <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                      <td>{{ order.created_at | time_tag: format: 'date' }}</td>
+                      <td>{{ order.financial_status_label }}</td>
+                      <td>{{ order.fulfillment_status_label }}</td>
+                      <td>{{ order.total_net_amount | money_with_currency }}</td>
+                    </tr>
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            </div>
+            {%- render 'pagination', paginate: paginate -%}
+          {%- else -%}
+            <p>{{ 'customer.no_orders' | t }}</p>
+            <a class="btn btn--primary btn--small" href="{{ routes.all_products_collection_url }}">{{ 'cart.empty_cta' | t }}</a>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+
+      <div class="card-box">
+        <h2 class="h-sub">{{ 'customer.account_details' | t }}</h2>
+        <p><strong>{{ customer.name }}</strong></p>
+        {{ customer.default_address | format_address }}
+        <a class="btn btn--secondary btn--small" href="{{ routes.account_addresses_url }}">{{ 'customer.view_addresses' | t: count: customer.addresses_count }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Account" }
+{% endschema %}

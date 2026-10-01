@@ -1,0 +1,75 @@
+{%- assign s = section.settings -%}
+<section class="section" style="--section-bg: {{ s.background }};">
+  <div class="container">
+    {%- render 'section-heading', kicker: s.kicker, title: s.heading, copy: s.text -%}
+    <div class="feature-grid" style="--cols: {{ s.columns }};">
+      {%- for block in section.blocks -%}
+        <article class="feature-card" style="--card-bg: {{ block.settings.color }};" {{ block.shopify_attributes }}>
+          <div class="feature-card__icon">
+            {%- if block.settings.icon_image != blank -%}
+              {{ block.settings.icon_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', width: 32, height: 32 }}
+            {%- else -%}
+              {%- render 'icon', name: block.settings.icon, size: 26 -%}
+            {%- endif -%}
+          </div>
+          {%- if block.settings.title != blank -%}<h3 class="feature-card__title">{{ block.settings.title | escape }}</h3>{%- endif -%}
+          {%- if block.settings.text != blank -%}<div class="feature-card__text rte">{{ block.settings.text }}</div>{%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Feature cards",
+  "class": "section-feature-cards",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why families love us" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "range", "id": "columns", "label": "Cards per row (desktop)", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "color", "id": "background", "label": "Background", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon",
+          "options": [
+            { "value": "sparkles", "label": "Sparkles" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "lightbulb", "label": "Lightbulb" },
+            { "value": "hand", "label": "Hand" },
+            { "value": "clock", "label": "Clock" },
+            { "value": "smile", "label": "Smile" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "star", "label": "Star" }
+          ],
+          "default": "sparkles"
+        },
+        { "type": "image_picker", "id": "icon_image", "label": "Custom icon image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Play with possibility" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Open-ended toys that leave plenty of room for wild ideas and everyday magic.</p>" },
+        { "type": "color", "id": "color", "label": "Card color", "default": "#aee4f5" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature cards",
+      "blocks": [
+        { "type": "card", "settings": { "icon": "sparkles", "title": "Play with possibility", "color": "#aee4f5" } },
+        { "type": "card", "settings": { "icon": "heart", "title": "Kid-safe, parent-approved", "text": "<p>Beautifully made materials chosen with little hands and big peace of mind in mind.</p>", "color": "#ffd84d" } },
+        { "type": "card", "settings": { "icon": "gift", "title": "Gifting made joyful", "text": "<p>Find their next favorite with thoughtful ideas for every age, stage, and celebration.</p>", "color": "#c9b7f7" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

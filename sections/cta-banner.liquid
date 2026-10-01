@@ -1,0 +1,46 @@
+{%- liquid
+  assign s = section.settings
+  assign add_product = false
+  if s.add_to_cart and product and product.available
+    assign add_product = true
+  endif
+-%}
+<section class="section" style="--section-bg: {{ s.background }};">
+  <div class="container">
+    <div class="cta-banner" style="--cta-bg: {{ s.color }}; --cta-fg: {{ s.text_color }};">
+      <span class="cta-banner__star cta-banner__star--one" aria-hidden="true">★</span>
+      <span class="cta-banner__star cta-banner__star--two" aria-hidden="true">★</span>
+      {%- if s.heading != blank -%}<h2 class="h-section">{{ s.heading | escape }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+      {%- if add_product -%}
+        {%- assign cta_form_id = 'cta-form-' | append: section.id -%}
+        {%- form 'product', product, id: cta_form_id, data-product-form: '', novalidate: 'novalidate' -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <button class="btn btn--yellow" type="submit" name="add">
+            {%- if s.button_label != blank -%}{{ s.button_label | escape }}{%- else -%}{{ 'products.add_title' | t: title: product.title }}{%- endif -%}
+          </button>
+        {%- endform -%}
+      {%- elsif s.button_label != blank -%}
+        <a class="btn btn--yellow" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Call to action",
+  "class": "section-cta",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Ready for their next adventure?" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Find something they’ll love, learn from and remember.</p>" },
+    { "type": "checkbox", "id": "add_to_cart", "label": "On product pages, button adds the product to cart", "default": true },
+    { "type": "text", "id": "button_label", "label": "Button label", "info": "On product pages, defaults to 'Add [product] to cart'." },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color", "id": "color", "label": "Banner color", "default": "#ff826f" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#183153" },
+    { "type": "color", "id": "background", "label": "Section background", "default": "#fff9ee" }
+  ],
+  "presets": [{ "name": "Call to action" }]
+}
+{% endschema %}

@@ -1,0 +1,28 @@
+.ugc-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
+.ugc-tile {
+  position: relative; background: #fff; border: 2px solid var(--ink); border-radius: var(--radius-card);
+  padding: 8px 8px 10px; box-shadow: var(--shadow); transform: rotate(var(--tilt, 0deg)); transition: transform .25s;
+}
+.has-wiggle .ugc-tile:hover { transform: rotate(0deg) translateY(-6px); z-index: 2; }
+.ugc-tile__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 2px solid var(--ink); border-radius: calc(var(--radius-card) - 8px); background: var(--tile); }
+.ugc-tile__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.ugc-tile:hover .ugc-tile__media img { transform: scale(1.05); }
+.ugc-tile__art { position: absolute; inset: 0; display: grid; place-items: center; }
+.ugc-tile__art .toy-scene { position: relative; inset: auto; }
+.ugc-tile__handle { position: absolute; left: 16px; top: 16px; background: var(--paper); border: 2px solid var(--ink); border-radius: 999px; padding: 2px 10px; font-size: .75rem; font-weight: 900; }
+.ugc-tile__product {
+  display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px; text-decoration: none;
+  background: var(--cream); border: 2px solid var(--ink); border-radius: 14px; transition: background-color .18s;
+}
+.ugc-tile__product:hover { background: var(--yellow); }
+.ugc-tile__thumb { width: 38px; height: 38px; flex: 0 0 38px; overflow: hidden; border: 2px solid var(--ink); border-radius: 10px; background: var(--card-image-bg); }
+.ugc-tile__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.ugc-tile__info { min-width: 0; display: grid; }
+.ugc-tile__title { font-size: .78rem; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ugc-tile__price { font-size: .75rem; font-weight: 800; color: var(--ink-soft); }
+.ugc-tile__go { margin-left: auto; width: 28px; height: 28px; flex: 0 0 28px; display: grid; place-items: center; background: var(--coral); border: 2px solid var(--ink); border-radius: 50%; }
+@media (max-width: 989px) {
+  .ugc-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(220px, 40vw); overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 18px; }
+  .ugc-tile { scroll-snap-align: start; }
+}
+@media (max-width: 749px) { .ugc-grid { grid-auto-columns: 68vw; } }

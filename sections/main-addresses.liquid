@@ -1,0 +1,43 @@
+<section class="section section--tight">
+  <div class="container container--narrow">
+    <a class="link-btn" href="{{ routes.account_url }}">{% render 'icon', name: 'chevron-left', size: 16 %} {{ 'customer.back_to_account' | t }}</a>
+    <h1 class="h-section">{{ 'customer.addresses' | t }}</h1>
+
+    <details class="accordion card-box">
+      <summary>{{ 'customer.add_address' | t }}</summary>
+      <div class="accordion__body">
+        {%- form 'customer_address', customer.new_address -%}
+          {%- render 'address-fields', form: form, prefix: 'new' -%}
+          <button class="btn btn--primary" type="submit">{{ 'customer.add_address' | t }}</button>
+        {%- endform -%}
+      </div>
+    </details>
+
+    {%- paginate customer.addresses by 10 -%}
+      {%- for address in customer.addresses -%}
+        <div class="card-box address-card">
+          {%- if address == customer.default_address -%}<span class="pill" style="--pill: var(--mint);">{{ 'customer.default' | t }}</span>{%- endif -%}
+          {{ address | format_address }}
+          <details class="accordion accordion--compact">
+            <summary>{{ 'customer.edit' | t }}</summary>
+            <div class="accordion__body">
+              {%- form 'customer_address', address -%}
+                {%- render 'address-fields', form: form, prefix: address.id -%}
+                <button class="btn btn--primary btn--small" type="submit">{{ 'customer.save' | t }}</button>
+              {%- endform -%}
+            </div>
+          </details>
+          <form method="post" action="{{ routes.account_addresses_url }}/{{ address.id }}" data-confirm="{{ 'customer.delete_confirm' | t }}">
+            <input type="hidden" name="_method" value="delete">
+            <button class="link-btn link-btn--danger" type="submit">{{ 'customer.delete' | t }}</button>
+          </form>
+        </div>
+      {%- endfor -%}
+      {%- render 'pagination', paginate: paginate -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Addresses" }
+{% endschema %}

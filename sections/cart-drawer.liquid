@@ -1,0 +1,59 @@
+<dialog class="cart-drawer" id="CartDrawer" aria-labelledby="CartDrawerTitle" data-cart-drawer>
+  <div class="cart-drawer__inner" data-cart-drawer-content>
+    <div class="cart-drawer__head">
+      <h2 class="cart-drawer__title" id="CartDrawerTitle">{%- if section.settings.title != blank -%}{{ section.settings.title | escape }}{%- else -%}{{ 'cart.title' | t }}{%- endif -%}</h2>
+      <button class="icon-btn icon-btn--bordered" type="button" data-cart-close aria-label="{{ 'general.close' | t }}">
+        {%- render 'icon', name: 'close', size: 22 -%}
+      </button>
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      {%- render 'free-shipping-bar' -%}
+      <form action="{{ routes.cart_url }}" method="post" id="CartDrawerForm" class="cart-drawer__body" novalidate>
+        {%- render 'cart-line-items', id_prefix: 'DrawerQty' -%}
+        {%- if settings.cart_show_note -%}
+          <details class="cart-note">
+            <summary>{% render 'icon', name: 'gift', size: 18 %} {{ 'cart.note_label' | t }}</summary>
+            <label class="visually-hidden" for="CartDrawerNote">{{ 'cart.note_label' | t }}</label>
+            <textarea class="input" id="CartDrawerNote" name="note" rows="3" data-cart-note placeholder="{{ 'cart.note_placeholder' | t }}">{{ cart.note }}</textarea>
+          </details>
+        {%- endif -%}
+      </form>
+
+      <div class="cart-drawer__foot">
+        {%- for discount in cart.cart_level_discount_applications -%}
+          <p class="cart-total-row cart-total-row--discount"><span>{{ discount.title }}</span><span>−{{ discount.total_allocated_amount | money }}</span></p>
+        {%- endfor -%}
+        <p class="cart-total-row"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money_with_currency }}</span></p>
+        <p class="cart-taxes">{{ 'cart.taxes_note' | t }}</p>
+        <button type="submit" name="checkout" form="CartDrawerForm" class="btn btn--primary btn--block">
+          {%- render 'icon', name: 'shield', size: 19 -%}
+          {{ 'cart.checkout' | t }}
+        </button>
+        <a class="cart-drawer__view" href="{{ routes.cart_url }}">{{ 'cart.view_cart' | t }}</a>
+        {%- if settings.cart_reassurance != blank -%}
+          <p class="cart-reassure">{{ settings.cart_reassurance | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <div class="cart-empty">
+        <div class="cart-empty__art">{%- render 'illustration', name: 'gift' -%}</div>
+        <p class="cart-empty__title">{{ 'cart.empty' | t }}</p>
+        <a class="btn btn--primary" href="{{ section.settings.empty_link | default: routes.all_products_collection_url }}">
+          {%- render 'icon', name: 'sparkles', size: 19 -%}
+          {{ 'cart.empty_cta' | t }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Your toy box" },
+    { "type": "url", "id": "empty_link", "label": "Empty cart button link" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,83 @@
+{%- comment -%}
+  "New adventures this season": a colored panel around a product row.
+  Also used for "Complete the adventure" / "You may also like" with the carousel layout.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign c = s.collection
+  if c == blank
+    assign c = collections.all
+  endif
+-%}
+<section class="section" style="--section-bg: {{ s.background }};">
+  <div class="container">
+    <div class="{% if s.panel %}panel{% endif %}" style="--panel-bg: {{ s.panel_color }};">
+      <div class="panel__head">
+        {%- render 'section-heading', kicker: s.kicker, title: s.heading, copy: s.text -%}
+        {%- if s.link_label != blank -%}
+          <a class="btn btn--secondary btn--small" href="{{ s.link | default: c.url | default: routes.all_products_collection_url }}">{{ s.link_label | escape }}</a>
+        {%- endif -%}
+      </div>
+
+      {%- capture items -%}
+        {%- if c != blank and c.products_count > 0 -%}
+          {%- for product in c.products limit: s.limit -%}
+            <li class="product-grid__item">{%- render 'product-card', product: product, section_id: section.id, layout: s.card_layout, image_bg: s.tint -%}</li>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..4) -%}
+            <li class="product-grid__item">{%- render 'product-card', product: blank, layout: s.card_layout, image_bg: s.tint -%}</li>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endcapture -%}
+
+      {%- if s.layout == 'carousel' -%}
+        <slider-row class="slider-row">
+          <div class="slider-row__arrows">
+            <button class="round-btn" type="button" data-slide="prev" aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'chevron-left', size: 18 %}</button>
+            <button class="round-btn" type="button" data-slide="next" aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'chevron-right', size: 18 %}</button>
+          </div>
+          <ul class="slider-row__track" role="list" data-track>{{ items }}</ul>
+        </slider-row>
+      {%- else -%}
+        <ul class="product-grid" role="list" style="--cols: {{ s.columns }};">{{ items }}</ul>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "class": "section-featured-collection",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Fresh from the toybox" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "New adventures this season" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>A joyful little lineup made for bright ideas, busy hands and big backyard stories.</p>" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "See all new toys" },
+    { "type": "url", "id": "link", "label": "Link", "info": "Defaults to the collection." },
+    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 16, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
+    {
+      "type": "select", "id": "layout", "label": "Layout",
+      "options": [{ "value": "grid", "label": "Grid" }, { "value": "carousel", "label": "Carousel" }],
+      "default": "grid"
+    },
+    {
+      "type": "select", "id": "card_layout", "label": "Card style",
+      "options": [
+        { "value": "inline", "label": "Compact (price + Add)" },
+        { "value": "stacked", "label": "Full-width add button" }
+      ],
+      "default": "inline"
+    },
+    { "type": "header", "content": "Colors" },
+    { "type": "checkbox", "id": "panel", "label": "Wrap in colored panel", "default": true },
+    { "type": "color", "id": "panel_color", "label": "Panel color", "default": "#ff826f" },
+    { "type": "color", "id": "tint", "label": "Product image background", "default": "#fff4d6" },
+    { "type": "color", "id": "background", "label": "Section background", "default": "#fff3d5" }
+  ],
+  "presets": [{ "name": "Featured collection" }]
+}
+{% endschema %}

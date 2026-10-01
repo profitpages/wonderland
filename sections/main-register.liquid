@@ -1,0 +1,28 @@
+<section class="section section--tight auth-section">
+  <div class="container container--auth">
+    <div class="auth-card card-box">
+      <div class="auth-card__art">{%- render 'illustration', name: 'rocket' -%}</div>
+      <h1 class="h-section">{{ 'customer.create' | t }}</h1>
+      {%- form 'create_customer', novalidate: 'novalidate' -%}
+        {{ form.errors | default_errors }}
+        <div class="field-grid">
+          <label class="field"><span class="field-label">{{ 'customer.first_name' | t }}</span><input class="input" type="text" name="customer[first_name]" autocomplete="given-name"></label>
+          <label class="field"><span class="field-label">{{ 'customer.last_name' | t }}</span><input class="input" type="text" name="customer[last_name]" autocomplete="family-name"></label>
+        </div>
+        <label class="field"><span class="field-label">{{ 'customer.email' | t }}</span><input class="input" type="email" name="customer[email]" autocomplete="email" required></label>
+        <label class="field"><span class="field-label">{{ 'customer.password' | t }}</span><input class="input" type="password" name="customer[password]" autocomplete="new-password" required></label>
+        <label class="check">
+          <input type="checkbox" name="customer[accepts_marketing]" value="true">
+          <span class="check__box" aria-hidden="true">{% render 'icon', name: 'check', size: 14 %}</span>
+          <span class="check__label">{{ 'customer.marketing_opt_in' | t }}</span>
+        </label>
+        <button class="btn btn--primary btn--block" type="submit">{{ 'customer.create' | t }}</button>
+        <p class="auth-card__alt">{{ 'customer.have_account' | t }} <a href="{{ routes.account_login_url }}">{{ 'customer.log_in' | t }}</a></p>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Register", "class": "section-auth" }
+{% endschema %}

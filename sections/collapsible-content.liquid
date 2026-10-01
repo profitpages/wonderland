@@ -1,0 +1,95 @@
+{%- comment -%}
+  Product details accordion / FAQ. Rows can be connected to product metafields
+  in the theme editor (dynamic sources), and empty rows are skipped automatically.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="section" style="--section-bg: {{ s.background }};">
+  <div class="container">
+    <div class="{% if s.style == 'card' %}faq-card{% endif %}">
+      {%- render 'section-heading', kicker: s.kicker, title: s.heading, copy: s.text -%}
+      <div class="accordion-list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign body = block.settings.content
+            if block.settings.use_description and product
+              assign body = product.description
+            endif
+          -%}
+          {%- if body != blank or block.settings.page != blank -%}
+            <details class="accordion"{% if block.settings.open %} open{% endif %} {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.heading | escape }}</summary>
+              <div class="accordion__body rte">
+                {{ body }}
+                {%- if block.settings.page != blank -%}{{ block.settings.page.content }}{%- endif -%}
+              </div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+  {%- if s.faq_schema -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- assign sep = '' -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.content != blank -%}
+              {{ sep }}{
+                "@type": "Question",
+                "name": {{ block.settings.heading | json }},
+                "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.content | strip_html | json }} }
+              }
+              {%- assign sep = ',' -%}
+            {%- endif -%}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Collapsible content",
+  "class": "section-collapsible",
+  "max_blocks": 16,
+  "settings": [
+    {
+      "type": "select", "id": "style", "label": "Style",
+      "options": [{ "value": "plain", "label": "Plain" }, { "value": "card", "label": "Inside a card" }],
+      "default": "plain"
+    },
+    { "type": "text", "id": "kicker", "label": "Kicker" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Product details" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "faq_schema", "label": "Mark up as FAQ for Google", "default": false },
+    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Materials" },
+        { "type": "checkbox", "id": "use_description", "label": "Use product description", "default": false },
+        { "type": "richtext", "id": "content", "label": "Content", "info": "Tip: connect a product metafield with the dynamic source button." },
+        { "type": "page", "id": "page", "label": "Content from page" },
+        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collapsible content",
+      "blocks": [
+        { "type": "row", "settings": { "heading": "Description", "use_description": true, "open": true } },
+        { "type": "row", "settings": { "heading": "Materials", "content": "<p>Durable, kid-friendly materials with smooth rounded edges.</p>" } },
+        { "type": "row", "settings": { "heading": "Care instructions", "content": "<p>Wipe with a soft dry cloth.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,62 @@
+{%- if predictive_search.performed -%}
+  <div class="predictive" id="predictive-search-results">
+    {%- assign r = predictive_search.resources -%}
+    {%- if r.queries.size > 0 -%}
+      <div class="predictive__group">
+        <p class="predictive__label">{{ 'search.suggestions' | t }}</p>
+        <ul class="predictive__chips" role="list">
+          {%- for q in r.queries -%}
+            <li><a class="chip" href="{{ q.url }}">{{ q.styled_text }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- if r.products.size > 0 -%}
+      <div class="predictive__group">
+        <p class="predictive__label">{{ 'search.products' | t }}</p>
+        <ul class="predictive__products" role="listbox" id="predictive-search-products">
+          {%- for p in r.products -%}
+            <li role="option">
+              <a class="predictive__product" href="{{ p.url }}">
+                <span class="predictive__thumb">
+                  {%- if p.featured_media -%}
+                    {{ p.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}
+                  {%- endif -%}
+                </span>
+                <span>
+                  <span class="predictive__title">{{ p.title | escape }}</span>
+                  {%- render 'price', product: p -%}
+                </span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- if r.collections.size > 0 or r.pages.size > 0 or r.articles.size > 0 -%}
+      <div class="predictive__group">
+        <p class="predictive__label">{{ 'search.more' | t }}</p>
+        <ul class="predictive__chips" role="list">
+          {%- for c in r.collections -%}<li><a class="chip" href="{{ c.url }}">{{ c.title | escape }}</a></li>{%- endfor -%}
+          {%- for pg in r.pages -%}<li><a class="chip" href="{{ pg.url }}">{{ pg.title | escape }}</a></li>{%- endfor -%}
+          {%- for a in r.articles -%}<li><a class="chip" href="{{ a.url }}">{{ a.title | escape }}</a></li>{%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- if r.products.size == 0 and r.queries.size == 0 and r.collections.size == 0 and r.pages.size == 0 -%}
+      <p class="predictive__empty">{{ 'search.no_results' | t: terms: predictive_search.terms }}</p>
+    {%- endif -%}
+
+    <a class="btn btn--secondary btn--block" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options%5Bprefix%5D=last">
+      {{ 'search.view_all' | t: terms: predictive_search.terms }}
+      {%- render 'icon', name: 'arrow-right', size: 18 -%}
+    </a>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Predictive search" }
+{% endschema %}

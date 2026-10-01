@@ -1,0 +1,26 @@
+{%- assign group_handle = group | handle -%}
+<article
+  class="collection-card"
+  style="--card-bg: {{ color | default: '#c9efff' }};"
+  data-group="{{ group_handle }}"
+  data-title="{{ title | escape }}"
+  data-count="{{ count | default: 0 }}"
+  data-index="{{ index }}"
+  {{ attrs }}
+>
+  {%- if tag != blank -%}<p class="collection-card__tag">{{ tag | escape }}</p>{%- endif -%}
+  <h3 class="collection-card__title">
+    <a href="{{ url | default: routes.collections_url }}" class="collection-card__link">{{ title | default: 'Collection' | escape }}</a>
+  </h3>
+  {%- if copy != blank -%}<p class="collection-card__copy">{{ copy | escape }}</p>{%- endif -%}
+  {%- if count > 0 -%}<p class="collection-card__count">{{ 'collections.playful_picks' | t: count: count }}</p>{%- endif -%}
+  <span class="action-link" aria-hidden="true">{{ 'collections.shop_collection' | t }} {% render 'icon', name: 'arrow-right', size: 16 %}</span>
+
+  <div class="collection-card__art">
+    {%- if image != blank -%}
+      {{ image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '160px', alt: '' }}
+    {%- elsif illustration != 'none' -%}
+      {%- render 'illustration', name: illustration -%}
+    {%- endif -%}
+  </div>
+</article>

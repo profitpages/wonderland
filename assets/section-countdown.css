@@ -1,0 +1,36 @@
+countdown-timer { display: block; }
+.countdown {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'copy clock' 'copy btn';
+  align-items: center; gap: 18px 36px;
+  background: var(--cd-bg); border: 3px solid var(--ink); border-radius: calc(var(--radius-card) + 9px);
+  padding: clamp(26px, 5vw, 52px); box-shadow: calc(var(--so) + 2px) calc(var(--so) + 3px) 0 var(--ink);
+}
+.countdown__copy { grid-area: copy; display: grid; gap: 12px; justify-items: start; position: relative; z-index: 1; }
+.countdown__copy .h-section { margin: 0; max-width: 16ch; }
+.countdown__copy .rte { font-weight: 700; }
+.countdown__clock { grid-area: clock; display: flex; gap: 10px; position: relative; z-index: 1; }
+.countdown__unit {
+  min-width: 78px; padding: 12px 8px 8px; display: grid; justify-items: center; gap: 2px;
+  background: var(--paper); border: 3px solid var(--ink); border-radius: 18px; box-shadow: var(--shadow-sm);
+}
+.countdown__unit:nth-child(odd) { transform: rotate(-2deg); }
+.countdown__unit:nth-child(even) { transform: rotate(2deg); }
+.countdown__num { font: 700 calc(2.4rem * var(--heading-scale))/1 var(--font-heading); font-variant-numeric: tabular-nums; }
+.countdown__label { font-size: .72rem; font-weight: 900; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); }
+.countdown__btn { grid-area: btn; justify-self: center; position: relative; z-index: 1; }
+.countdown__expired { grid-area: clock; margin: 0; font: 700 1.2rem var(--font-heading); background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; padding: 14px 18px; }
+.countdown__star { position: absolute; color: var(--yellow); text-shadow: 2px 2px 0 var(--ink); line-height: 1; }
+.countdown__star--one { font-size: 90px; right: 38%; top: -18px; opacity: .9; }
+.countdown__star--two { font-size: 54px; left: 46%; bottom: -8px; color: var(--paper); }
+@media (max-width: 989px) {
+  .countdown { grid-template-columns: 1fr; grid-template-areas: 'copy' 'clock' 'btn'; }
+  .countdown__btn { justify-self: start; }
+  .countdown__star--one { right: 4%; }
+}
+@media (max-width: 749px) {
+  .countdown__clock { gap: 7px; }
+  .countdown__unit { min-width: 0; flex: 1; padding: 10px 4px 6px; border-radius: 14px; }
+  .countdown__num { font-size: 1.8rem; }
+  .countdown__label { font-size: .62rem; letter-spacing: .04em; }
+}

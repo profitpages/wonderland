@@ -1,0 +1,107 @@
+{%- comment -%}
+  Usage: {% render 'product-card', product: product, image_bg: '#d9f1fc', layout: 'stacked', lazy: true, index: forloop.index %}
+  layout: 'stacked' (full-width add button, home design) | 'inline' (price + small add, collection design)
+  When product is blank, a placeholder card is shown (editor onboarding).
+{%- endcomment -%}
+{%- liquid
+  assign card_layout = layout | default: 'stacked'
+  assign tint = image_bg | default: settings.card_image_bg
+  assign uid = section_id | append: '-' | append: product.id
+  case settings.card_image_ratio
+    when 'square'
+      assign ratio = 1
+    when 'portrait'
+      assign ratio = 0.8
+    else
+      assign ratio = 1.33
+  endcase
+  assign loading = 'lazy'
+  if lazy == false
+    assign loading = 'eager'
+  endif
+-%}
+
+<article class="product-card product-card--{{ card_layout }}{% if settings.card_image_fit == 'contain' %} product-card--contain{% endif %}" style="--card-tint: {{ tint }};">
+  <div class="product-card__media" style="--ratio: {{ ratio }};">
+    {%- if product != blank -%}
+      <a href="{{ product.url }}" class="product-card__media-link" tabindex="-1" aria-hidden="true">
+        {%- if product.featured_media -%}
+          {%- assign card_alt = product.featured_media.alt | default: product.title -%}
+          {{ product.featured_media | image_url: width: 900 | image_tag:
+            loading: loading,
+            widths: '240, 360, 480, 640, 900',
+            sizes: '(min-width: 990px) 25vw, (min-width: 600px) 33vw, 50vw',
+            alt: card_alt,
+            class: 'product-card__img'
+          }}
+          {%- if settings.card_show_secondary_image and product.media[1] -%}
+            {{ product.media[1] | image_url: width: 900 | image_tag:
+              loading: 'lazy',
+              widths: '240, 360, 480, 640, 900',
+              sizes: '(min-width: 990px) 25vw, (min-width: 600px) 33vw, 50vw',
+              alt: '',
+              class: 'product-card__img product-card__img--hover'
+            }}
+          {%- endif -%}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </a>
+
+      {%- if product.compare_at_price > product.price and product.available -%}
+        <span class="card-badge">{{ 'products.sale' | t }}</span>
+      {%- elsif product.available == false -%}
+        <span class="card-badge card-badge--muted">{{ 'products.sold_out' | t }}</span>
+      {%- endif -%}
+
+      {%- render 'wishlist-button', product: product -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+
+  <div class="product-card__info">
+    {%- if settings.card_show_vendor and product.vendor != blank -%}
+      <p class="product-card__vendor">{{ product.vendor }}</p>
+    {%- endif -%}
+
+    {%- if card_layout == 'stacked' and settings.card_show_rating -%}
+      {%- render 'rating', product: product -%}
+    {%- endif -%}
+
+    <h3 class="product-card__title">
+      {%- if product != blank -%}
+        <a href="{{ product.url }}" class="product-card__link">{{ product.title | escape }}</a>
+      {%- else -%}
+        {{ 'products.placeholder_title' | t }}
+      {%- endif -%}
+    </h3>
+
+    {%- if card_layout == 'inline' and settings.card_show_rating -%}
+      {%- render 'rating', product: product -%}
+    {%- endif -%}
+
+    <div class="product-card__bottom">
+      {%- if product != blank -%}
+        {%- render 'price', product: product -%}
+      {%- else -%}
+        <div class="price"><span class="price__current">{{ 2400 | money }}</span></div>
+      {%- endif -%}
+
+      {%- if settings.card_show_quick_add and product != blank -%}
+        {%- if product.available == false -%}
+          <button class="card-add" type="button" disabled>{{ 'products.sold_out' | t }}</button>
+        {%- elsif product.has_only_default_variant or product.variants.size == 1 -%}
+          {%- form 'product', product, id: uid, class: 'card-add-form', data-product-form: '', novalidate: 'novalidate' -%}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <button class="card-add" type="submit" name="add">
+              <span>{% if card_layout == 'inline' %}{{ 'products.add_short' | t }}{% else %}{{ 'products.add_to_cart' | t }}{% endif %}</span>
+            </button>
+          {%- endform -%}
+        {%- else -%}
+          <a class="card-add" href="{{ product.url }}">{{ 'products.choose_options' | t }}</a>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</article>

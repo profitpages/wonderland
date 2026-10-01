@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "use_resource": true,
+        "kicker": "Play ideas & stories",
+        "heading": "Journal",
+        "text": "",
+        "illustration": "crayons",
+        "show_breadcrumb": true,
+        "card_color": "#ffd84d",
+        "background": "#fff9ee"
+      }
+    },
+    "main": {
+      "type": "main-blog",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "main"
+  ]
+}

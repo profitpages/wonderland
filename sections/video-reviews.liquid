@@ -1,0 +1,152 @@
+{%- comment -%}
+  TikTok / Reels-style video reviews. Vertical clips autoplay muted (only while
+  visible), tap opens a full player with sound and a shoppable product card.
+  Videos are Shopify-hosted (Content › Files) so they stay fast and private.
+{%- endcomment -%}
+{{ 'section-video-reviews.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section" style="--section-bg: {{ s.background }};">
+  <div class="container">
+    <div class="panel__head">
+      {%- render 'section-heading', kicker: s.kicker, title: s.heading, copy: s.text -%}
+    </div>
+
+    <video-reviews class="vreviews" data-autoplay="{{ s.autoplay }}">
+      <div class="slider-row__arrows vreviews__arrows">
+        <button class="round-btn" type="button" data-slide="prev" aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'chevron-left', size: 18 %}</button>
+        <button class="round-btn" type="button" data-slide="next" aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'chevron-right', size: 18 %}</button>
+      </div>
+
+      <ul class="vreviews__track" role="list" data-track>
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- assign p = b.product -%}
+          {%- assign illos = 'bear,rocket,blocks,ball,crayons' | split: ',' -%}
+          {%- assign illo_i = forloop.index0 | modulo: 5 -%}
+          <li class="vreview" style="--tint: {% cycle '#aee4f5', '#ffd84d', '#c9b7f7', '#9be1c3', '#ffb8a9' %};" data-review {{ block.shopify_attributes }}>
+            <div class="vreview__phone">
+              {%- if b.video != blank -%}
+                {%- assign poster = b.poster | default: b.video.preview_image -%}
+                {{ b.video | video_tag: muted: true, loop: true, playsinline: true, preload: 'none', controls: false, autoplay: false, image_size: '540x', class: 'vreview__video' }}
+                {%- if poster -%}
+                  {{ poster | image_url: width: 540 | image_tag: loading: 'lazy', class: 'vreview__poster', alt: '' }}
+                {%- endif -%}
+              {%- elsif b.poster != blank -%}
+                {{ b.poster | image_url: width: 540 | image_tag: loading: 'lazy', class: 'vreview__poster', alt: '' }}
+              {%- else -%}
+                <div class="vreview__art">
+                  {%- render 'illustration', name: illos[illo_i] -%}
+                </div>
+              {%- endif -%}
+
+              <div class="vreview__top">
+                <span class="vreview__avatar" aria-hidden="true">{{ b.name | slice: 0 }}</span>
+                <span class="vreview__who">
+                  <strong>{{ b.name | escape }}</strong>
+                  {%- if b.handle != blank -%}<span>{{ b.handle | escape }}</span>{%- endif -%}
+                </span>
+                {%- if b.video != blank -%}
+                  <button class="vreview__mute" type="button" data-mute aria-pressed="true" aria-label="{{ 'sections.unmute' | t }}" data-label-mute="{{ 'sections.mute' | t }}" data-label-unmute="{{ 'sections.unmute' | t }}">
+                    <span class="vreview__mute-icon" aria-hidden="true"></span>
+                  </button>
+                {%- endif -%}
+              </div>
+
+              <button class="vreview__open" type="button" data-open aria-label="{{ 'sections.watch_review' | t: name: b.name | escape }}">
+                <span class="vreview__play">{% render 'icon', name: 'play', size: 26 %}</span>
+              </button>
+
+              <div class="vreview__bottom">
+                <span class="vreview__stars" aria-label="{{ 'products.rating' | t: rating: b.stars, max: 5 }}">{%- for i in (1..b.stars) -%}★{%- endfor -%}</span>
+                {%- if b.quote != blank -%}<p class="vreview__quote">{{ b.quote | escape }}</p>{%- endif -%}
+              </div>
+            </div>
+
+            {%- if p != blank -%}
+              <a class="vreview__product" href="{{ p.url }}">
+                <span class="vreview__thumb">{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</span>
+                <span class="vreview__pinfo">
+                  <span class="vreview__ptitle">{{ p.title | escape }}</span>
+                  {%- render 'price', product: p -%}
+                </span>
+                <span class="vreview__go" aria-hidden="true">{% render 'icon', name: 'bag', size: 16 %}</span>
+              </a>
+            {%- endif -%}
+
+            {%- comment -%} Data for the full-screen player {%- endcomment -%}
+            <template data-player>
+              <div class="vplayer__media">
+                {%- if b.video != blank -%}
+                  {{ b.video | video_tag: playsinline: true, controls: true, autoplay: true, loop: true, preload: 'auto', image_size: '1080x', class: 'vplayer__video' }}
+                {%- else -%}
+                  <div class="vreview__art vreview__art--big">{%- render 'illustration', name: illos[illo_i] -%}</div>
+                {%- endif -%}
+              </div>
+              <div class="vplayer__side">
+                <div class="vplayer__who">
+                  <span class="vreview__avatar" aria-hidden="true">{{ b.name | slice: 0 }}</span>
+                  <span class="vreview__who"><strong>{{ b.name | escape }}</strong>{%- if b.handle != blank -%}<span>{{ b.handle | escape }}</span>{%- endif -%}</span>
+                </div>
+                <span class="quote-card__stars">{%- for i in (1..b.stars) -%}★{%- endfor -%}</span>
+                {%- if b.quote != blank -%}<p class="vplayer__quote">“{{ b.quote | escape }}”</p>{%- endif -%}
+                {%- if p != blank -%}
+                  {%- render 'product-card', product: p, section_id: section.id, layout: 'stacked' -%}
+                {%- endif -%}
+              </div>
+            </template>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <dialog class="vplayer" data-player-dialog aria-label="{{ s.heading | escape }}">
+        <button class="icon-btn icon-btn--bordered vplayer__close" type="button" data-player-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', size: 22 %}</button>
+        <button class="round-btn vplayer__nav vplayer__nav--prev" type="button" data-player-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'chevron-left', size: 18 %}</button>
+        <div class="vplayer__body" data-player-body></div>
+        <button class="round-btn vplayer__nav vplayer__nav--next" type="button" data-player-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'chevron-right', size: 18 %}</button>
+      </dialog>
+    </video-reviews>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Video reviews",
+  "class": "section-video-reviews",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Real families on camera" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Watch the giggles happen" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Unboxings, first builds and big reactions from our Wonderland families.</p>" },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay muted previews", "default": true, "info": "Only plays while visible. Always off for visitors who prefer reduced motion." },
+    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" },
+    { "type": "paragraph", "content": "Tip: upload vertical (9:16) MP4 clips under 30 seconds in Content › Files for best results." }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Video review",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video" },
+        { "type": "image_picker", "id": "poster", "label": "Cover image", "info": "Optional. Defaults to the video's first frame." },
+        { "type": "text", "id": "name", "label": "Name", "default": "Maya R." },
+        { "type": "text", "id": "handle", "label": "Handle / detail", "default": "@maya.makes" },
+        { "type": "textarea", "id": "quote", "label": "Caption", "default": "Built the whole rocket before lunch 🚀" },
+        { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "product", "id": "product", "label": "Product shown" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video reviews",
+      "blocks": [
+        { "type": "review" },
+        { "type": "review", "settings": { "name": "Noah D.", "handle": "@uncle.noah", "quote": "The unboxing alone got a standing ovation." } },
+        { "type": "review", "settings": { "name": "Priya K.", "handle": "@playwithpriya", "quote": "Chunky pieces = zero frustration for my 4 year old." } },
+        { "type": "review", "settings": { "name": "Sofia K.", "handle": "Grandma of three", "quote": "They haven't put the plush bear down since." } },
+        { "type": "review", "settings": { "name": "Sam R.", "handle": "@samsplayroom", "quote": "Our new rainy-day favourite!" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

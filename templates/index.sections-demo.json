@@ -1,0 +1,789 @@
+{
+  "sections": {
+    "slideshow": {
+      "type": "slideshow",
+      "settings": {
+        "label": "Featured promotions",
+        "height": "auto",
+        "autoplay": true,
+        "interval": 6
+      },
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Holiday wonderland",
+            "heading": "Gifts that spark big smiles",
+            "text": "<p>Hand-picked toys for every little wonderer on your list.</p>",
+            "button_label": "Shop gifts",
+            "illustration": "hero-stage",
+            "layout": "right",
+            "background": "#aee4f5",
+            "text_color": "#183153",
+            "show_dots": true
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "New in the toybox",
+            "heading": "Build, tinker, invent!",
+            "text": "<p>STEM kits that turn curious minds into tiny engineers.</p>",
+            "button_label": "Shop STEM",
+            "illustration": "robot",
+            "layout": "right",
+            "background": "#ffd84d",
+            "text_color": "#183153",
+            "show_dots": true
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Soft & snuggly",
+            "heading": "Meet your new best friend",
+            "text": "<p>Plush pals for naptime, bedtime and every adventure in between.</p>",
+            "button_label": "Shop plush",
+            "illustration": "bear",
+            "layout": "left",
+            "background": "#c9b7f7",
+            "text_color": "#183153",
+            "show_dots": true
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ]
+    },
+    "marquee": {
+      "type": "marquee",
+      "settings": {
+        "label": "Store highlights",
+        "separator": "✦",
+        "speed": 28,
+        "direction": "left",
+        "tilt": true,
+        "background": "#ffd84d",
+        "text_color": "#183153",
+        "separator_color": "#ff826f",
+        "section_background": "#fff9ee"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "text": "Free shipping over $50"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "text": "Safety-tested toys"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "text": "Free gift wrapping"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "text": "30-day happy returns"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "text": "Loved by 10,000+ families"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5"
+      ]
+    },
+    "shop_by_age": {
+      "type": "shop-by-age",
+      "settings": {
+        "kicker": "Just the right size",
+        "heading": "Shop by age",
+        "text": "<p>Play that grows with them, from first grasps to big builds.</p>",
+        "badge_label": "Ages",
+        "background": "#fff9ee",
+        "show_dots": true
+      },
+      "blocks": {
+        "age_1": {
+          "type": "age",
+          "settings": {
+            "age": "0–2",
+            "unit": "years",
+            "label": "Tiny wonderers",
+            "color": "#aee4f5"
+          }
+        },
+        "age_2": {
+          "type": "age",
+          "settings": {
+            "age": "3–5",
+            "unit": "years",
+            "label": "Little explorers",
+            "color": "#ffd84d"
+          }
+        },
+        "age_3": {
+          "type": "age",
+          "settings": {
+            "age": "6–8",
+            "unit": "years",
+            "label": "Big imaginers",
+            "color": "#9be1c3"
+          }
+        },
+        "age_4": {
+          "type": "age",
+          "settings": {
+            "age": "9+",
+            "unit": "years",
+            "label": "Master makers",
+            "color": "#c9b7f7"
+          }
+        }
+      },
+      "block_order": [
+        "age_1",
+        "age_2",
+        "age_3",
+        "age_4"
+      ]
+    },
+    "featured_product": {
+      "type": "featured-product",
+      "settings": {
+        "kicker": "Toy of the month",
+        "heading": "Our big-smile pick",
+        "badge": "Top pick!",
+        "pill": "Ages 6+",
+        "pill_color": "#9be1c3",
+        "show_description": true,
+        "gallery_bg": "#d9f3ff",
+        "background": "#fff9ee",
+        "show_dots": false,
+        "product": "construct-race-kit-for-kids"
+      }
+    },
+    "multicolumn": {
+      "type": "multicolumn",
+      "settings": {
+        "heading": "Playtime, three ways",
+        "heading_align": "left",
+        "columns": 3,
+        "style": "cards",
+        "image_shape": "landscape",
+        "text_align": "left",
+        "swipe_mobile": true,
+        "background": "#ffffff"
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "illustration": "blocks",
+            "title": "Build it",
+            "text": "<p>Stack, click and invent with kits made for curious hands.</p>",
+            "color": "#aee4f5",
+            "link_label": "Shop building"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "illustration": "rocket",
+            "title": "Imagine it",
+            "text": "<p>Costumes, kitchens and spaceships for big make-believe.</p>",
+            "color": "#ffd84d",
+            "link_label": "Shop pretend play"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "illustration": "crayons",
+            "title": "Create it",
+            "text": "<p>Paints, stamps and crafts for tiny artists.</p>",
+            "color": "#c9b7f7",
+            "link_label": "Shop arts & crafts"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ]
+    },
+    "multirow": {
+      "type": "multirow",
+      "settings": {
+        "heading": "Why our toys are different",
+        "alternate": true,
+        "image_first": true,
+        "image_ratio": "1.33",
+        "background": "#fff9ee"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "illustration": "blocks",
+            "heading": "Built to be played with",
+            "text": "<p>Sturdy materials and rounded edges mean these toys survive tea parties, pirate battles and everything in between.</p>",
+            "button_style": "secondary",
+            "color": "#aee4f5",
+            "sticker": "Tough!",
+            "kicker": "Quality"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "illustration": "crayons",
+            "heading": "Open-ended by design",
+            "text": "<p>No single right answer — just endless ways to build, imagine and tell stories.</p>",
+            "button_style": "secondary",
+            "color": "#ffd84d",
+            "kicker": "Creativity",
+            "button_label": "Shop creative play"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "illustration": "bear",
+            "heading": "Safety-tested, parent-approved",
+            "text": "<p>Every toy meets strict safety standards so you can relax while they play.</p>",
+            "button_style": "secondary",
+            "color": "#c9b7f7",
+            "sticker": "Safe",
+            "kicker": "Peace of mind"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3"
+      ]
+    },
+    "image_with_text": {
+      "type": "image-with-text",
+      "settings": {
+        "illustration": "bear",
+        "sticker": "Since 2019",
+        "layout": "open",
+        "image_position": "left",
+        "image_ratio": "1",
+        "card_color": "#ffd84d",
+        "background": "#fff9ee"
+      },
+      "blocks": {
+        "pill_1": {
+          "type": "pill",
+          "settings": {
+            "text": "Our story"
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "Started by parents, built for play"
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We were tired of toys that broke by Tuesday and bored them by Wednesday. So we set out to find the ones that spark real, lasting play.</p>"
+          }
+        },
+        "checklist_4": {
+          "type": "checklist",
+          "settings": {
+            "items": "Hand-picked by real parents\nSafety-tested materials\nFree gift wrapping"
+          }
+        },
+        "buttons_5": {
+          "type": "buttons",
+          "settings": {
+            "label": "Meet the team",
+            "style": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "pill_1",
+        "heading_2",
+        "text_3",
+        "checklist_4",
+        "buttons_5"
+      ]
+    },
+    "video_reviews": {
+      "type": "video-reviews",
+      "settings": {
+        "kicker": "Real families on camera",
+        "heading": "Watch the giggles happen",
+        "text": "<p>Unboxings, first builds and big reactions from our Wonderland families.</p>",
+        "autoplay": true,
+        "background": "#fff9ee"
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "name": "Maya R.",
+            "handle": "@maya.makes",
+            "quote": "Built the whole rocket before lunch 🚀",
+            "stars": 5,
+            "product": "construct-race-kit-for-kids"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "name": "Noah D.",
+            "handle": "@uncle.noah",
+            "quote": "The unboxing alone got a standing ovation.",
+            "stars": 5
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "name": "Priya K.",
+            "handle": "@playwithpriya",
+            "quote": "Chunky pieces = zero frustration for my 4 year old.",
+            "stars": 5,
+            "product": "construct-race-kit-for-kids"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "name": "Sofia K.",
+            "handle": "Grandma of three",
+            "quote": "They haven't put the plush bear down since.",
+            "stars": 5
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "name": "Sam R.",
+            "handle": "@samsplayroom",
+            "quote": "Our new rainy-day favourite!",
+            "stars": 5
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5"
+      ]
+    },
+    "countdown": {
+      "type": "countdown",
+      "settings": {
+        "end_date": "2026-12-24",
+        "end_time": "23:59",
+        "when_expired": "hide",
+        "expired_text": "This sale has ended — but the fun hasn't!",
+        "eyebrow": "Holiday sale",
+        "heading": "Up to 30% off gifts — hurry!",
+        "text": "<p>Wrap up wonder before the sleigh leaves the station.</p>",
+        "button_label": "Shop the sale",
+        "color": "#ff826f",
+        "background": "#fff9ee"
+      }
+    },
+    "gift_finder": {
+      "type": "gift-finder",
+      "settings": {
+        "kicker": "Gift finder",
+        "heading": "Find the perfect present in 3 taps",
+        "text": "<p>Tell us a little about them and we'll do the rummaging through the toy box.</p>",
+        "q_age": "How old are they?",
+        "q_interest": "What do they love?",
+        "q_budget": "What's your budget?",
+        "done_heading": "Ta-da! We found some wonderful ideas.",
+        "button_label": "Show my gift ideas",
+        "card_color": "#aee4f5",
+        "background": "#fff9ee",
+        "show_dots": true
+      },
+      "blocks": {
+        "age_1": {
+          "type": "age",
+          "settings": {
+            "label": "0–2 years",
+            "emoji": "🍼",
+            "param": "filter.p.m.custom.age_range=0-2",
+            "color": "#aee4f5"
+          }
+        },
+        "age_2": {
+          "type": "age",
+          "settings": {
+            "label": "3–5 years",
+            "emoji": "🧸",
+            "param": "filter.p.m.custom.age_range=3-5",
+            "color": "#ffd84d"
+          }
+        },
+        "age_3": {
+          "type": "age",
+          "settings": {
+            "label": "6–8 years",
+            "emoji": "🚀",
+            "param": "filter.p.m.custom.age_range=6-8",
+            "color": "#9be1c3"
+          }
+        },
+        "age_4": {
+          "type": "age",
+          "settings": {
+            "label": "9+ years",
+            "emoji": "🧩",
+            "param": "filter.p.m.custom.age_range=9%2B",
+            "color": "#c9b7f7"
+          }
+        },
+        "interest_5": {
+          "type": "interest",
+          "settings": {
+            "label": "Building & STEM",
+            "emoji": "🤖",
+            "param": "filter.p.product_type=Building",
+            "color": "#9be1c3"
+          }
+        },
+        "interest_6": {
+          "type": "interest",
+          "settings": {
+            "label": "Pretend play",
+            "emoji": "👩‍🚀",
+            "param": "filter.p.product_type=Pretend",
+            "color": "#ffb8a9"
+          }
+        },
+        "interest_7": {
+          "type": "interest",
+          "settings": {
+            "label": "Arts & crafts",
+            "emoji": "🖍️",
+            "param": "filter.p.product_type=Arts",
+            "color": "#ffd84d"
+          }
+        },
+        "interest_8": {
+          "type": "interest",
+          "settings": {
+            "label": "Cuddly friends",
+            "emoji": "🐻",
+            "param": "filter.p.product_type=Plush",
+            "color": "#c9b7f7"
+          }
+        },
+        "budget_9": {
+          "type": "budget",
+          "settings": {
+            "label": "Under $25",
+            "emoji": "🪙",
+            "param": "filter.v.price.lte=25",
+            "color": "#aee4f5"
+          }
+        },
+        "budget_10": {
+          "type": "budget",
+          "settings": {
+            "label": "Under $50",
+            "emoji": "🎁",
+            "param": "filter.v.price.lte=50",
+            "color": "#ffd84d"
+          }
+        },
+        "budget_11": {
+          "type": "budget",
+          "settings": {
+            "label": "Treat them!",
+            "emoji": "🌟",
+            "param": "filter.v.price.gte=50",
+            "color": "#ff826f"
+          }
+        }
+      },
+      "block_order": [
+        "age_1",
+        "age_2",
+        "age_3",
+        "age_4",
+        "interest_5",
+        "interest_6",
+        "interest_7",
+        "interest_8",
+        "budget_9",
+        "budget_10",
+        "budget_11"
+      ]
+    },
+    "comparison_table": {
+      "type": "comparison-table",
+      "settings": {
+        "kicker": "Which one is right for them?",
+        "heading": "Compare our STEM kits",
+        "rows": "Age\nPieces\nBuild time\nBatteries included\nScreen-free\nGift box",
+        "highlight_label": "Most loved",
+        "background": "#ffffff"
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "illustration": "blocks",
+            "values": "4+\n60\n20 min\nno\nyes\nno",
+            "highlight": false,
+            "color": "#aee4f5",
+            "title": "Starter Kit"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "illustration": "rocket",
+            "values": "6+\n120\n45 min\nyes\nyes\nyes",
+            "highlight": true,
+            "color": "#ffd84d",
+            "title": "Explorer Kit"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "illustration": "gift",
+            "values": "9+\n220\n2 hrs\nyes\nyes\nyes",
+            "highlight": false,
+            "color": "#c9b7f7",
+            "title": "Master Kit"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ]
+    },
+    "shoppable_gallery": {
+      "type": "shoppable-gallery",
+      "settings": {
+        "kicker": "#WonderlandAtPlay",
+        "heading": "Spotted in the wild",
+        "text": "<p>Real playrooms, real giggles. Tap a photo to shop the toy.</p>",
+        "link_label": "Follow us",
+        "background": "#ffffff"
+      },
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "handle": "@maya.makes"
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "handle": "@tinyarchitects"
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "handle": "@playwithnoah"
+          }
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {
+            "handle": "@sofias.nursery"
+          }
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {
+            "handle": "@little.explorers"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_5"
+      ]
+    },
+    "video": {
+      "type": "video",
+      "settings": {
+        "kicker": "See it in action",
+        "heading": "Watch the fun unfold",
+        "full_width": false,
+        "frame_color": "#ffd84d",
+        "background": "#fff9ee"
+      }
+    },
+    "rich_text": {
+      "type": "rich-text",
+      "settings": {
+        "alignment": "center",
+        "width": 850,
+        "card": false,
+        "card_color": "#c9b7f7",
+        "background": "#fff9ee",
+        "show_dots": false
+      },
+      "blocks": {
+        "kicker_1": {
+          "type": "kicker",
+          "settings": {
+            "text": "Our story"
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "Toys that grow with imagination",
+            "size": "section"
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We believe the best toys leave room for wonder. Every piece in our shop is chosen for open-ended play, lasting quality and a whole lot of joy.</p>"
+          }
+        },
+        "buttons_4": {
+          "type": "buttons",
+          "settings": {
+            "label": "Shop toys",
+            "style": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "kicker_1",
+        "heading_2",
+        "text_3",
+        "buttons_4"
+      ]
+    },
+    "blog_posts": {
+      "type": "blog-posts",
+      "settings": {
+        "kicker": "From the play journal",
+        "heading": "Play ideas & stories",
+        "link_label": "Read the journal",
+        "limit": 3,
+        "show_date": true,
+        "show_author": false,
+        "background": "#ffffff"
+      }
+    },
+    "logo_list": {
+      "type": "logo-list",
+      "settings": {
+        "heading": "As seen in",
+        "grayscale": true,
+        "background": "#fff9ee"
+      },
+      "blocks": {
+        "logo_1": {
+          "type": "logo",
+          "settings": {
+            "name": "Parents Weekly"
+          }
+        },
+        "logo_2": {
+          "type": "logo",
+          "settings": {
+            "name": "Toy Times"
+          }
+        },
+        "logo_3": {
+          "type": "logo",
+          "settings": {
+            "name": "Kids Today"
+          }
+        },
+        "logo_4": {
+          "type": "logo",
+          "settings": {
+            "name": "Play Mag"
+          }
+        },
+        "logo_5": {
+          "type": "logo",
+          "settings": {
+            "name": "Mama Blog"
+          }
+        }
+      },
+      "block_order": [
+        "logo_1",
+        "logo_2",
+        "logo_3",
+        "logo_4",
+        "logo_5"
+      ]
+    },
+    "custom_liquid": {
+      "type": "custom-liquid",
+      "settings": {
+        "contain": true,
+        "no_padding": false,
+        "background": "#fff9ee",
+        "custom_liquid": "<div class=\"card-box\" style=\"text-align:center\"><p class=\"kicker\">Custom Liquid</p><p>Today is {{ \"now\" | date: \"%A\" }} — perfect for playing!</p></div>"
+      }
+    }
+  },
+  "order": [
+    "slideshow",
+    "marquee",
+    "shop_by_age",
+    "featured_product",
+    "multicolumn",
+    "multirow",
+    "image_with_text",
+    "video_reviews",
+    "countdown",
+    "gift_finder",
+    "comparison_table",
+    "shoppable_gallery",
+    "video",
+    "rich_text",
+    "blog_posts",
+    "logo_list",
+    "custom_liquid"
+  ]
+}

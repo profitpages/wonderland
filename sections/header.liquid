@@ -1,0 +1,192 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign has_menu = false
+  if menu != blank and menu.links.size > 0
+    assign has_menu = true
+  endif
+
+  comment
+    Always-on Collections link: points at the collections page even if the
+    store's menu doesn't. Skipped when the menu already links there.
+  endcomment
+  assign coll_url = section.settings.collections_link | default: routes.collections_url
+  assign show_coll = section.settings.show_collections_link
+  if show_coll and has_menu
+    for link in menu.links
+      if link.url == coll_url
+        assign show_coll = false
+      endif
+    endfor
+  endif
+  assign coll_label = section.settings.collections_label
+  if coll_label == blank
+    assign coll_label = 'collections.title' | t
+  endif
+  assign coll_current = false
+  if request.path == coll_url
+    assign coll_current = true
+  endif
+-%}
+
+{%- capture fallback_links -%}
+  {%- comment -%} Shown only when no menu is set up yet, so a fresh store still has navigation. {%- endcomment -%}
+  {{ routes.root_url }}|{{ 'general.home' | t }}::{{ routes.all_products_collection_url }}|{{ 'products.all_products' | t }}
+{%- endcapture -%}
+{%- assign fallback = fallback_links | strip | split: '::' -%}
+<sticky-header class="site-header{% if section.settings.sticky %} site-header--sticky{% endif %}" style="--header-bg: {{ section.settings.background }};">
+  <div class="container header-row">
+    {%- render 'brand-mark' -%}
+
+    <nav class="desktop-nav" aria-label="{{ 'general.primary_navigation' | t }}">
+      <ul class="desktop-nav__list" role="list">
+        {%- for link in menu.links -%}
+          <li class="desktop-nav__item{% if link.links.size > 0 %} has-dropdown{% endif %}">
+            {%- if link.links.size > 0 -%}
+              <details class="nav-dropdown" data-hover-details>
+                <summary class="desktop-nav__link{% if link.child_active %} is-active{% endif %}">
+                  {{ link.title | escape }}
+                  {%- render 'icon', name: 'chevron-down', size: 15 -%}
+                </summary>
+                <div class="nav-dropdown__panel">
+                  <ul class="nav-dropdown__list" role="list">
+                    {%- for child in link.links -%}
+                      <li>
+                        <a class="nav-dropdown__link" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                        {%- if child.links.size > 0 -%}
+                          <ul class="nav-dropdown__sub" role="list">
+                            {%- for grandchild in child.links -%}
+                              <li><a href="{{ grandchild.url }}"{% if grandchild.current %} aria-current="page"{% endif %}>{{ grandchild.title | escape }}</a></li>
+                            {%- endfor -%}
+                          </ul>
+                        {%- endif -%}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              </details>
+            {%- else -%}
+              <a class="desktop-nav__link{% if link.active %} is-active{% endif %}" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+        {%- unless has_menu -%}
+          {%- for item in fallback -%}
+            {%- assign parts = item | split: '|' -%}
+            <li class="desktop-nav__item">
+              <a class="desktop-nav__link{% if request.path == parts[0] %} is-active{% endif %}" href="{{ parts[0] }}"{% if request.path == parts[0] %} aria-current="page"{% endif %}>{{ parts[1] | escape }}</a>
+            </li>
+          {%- endfor -%}
+        {%- endunless -%}
+        {%- if show_coll -%}
+          <li class="desktop-nav__item">
+            <a class="desktop-nav__link desktop-nav__link--pill{% if coll_current %} is-active{% endif %}" href="{{ coll_url }}"{% if coll_current %} aria-current="page"{% endif %}>
+              {%- render 'icon', name: 'sparkles', size: 15 -%}{{ coll_label | escape }}
+            </a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    <div class="utility-row">
+      <a class="icon-btn" href="{{ routes.search_url }}" data-search-open aria-label="{{ 'general.search' | t }}">
+        {%- render 'icon', name: 'search', size: 21 -%}
+      </a>
+
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="icon-btn icon-btn--account" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{{ 'general.account' | t }}">
+          {%- render 'icon', name: 'user', size: 21 -%}
+        </a>
+      {%- endif -%}
+
+      {%- if settings.wishlist_enable -%}
+        <a class="icon-btn" href="{% if settings.wishlist_page != blank %}{{ settings.wishlist_page.url }}{% else %}{{ routes.root_url }}{% endif %}" aria-label="{{ 'general.wishlist' | t }}">
+          {%- render 'icon', name: 'heart', size: 21 -%}
+          <span class="count-bubble" data-wishlist-count hidden>0</span>
+        </a>
+      {%- endif -%}
+
+      <a class="icon-btn" href="{{ routes.cart_url }}" id="cart-icon-bubble" data-cart-open aria-label="{{ 'general.cart' | t }}">
+        {%- render 'cart-bubble' -%}
+      </a>
+
+      <button class="icon-btn icon-btn--menu" type="button" aria-expanded="false" aria-controls="MobileMenu" data-menu-toggle aria-label="{{ 'general.menu' | t }}">
+        <span class="menu-open">{%- render 'icon', name: 'menu', size: 23 -%}</span>
+        <span class="menu-close">{%- render 'icon', name: 'close', size: 23 -%}</span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="MobileMenu" class="mobile-menu" aria-label="{{ 'general.mobile_navigation' | t }}" hidden>
+    <div class="container">
+      <ul class="mobile-menu__list" role="list">
+        {%- for link in menu.links -%}
+          <li>
+            {%- if link.links.size > 0 -%}
+              <details class="mobile-menu__details">
+                <summary class="mobile-menu__link">
+                  {{ link.title | escape }}
+                  {%- render 'icon', name: 'chevron-down', size: 18 -%}
+                </summary>
+                <ul class="mobile-menu__sub" role="list">
+                  <li><a href="{{ link.url }}">{{ 'general.view_all_of' | t: title: link.title }}</a></li>
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a class="mobile-menu__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+        {%- unless has_menu -%}
+          {%- for item in fallback -%}
+            {%- assign parts = item | split: '|' -%}
+            <li><a class="mobile-menu__link" href="{{ parts[0] }}"{% if request.path == parts[0] %} aria-current="page"{% endif %}>{{ parts[1] | escape }}</a></li>
+          {%- endfor -%}
+        {%- endunless -%}
+        {%- if show_coll -%}
+          <li>
+            <a class="mobile-menu__link mobile-menu__link--pill" href="{{ coll_url }}"{% if coll_current %} aria-current="page"{% endif %}>
+              <span>{%- render 'icon', name: 'sparkles', size: 17 -%} {{ coll_label | escape }}</span>
+              {%- render 'icon', name: 'arrow-right', size: 18 -%}
+            </a>
+          </li>
+        {%- endif -%}
+      </ul>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="btn btn--secondary btn--block mobile-menu__account" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">
+          {%- render 'icon', name: 'user', size: 18 -%}
+          {% if customer %}{{ 'customer.account_title' | t }}{% else %}{{ 'customer.log_in' | t }}{% endif %}
+        </a>
+      {%- endif -%}
+    </div>
+  </nav>
+</sticky-header>
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    {% if settings.logo %}"logo": {{ settings.logo | image_url: width: 500 | prepend: 'https:' | json }},{% endif %}
+    "url": {{ shop.url | json }}
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "If no menu is chosen, Home and Shop all links are shown automatically." },
+    { "type": "header", "content": "Collections link" },
+    { "type": "checkbox", "id": "show_collections_link", "label": "Always show a Collections link", "default": true, "info": "Links to your collections page even if your menu doesn't. Hidden automatically when your menu already links there." },
+    { "type": "text", "id": "collections_label", "label": "Label", "default": "Collections" },
+    { "type": "url", "id": "collections_link", "label": "Link", "info": "Defaults to your collections page (/collections)." },
+    { "type": "header", "content": "Style" },
+    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
+    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,21 @@
+{%- comment -%} Logo or playful brand tile + shop name. {%- endcomment -%}
+<a href="{{ routes.root_url }}" class="brand" aria-label="{{ shop.name | escape }} {{ 'general.home' | t }}">
+  {%- if settings.logo != blank -%}
+    {%- assign logo_h = settings.logo_width | divided_by: settings.logo.aspect_ratio | round -%}
+    {{ settings.logo | image_url: width: 600 | image_tag:
+      width: settings.logo_width,
+      height: logo_h,
+      class: 'brand__logo',
+      alt: shop.name,
+      loading: 'eager',
+      widths: '150, 300, 450, 600'
+    }}
+  {%- else -%}
+    {%- unless settings.brand_mark_style == 'none' -%}
+      <span class="brand__mark brand__mark--{{ settings.brand_mark_style }}" aria-hidden="true">
+        {%- if settings.brand_mark_style == 'sparkle' -%}{% render 'icon', name: 'sparkles', size: 20 %}{%- endif -%}
+      </span>
+    {%- endunless -%}
+    <span class="brand__name">{{ shop.name }}</span>
+  {%- endif -%}
+</a>

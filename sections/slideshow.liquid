@@ -1,0 +1,151 @@
+{{ 'section-slideshow.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<slide-show
+  class="slideshow slideshow--{{ s.height }}"
+  data-autoplay="{{ s.autoplay }}"
+  data-interval="{{ s.interval | times: 1000 }}"
+  aria-roledescription="carousel"
+  aria-label="{{ s.label | default: 'Featured' | escape }}"
+>
+  <div class="slideshow__track" data-slides>
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      {%- capture heading_tag -%}{% if section.index == 1 and forloop.first %}h1{% else %}h2{% endif %}{%- endcapture -%}
+      <div
+        class="slideshow__slide hero{% if b.show_dots %} hero--dots{% endif %}{% if forloop.first %} is-active{% endif %}"
+        style="--section-bg: {{ b.background }}; --section-fg: {{ b.text_color }};"
+        role="group"
+        aria-roledescription="slide"
+        aria-label="{{ 'sections.slide_x_of_y' | t: index: forloop.index, count: forloop.length }}"
+        {% unless forloop.first %}aria-hidden="true"{% endunless %}
+        data-slide
+        {{ block.shopify_attributes }}
+      >
+        <div class="container hero__grid{% if b.layout == 'left' %} hero__grid--reverse{% endif %}">
+          <div class="hero__copy">
+            {%- if b.eyebrow != blank -%}<span class="eyebrow-pill">{{ b.eyebrow | escape }}</span>{%- endif -%}
+            {%- if b.heading != blank -%}<{{ heading_tag }} class="h-display">{{ b.heading | escape }}</{{ heading_tag }}>{%- endif -%}
+            {%- if b.text != blank -%}<div class="hero__text rte">{{ b.text }}</div>{%- endif -%}
+            <div class="button-row">
+              {%- if b.button_label != blank -%}
+                <a class="btn btn--primary" href="{{ b.button_link | default: routes.all_products_collection_url }}">{%- render 'icon', name: 'sparkles', size: 19 -%}{{ b.button_label | escape }}</a>
+              {%- endif -%}
+              {%- if b.button2_label != blank -%}
+                <a class="btn btn--secondary" href="{{ b.button2_link | default: routes.collections_url }}">{{ b.button2_label | escape }}</a>
+              {%- endif -%}
+            </div>
+          </div>
+          <div class="hero__media">
+            {%- if b.image != blank -%}
+              {%- assign img_loading = 'lazy' -%}
+              {%- if forloop.first -%}{%- assign img_loading = 'eager' -%}{%- endif -%}
+              {%- if b.image_mobile != blank -%}
+                <picture>
+                  <source media="(max-width: 749px)" srcset="{{ b.image_mobile | image_url: width: 800 }}">
+                  {{ b.image | image_url: width: 1400 | image_tag: loading: img_loading, widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 990px) 50vw, 100vw', class: 'hero__image' }}
+                </picture>
+              {%- else -%}
+                {{ b.image | image_url: width: 1400 | image_tag: loading: img_loading, widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 990px) 50vw, 100vw', class: 'hero__image' }}
+              {%- endif -%}
+            {%- elsif b.illustration == 'hero-stage' -%}
+              {%- render 'illustration', name: 'hero-stage' -%}
+            {%- elsif b.illustration == 'robot' -%}
+              <div class="slideshow__robot">{%- render 'illustration', name: 'robot-scene' -%}</div>
+            {%- else -%}
+              <div class="slideshow__toy">{%- render 'illustration', name: b.illustration -%}</div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if section.blocks.size > 1 -%}
+    <div class="slideshow__controls container">
+      <button class="round-btn" type="button" data-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'chevron-left', size: 18 %}</button>
+      <div class="slideshow__dots" role="group" aria-label="{{ 'sections.choose_slide' | t }}">
+        {%- for block in section.blocks -%}
+          <button class="slideshow__dot{% if forloop.first %} is-active{% endif %}" type="button" data-dot="{{ forloop.index0 }}" aria-label="{{ 'sections.slide_x_of_y' | t: index: forloop.index, count: forloop.length }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+        {%- endfor -%}
+      </div>
+      <button class="round-btn" type="button" data-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'chevron-right', size: 18 %}</button>
+      {%- if s.autoplay -%}
+        <button class="round-btn slideshow__pause" type="button" data-pause aria-label="{{ 'sections.pause' | t }}" data-label-pause="{{ 'sections.pause' | t }}" data-label-play="{{ 'sections.play' | t }}">
+          <span class="slideshow__pause-icon" aria-hidden="true"></span>
+        </button>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</slide-show>
+
+{% schema %}
+{
+  "name": "Slideshow",
+  "class": "section-slideshow",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Accessible name", "default": "Featured promotions" },
+    {
+      "type": "select", "id": "height", "label": "Height",
+      "options": [
+        { "value": "auto", "label": "Fit content" },
+        { "value": "tall", "label": "Tall" }
+      ],
+      "default": "auto"
+    },
+    { "type": "checkbox", "id": "autoplay", "label": "Auto-rotate slides", "default": true },
+    { "type": "range", "id": "interval", "label": "Change slides every", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 6 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Badge", "default": "Holiday wonderland" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Gifts that spark big smiles" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Hand-picked toys for every little wonderer on your list.</p>" },
+        { "type": "text", "id": "button_label", "label": "Primary button", "default": "Shop gifts" },
+        { "type": "url", "id": "button_link", "label": "Primary link" },
+        { "type": "text", "id": "button2_label", "label": "Secondary button" },
+        { "type": "url", "id": "button2_link", "label": "Secondary link" },
+        { "type": "header", "content": "Artwork" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+        {
+          "type": "select", "id": "illustration", "label": "Illustration (when no image)",
+          "options": [
+            { "value": "hero-stage", "label": "Rocket, bear & blocks scene" },
+            { "value": "robot", "label": "Robot" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "blocks", "label": "Blocks" },
+            { "value": "rocket", "label": "Rocket" },
+            { "value": "bear", "label": "Bear" },
+            { "value": "ball", "label": "Ball" },
+            { "value": "crayons", "label": "Crayons" }
+          ],
+          "default": "hero-stage"
+        },
+        {
+          "type": "select", "id": "layout", "label": "Artwork position",
+          "options": [{ "value": "right", "label": "Right" }, { "value": "left", "label": "Left" }],
+          "default": "right"
+        },
+        { "type": "header", "content": "Colors" },
+        { "type": "color", "id": "background", "label": "Background", "default": "#aee4f5" },
+        { "type": "color", "id": "text_color", "label": "Text", "default": "#183153" },
+        { "type": "checkbox", "id": "show_dots", "label": "Polka-dot texture", "default": true }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Slideshow",
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide", "settings": { "eyebrow": "New in the toybox", "heading": "Build, tinker, invent!", "text": "<p>STEM kits that turn curious minds into tiny engineers.</p>", "button_label": "Shop STEM", "illustration": "robot", "background": "#ffd84d" } },
+        { "type": "slide", "settings": { "eyebrow": "Soft & snuggly", "heading": "Meet your new best friend", "text": "<p>Plush pals for naptime, bedtime and every adventure in between.</p>", "button_label": "Shop plush", "illustration": "bear", "background": "#c9b7f7", "layout": "left" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

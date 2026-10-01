@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wonderland Toys — Build-a-Bot Explorer Kit</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#17345c; --sky:#92d9f6; --yellow:#ffd451; --coral:#ff765f;
+      --mint:#a7e9ca; --lavender:#c9b8f5; --cream:#fff8e9; --paper:#fffdf7;
+      --ink-soft:#49617e; --line:rgba(23,52,92,.95); --shadow:6px 7px 0 rgba(23,52,92,.14);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;width:100%;min-width:0;background:var(--cream);color:var(--navy);font-family:"DM Sans",sans-serif}
+    button{font:inherit;cursor:pointer}
+    button:disabled{cursor:not-allowed;opacity:.43}
+    button:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+    .display{font-family:Fraunces,serif}
+    .app-wrapper{width:100%;overflow:hidden;position:relative}
+    .site-header{position:sticky;top:0;z-index:40;background:rgba(255,248,233,.92);backdrop-filter:blur(14px);border-bottom:2px solid var(--line)}
+    .header-inner{max-width:1240px;margin:auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand-button{border:0;background:transparent;color:var(--navy);display:flex;align-items:center;gap:10px;font-weight:800;padding:3px;text-align:left}
+    .brand-mark{width:37px;height:37px;border:2px solid var(--navy);border-radius:14px 14px 18px 18px;background:var(--yellow);box-shadow:3px 3px 0 var(--coral);position:relative}
+    .brand-mark:before,.brand-mark:after{content:"";position:absolute;width:6px;height:6px;background:var(--navy);border-radius:50%;top:13px}
+    .brand-mark:before{left:9px}.brand-mark:after{right:9px}
+    .nav-note{font-size:.82rem;font-weight:700;color:var(--ink-soft);display:none}
+    .header-actions{display:flex;gap:8px;align-items:center}
+    .icon-button{width:43px;height:43px;border:2px solid var(--line);background:var(--paper);color:var(--navy);border-radius:50%;display:grid;place-items:center;position:relative;transition:transform .18s,background .18s}
+    .icon-button:hover{background:var(--sky);transform:translateY(-2px)}
+    .counter{position:absolute;right:-6px;top:-7px;min-width:20px;height:20px;padding:1px 5px;border-radius:20px;border:2px solid var(--cream);display:grid;place-items:center;background:var(--coral);color:white;font-size:11px;font-weight:800}
+    .page-main{max-width:1240px;margin:auto;padding:24px 20px 95px;position:relative}
+    .breadcrumbs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.84rem;font-weight:700;margin:0 0 20px}
+    .crumb-link{background:none;border:0;padding:0;color:var(--navy);text-decoration:underline}.crumb-current{color:var(--ink-soft)}
+    .hero-layout{display:grid;gap:28px;align-items:start}
+    .gallery-wrap{min-width:0}.gallery-stage{height:clamp(370px,48vw,590px);border:2px solid var(--line);border-radius:32px;background:linear-gradient(145deg,#b7edff,#eefaef);box-shadow:var(--shadow);overflow:hidden;position:relative}
+    .gallery-stage:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:var(--yellow);right:-45px;top:-42px;opacity:.85}
+    .gallery-stage:after{content:"";position:absolute;width:265px;height:88px;border-radius:50%;background:#7dc56f;bottom:-40px;left:11%;opacity:.72}
+    .scene{position:absolute;inset:0;display:none;place-items:center;padding:34px}.scene.active{display:grid}
+    .cloud{position:absolute;width:130px;height:38px;border:3px solid var(--navy);border-radius:50px;background:var(--paper);opacity:.88}.cloud:before,.cloud:after{content:"";position:absolute;border:3px solid var(--navy);background:var(--paper);border-radius:50%}.cloud:before{width:53px;height:53px;left:21px;bottom:12px}.cloud:after{width:43px;height:43px;right:17px;bottom:12px}.cloud.one{left:6%;top:16%;transform:scale(.65)}.cloud.two{right:11%;top:29%;transform:scale(.82)}
+    .spark{position:absolute;color:var(--yellow);font-size:44px;text-shadow:2px 2px var(--navy);animation:float 3.5s ease-in-out infinite}.spark.one{left:12%;bottom:22%}.spark.two{right:12%;bottom:20%;animation-delay:.8s}
+    .robot{width:230px;height:262px;position:relative;filter:drop-shadow(10px 14px 0 rgba(23,52,92,.18));transform:rotate(-3deg)}
+    .antenna{position:absolute;left:110px;top:0;width:7px;height:42px;background:var(--navy)}.antenna:after{content:"";position:absolute;width:20px;height:20px;border:3px solid var(--navy);border-radius:50%;background:var(--yellow);top:-10px;left:-7px}
+    .robot-head{position:absolute;left:34px;top:35px;width:165px;height:112px;border:4px solid var(--navy);border-radius:52px 52px 35px 35px;background:var(--coral)}
+    .robot-head:before{content:"";position:absolute;left:34px;top:36px;width:24px;height:24px;border:4px solid var(--navy);border-radius:50%;background:#fff;box-shadow:61px 0 0 -4px #fff,61px 0 0 0 var(--navy)}
+    .robot-body{position:absolute;left:48px;top:137px;width:136px;height:108px;border:4px solid var(--navy);border-radius:28px;background:var(--mint)}.robot-body:before{content:"⚙";position:absolute;font-size:50px;left:37px;top:20px}
+    .arm{position:absolute;top:166px;width:60px;height:20px;border:4px solid var(--navy);border-radius:20px;background:var(--lavender)}.arm.left{left:0;transform:rotate(27deg)}.arm.right{right:0;transform:rotate(-27deg)}
+    .wheel{position:absolute;bottom:0;width:53px;height:53px;border:5px solid var(--navy);border-radius:50%;background:var(--yellow)}.wheel.one{left:42px}.wheel.two{right:42px}
+    .kit-box{width:275px;height:192px;border:4px solid var(--navy);border-radius:22px;background:var(--lavender);display:grid;place-items:center;transform:rotate(-5deg);box-shadow:8px 9px 0 rgba(23,52,92,.16);font:800 1.45rem/1 Fraunces,serif;text-align:center}.kit-box span{position:absolute;top:25px}.kit-box .robot{transform:scale(.48);margin-top:74px}
+    .piece-row{display:flex;gap:18px;align-items:end;filter:drop-shadow(7px 8px 0 rgba(23,52,92,.14))}.piece{border:4px solid var(--navy);box-shadow:3px 4px 0 rgba(23,52,92,.13)}.piece.a{width:92px;height:145px;border-radius:25px;background:var(--coral)}.piece.b{width:110px;height:110px;border-radius:50%;background:var(--yellow)}.piece.c{width:77px;height:160px;border-radius:21px;background:var(--mint)}
+    .video-card{width:min(365px,90%);border:4px solid var(--navy);border-radius:28px;background:var(--lavender);padding:24px;text-align:center;box-shadow:7px 8px 0 rgba(23,52,92,.16)}.play-orb{margin:auto auto 15px;width:72px;height:72px;border:3px solid var(--navy);border-radius:50%;background:var(--yellow);display:grid;place-items:center}.play-orb i{margin-left:4px}
+    .gallery-controls{position:absolute;right:18px;bottom:18px;display:flex;gap:8px;z-index:4}.gallery-control{width:43px;height:43px;border:2px solid var(--navy);border-radius:50%;background:var(--paper);color:var(--navy);display:grid;place-items:center}.gallery-control:hover{background:var(--yellow)}
+    .thumbnail-row{display:flex;gap:10px;overflow:auto;padding:17px 3px 5px;scrollbar-width:thin}.thumb{flex:0 0 78px;height:70px;border:2px solid var(--navy);border-radius:17px;background:var(--paper);display:grid;place-items:center;color:var(--navy);font-size:28px}.thumb.active,.thumb:hover{background:var(--yellow);box-shadow:3px 3px 0 var(--coral)}
+    .product-panel{background:var(--paper);border:2px solid var(--line);border-radius:31px;padding:25px;box-shadow:var(--shadow)}
+    .eyebrow-row,.rating-line,.price-line,.trust-grid{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sample-label,.pill{border:2px solid var(--navy);border-radius:999px;padding:5px 10px;font-size:.75rem;font-weight:800}.sample-label{background:var(--lavender)}.pill{background:var(--mint)}
+    h1{font:800 clamp(2.35rem,5.2vw,4.2rem)/.96 Fraunces,serif;letter-spacing:-.045em;margin:15px 0 12px}.rating-stars{color:#e69a00;letter-spacing:1px}.review-link{font-size:.9rem;font-weight:700;text-decoration:underline;background:none;border:0;color:var(--navy);padding:0}
+    .product-copy{color:var(--ink-soft);line-height:1.58;margin:17px 0}.price-line{margin:14px 0 5px}.current-price{font:800 2rem Fraunces,serif}.compare-price{text-decoration:line-through;color:#72849a;font-weight:700}.sale-chip{background:var(--coral);border-radius:999px;color:#fff;padding:4px 9px;font-size:.78rem;font-weight:800}.variant-ref{font-size:.82rem;font-weight:800;color:var(--ink-soft);margin:6px 0 19px}
+    .option-group{padding:16px 0;border-top:1px dashed #a1b1c2}.option-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:.9rem;font-weight:800}.selected-option{color:var(--ink-soft);font-weight:700}.option-list{display:flex;gap:8px;flex-wrap:wrap}.variant-button{min-height:39px;min-width:42px;padding:7px 12px;border:2px solid var(--navy);border-radius:13px;background:#fff;color:var(--navy);font-size:.85rem;font-weight:800}.variant-button[aria-pressed="true"]{background:var(--yellow);box-shadow:2px 3px 0 var(--coral)}.swatch{display:inline-block;width:16px;height:16px;border:2px solid var(--navy);border-radius:50%;vertical-align:-3px;margin-right:5px}.swatch.coral{background:var(--coral)}.swatch.mint{background:var(--mint)}.swatch.lavender{background:var(--lavender)}
+    .purchase-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;margin-top:20px}.quantity{display:flex;align-items:center;border:2px solid var(--navy);border-radius:16px;overflow:hidden;background:#fff}.quantity button{width:40px;height:51px;border:0;background:#fff;color:var(--navy);font-size:1.35rem;font-weight:800}.quantity button:hover{background:var(--yellow)}.quantity output{min-width:29px;text-align:center;font-weight:800}
+    .button-main{min-height:52px;border:2px solid var(--navy);border-radius:16px;padding:11px 16px;background:var(--yellow);color:var(--navy);font-weight:800;box-shadow:3px 4px 0 rgba(23,52,92,.2);transition:transform .16s,box-shadow .16s}.button-main:hover{transform:translate(2px,2px);box-shadow:1px 2px 0 rgba(23,52,92,.2)}.wishlist-button{width:53px;font-size:1.25rem;background:var(--lavender)}.wishlist-button.saved{background:var(--coral);color:#fff}.buy-button{width:100%;margin-top:11px;background:var(--coral);color:#fff}.micro-copy{text-align:center;margin:12px 0 0;font-size:.77rem;font-weight:700;color:var(--ink-soft)}
+    .trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:25px 0 0}.trust-card{min-height:88px;border:2px solid var(--navy);border-radius:20px;background:var(--paper);padding:13px;display:flex;gap:9px;align-items:center;box-shadow:3px 4px 0 rgba(23,52,92,.1)}.trust-icon{font-size:23px}.trust-card strong{display:block;font-size:.85rem}.trust-card span{display:block;color:var(--ink-soft);font-size:.72rem;line-height:1.25}
+    .section{margin-top:58px}.section-title{font:800 clamp(1.95rem,4vw,3rem)/1 Fraunces,serif;letter-spacing:-.035em;margin:0 0 17px}.section-kicker{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--coral);margin-bottom:8px}
+    .feature-grid{display:grid;gap:16px}.feature-card{border:2px solid var(--navy);border-radius:25px;padding:21px;min-height:185px;box-shadow:var(--shadow);position:relative;overflow:hidden}.feature-icon{width:55px;height:55px;border:2px solid var(--navy);border-radius:18px;background:var(--paper);display:grid;place-items:center;font-size:27px;margin-bottom:15px}.feature-card h3{font:800 1.26rem Fraunces,serif;margin:0 0 7px}.feature-card p{margin:0;color:var(--ink-soft);line-height:1.45;font-size:.92rem}
+    .story-card{position:relative;overflow:hidden;border:2px solid var(--navy);border-radius:32px;background:var(--sky);box-shadow:var(--shadow);padding:clamp(25px,5vw,58px);display:grid;gap:29px}.story-card:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:var(--yellow);right:-60px;top:-80px;opacity:.78}.story-copy{position:relative;z-index:2}.story-copy p{line-height:1.58;color:#26496e}.story-points{display:grid;gap:10px;margin:19px 0}.story-point{display:flex;gap:10px;align-items:flex-start;font-weight:700}.dot{width:20px;height:20px;flex:0 0 auto;border:2px solid var(--navy);border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:11px}.story-art{min-height:300px;position:relative;display:grid;place-items:center}.story-art .robot{transform:scale(1.1) rotate(6deg);z-index:2}.story-planet{width:255px;height:97px;position:absolute;bottom:20px;border:4px solid var(--navy);border-radius:50%;background:var(--mint)}.story-star{position:absolute;font-size:42px;color:var(--yellow);text-shadow:2px 2px var(--navy)}.story-star.one{top:25px;left:10%}.story-star.two{top:45%;right:10%}
+    .accordion-list{display:grid;gap:9px}.accordion-item{border:2px solid var(--navy);border-radius:17px;background:var(--paper);padding:0 17px}.accordion-item summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:800;display:flex;justify-content:space-between;gap:12px}.accordion-item summary:after{content:"+";font-size:1.4rem;line-height:.9}.accordion-item[open] summary:after{content:"−"}.accordion-item p{color:var(--ink-soft);line-height:1.55;margin:0 0 16px}
+    .products-grid{display:grid;gap:17px}.product-card{border:2px solid var(--navy);border-radius:25px;background:var(--paper);overflow:hidden;box-shadow:var(--shadow);position:relative}.card-art{height:190px;display:grid;place-items:center;position:relative;overflow:hidden;border-bottom:2px solid var(--navy)}.art-run{background:#d7f3ff}.art-maker{background:#ffe6a4}.art-cloud{background:#e5ddff}.art-moon{background:#bdebd8}.card-visual{font-size:78px;filter:drop-shadow(5px 7px 0 rgba(23,52,92,.13))}.card-info{padding:17px}.card-info h3{font:800 1.2rem Fraunces,serif;margin:0}.card-rating{font-size:.78rem;font-weight:800;margin:7px 0;color:var(--ink-soft)}.card-prices{display:flex;gap:8px;align-items:center;font-weight:800;margin:8px 0 13px}.old{font-size:.8rem;color:var(--ink-soft);text-decoration:line-through}.card-sale{position:absolute;top:12px;left:12px;background:var(--coral);border:2px solid var(--navy);border-radius:999px;color:#fff;padding:4px 8px;font-size:.7rem;font-weight:800}.card-wish{position:absolute;right:11px;top:11px;width:39px;height:39px;border:2px solid var(--navy);background:var(--paper);border-radius:50%;font-size:1.05rem}.card-wish.saved{background:var(--coral);color:#fff}.quick-add{width:100%;min-height:43px;box-shadow:none}
+    .carousel-shell{position:relative}.carousel-list{display:flex;gap:17px;overflow:auto;scroll-snap-type:x mandatory;padding:3px 4px 14px;scrollbar-width:thin}.carousel-list .product-card{min-width:260px;max-width:290px;scroll-snap-align:start;box-shadow:5px 6px 0 rgba(23,52,92,.15);transform:translateY(-4px)}.carousel-arrows{display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px}.carousel-arrow{width:39px;height:39px;border:2px solid var(--navy);border-radius:50%;background:var(--paper);display:grid;place-items:center}.carousel-arrow:hover{background:var(--yellow)}
+    .review-top{border:2px solid var(--navy);border-radius:26px;background:var(--lavender);padding:23px;margin-bottom:16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}.review-score{font:800 3rem/.9 Fraunces,serif}.review-disclosure{font-size:.83rem;line-height:1.45;color:#314f70;max-width:620px}.review-app-label{display:inline-block;border:2px solid var(--navy);border-radius:999px;background:var(--paper);padding:5px 9px;font-weight:800;font-size:.72rem;margin-top:7px}.review-grid{display:grid;gap:16px}.review-card{border:2px solid var(--navy);border-radius:22px;background:var(--paper);padding:19px;box-shadow:4px 5px 0 rgba(23,52,92,.1)}.review-name{display:flex;align-items:center;gap:9px;font-weight:800}.avatar{width:33px;height:33px;border:2px solid var(--navy);border-radius:50%;display:grid;place-items:center;background:var(--mint);font-size:.9rem}.review-card p{color:var(--ink-soft);line-height:1.5;margin:12px 0}.review-date{font-size:.77rem;font-weight:700;color:var(--ink-soft)}
+    .faq-card{border:2px solid var(--navy);border-radius:31px;background:var(--paper);padding:clamp(20px,4vw,38px);box-shadow:var(--shadow)}
+    .final-cta{position:relative;overflow:hidden;border:2px solid var(--navy);border-radius:33px;background:var(--coral);color:#fff;padding:clamp(30px,6vw,68px);text-align:center;box-shadow:var(--shadow)}.final-cta:before,.final-cta:after{content:"★";position:absolute;font-size:72px;color:var(--yellow);text-shadow:2px 2px var(--navy);opacity:.9}.final-cta:before{left:8%;top:20%}.final-cta:after{right:8%;bottom:15%}.final-cta h2{position:relative;font:800 clamp(2rem,5vw,3.5rem)/1 Fraunces,serif;margin:0}.final-cta p{position:relative;font-weight:700;max-width:500px;margin:13px auto 23px}.final-cta .button-main{position:relative;background:var(--yellow)}
+    .cart-backdrop,.zoom-overlay{position:fixed;inset:0;background:rgba(23,52,92,.43);opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}.cart-backdrop.open,.zoom-overlay.open{opacity:1;pointer-events:auto}
+    .cart-drawer{position:fixed;z-index:71;right:0;top:0;width:min(100%,430px);height:calc(100 * min(var(--vh, 1vh), 1vh));background:var(--cream);border-left:2px solid var(--navy);transform:translateX(103%);transition:transform .24s;display:flex;flex-direction:column}.cart-drawer.open{transform:none}.drawer-head,.drawer-footer{padding:18px;border-bottom:2px solid var(--navy);display:flex;align-items:center;justify-content:space-between;gap:14px}.drawer-head h2{margin:0;font:800 1.6rem Fraunces,serif}.drawer-list{flex:1;overflow:auto;padding:12px 18px}.drawer-footer{border-bottom:0;border-top:2px solid var(--navy);display:block;background:var(--paper)}.close-button{width:40px;height:40px;border:2px solid var(--navy);border-radius:50%;background:var(--coral);color:#fff;font-size:1.35rem}.empty-cart{text-align:center;padding:48px 14px;color:var(--ink-soft);font-weight:700}.cart-item{display:grid;grid-template-columns:56px 1fr auto;gap:10px;padding:13px 0;border-bottom:1px dashed #a2b1c2}.cart-thumb{border:2px solid var(--navy);border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:27px}.cart-name{font-weight:800}.cart-meta{font-size:.8rem;color:var(--ink-soft);margin:3px 0 7px}.mini-quantity{display:flex;align-items:center;gap:6px}.mini-quantity button{width:27px;height:27px;border:2px solid var(--navy);border-radius:8px;background:var(--yellow);font-weight:800}.remove-button{border:0;background:none;color:var(--coral);font-size:.76rem;font-weight:800;text-decoration:underline;align-self:start}.subtotal{display:flex;justify-content:space-between;font:800 1.22rem Fraunces,serif;margin-bottom:12px}.checkout-message{display:none;border-radius:12px;background:var(--mint);padding:10px;font-size:.8rem;font-weight:700;margin:0 0 10px}.checkout-message.show{display:block}
+    .zoom-card{position:fixed;z-index:72;left:50%;top:50%;width:min(92%,760px);transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s;background:var(--paper);border:2px solid var(--navy);border-radius:30px;padding:18px;box-shadow:var(--shadow)}.zoom-card.open{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}.zoom-art{height:min(62vw,500px);border:2px solid var(--navy);border-radius:23px;background:#d9f3ff;display:grid;place-items:center;position:relative;overflow:hidden}.zoom-art .robot{transform:scale(1.35)}.zoom-close{position:absolute;right:27px;top:27px;z-index:4}
+    .mobile-buybar{position:fixed;z-index:38;left:10px;right:10px;bottom:10px;display:none;grid-template-columns:47px 1fr auto;align-items:center;gap:9px;padding:8px;border:2px solid var(--navy);border-radius:18px;background:rgba(255,253,247,.96);backdrop-filter:blur(12px);box-shadow:var(--shadow)}.mobile-buybar.show{display:grid}.sticky-thumb{width:43px;height:43px;border:2px solid var(--navy);border-radius:12px;background:var(--sky);display:grid;place-items:center}.sticky-name{font-size:.76rem;font-weight:800;line-height:1.1}.sticky-price{font-size:.76rem;font-weight:800;color:var(--ink-soft)}.sticky-add{min-height:39px;padding:7px 10px;border-radius:12px;box-shadow:none}
+    .toast{position:fixed;z-index:100;left:50%;bottom:22px;transform:translate(-50%,140px);max-width:calc(100% - 40px);background:var(--navy);color:#fff;padding:12px 17px;border-radius:14px;font-weight:700;text-align:center;transition:transform .22s}.toast.show{transform:translate(-50%,0)}
+    @keyframes float{50%{transform:translateY(-9px) rotate(6deg)}}
+    @media(min-width:521px) and (max-width:719px){.hero-layout{grid-template-columns:minmax(0,1fr)}.purchase-row{grid-template-columns:auto minmax(0,1fr) auto}.variant-button{min-height:44px}.trust-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:720px){.nav-note{display:block}.feature-grid{grid-template-columns:repeat(2,1fr)}.products-grid,.review-grid{grid-template-columns:repeat(3,1fr)}.story-card{grid-template-columns:1fr 1fr}.trust-grid{grid-template-columns:repeat(4,1fr)}}
+    @media(min-width:960px){.hero-layout{grid-template-columns:minmax(0,1.07fr) minmax(390px,.93fr)}.product-panel{position:sticky;top:84px}.feature-grid{grid-template-columns:repeat(4,1fr)}}
+    @media(max-width:520px){.header-inner{padding:9px 13px}.brand-button span:last-child{display:none}.header-actions{gap:10px}.icon-button{width:46px;height:46px}.page-main{padding:17px 13px 105px}.breadcrumbs{gap:6px;margin-bottom:15px;font-size:.8rem}.hero-layout{grid-template-columns:minmax(0,1fr);gap:17px}.gallery-wrap{min-width:0}.gallery-stage{height:clamp(340px,105vw,470px);border-radius:23px;touch-action:pan-y;overscroll-behavior-x:contain}.scene{padding:22px}.robot{transform:scale(.88) rotate(-3deg)}.gallery-stage .scene[data-scene="2"] .robot{transform:scale(.88) rotate(-10deg)}.thumbnail-row{gap:10px;padding:13px 3px 8px;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.thumb{flex-basis:76px;height:68px;scroll-snap-align:start}.product-panel{position:static;padding:18px;border-radius:24px}.product-panel h1{font-size:clamp(2rem,9vw,2.7rem);line-height:1.02;margin:12px 0}.product-copy{margin:13px 0}.purchase-row{grid-template-columns:1fr;gap:10px;margin-top:16px}.quantity{width:100%;justify-content:space-between}.quantity button{width:54px;height:52px}.quantity output{min-width:42px}.button-main{min-height:52px}.wishlist-button{grid-column:auto;width:100%}.buy-button{margin-top:10px}.option-group{padding:14px 0}.option-list{gap:9px}.variant-button{min-height:46px;padding:9px 13px}.swatch{width:18px;height:18px}.trust-grid{grid-template-columns:1fr;gap:9px;margin-top:18px}.trust-card{min-height:74px}.section{margin-top:40px}.feature-grid,.products-grid,.review-grid{grid-template-columns:1fr}.feature-card{min-height:unset}.story-card{padding:24px;gap:16px}.story-art{min-height:245px;overflow:hidden}.accordion-item{padding-inline:14px}.accordion-item summary{min-height:52px}.carousel-list{gap:12px;scroll-padding-inline:4px}.carousel-list .product-card{min-width:min(78vw,290px)}.mobile-buybar{left:8px;right:8px;bottom:8px;grid-template-columns:42px minmax(0,1fr) auto;gap:7px;padding:7px}.sticky-add{min-height:43px;padding:7px 11px;white-space:nowrap}.final-cta{padding:30px 22px}.final-cta:before,.final-cta:after{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/codelet/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..TLIN-0Fg9PstcCXo.VyiZFok0bW3c3dGslwTJIOXrWA8ixDR0vWtx6goh4FPz0sOImmuh_ssFzb1MDp4tPurMrZuZf0DorgUNu-0SwhgpxjckX1Pwmtp5IyYBrkYbk4u-pf6siWH2W-dMWWRjYK5-_dYi6hIpgh-3909N4lToyIXVig15mW3C3uW_eN7PskdDcM1h-h3GQBxipdcPVJY9ctr8-mDoJVxpuONXg_FOonY56maXCv14YDKAIS3iKiNOuEQZsB4Zyr1iLhoNzKBA_Q8_IYWVrJLE_5EIdWDHPdU1LUQqCw8lcE-AFsr6498ixH3DrpnWUwmdsFXwLEBHSkK1pn8Fr1IcoAmfhh5YQhi5apcrIcShwrBJqPFW0XNz0wRE9822ZxUj-A1t6upptgXmMa65ox7P24gd41MpT10aEBKTLO9bdErl3ZriLZ0sXhpmp97LVogX9wlQRg0BC-Jdl63jy3qxDtXWVv3gOr4l5axzAQ.oeIyxy0Y1vzjj8_aOAnTog/data_sdk.js?pin_id=ecfa0a5ebc911f3ad49657b7ff3986ec" type="text/javascript"></script>
+  <script src="/codelet/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..TLIN-0Fg9PstcCXo.VyiZFok0bW3c3dGslwTJIOXrWA8ixDR0vWtx6goh4FPz0sOImmuh_ssFzb1MDp4tPurMrZuZf0DorgUNu-0SwhgpxjckX1Pwmtp5IyYBrkYbk4u-pf6siWH2W-dMWWRjYK5-_dYi6hIpgh-3909N4lToyIXVig15mW3C3uW_eN7PskdDcM1h-h3GQBxipdcPVJY9ctr8-mDoJVxpuONXg_FOonY56maXCv14YDKAIS3iKiNOuEQZsB4Zyr1iLhoNzKBA_Q8_IYWVrJLE_5EIdWDHPdU1LUQqCw8lcE-AFsr6498ixH3DrpnWUwmdsFXwLEBHSkK1pn8Fr1IcoAmfhh5YQhi5apcrIcShwrBJqPFW0XNz0wRE9822ZxUj-A1t6upptgXmMa65ox7P24gd41MpT10aEBKTLO9bdErl3ZriLZ0sXhpmp97LVogX9wlQRg0BC-Jdl63jy3qxDtXWVv3gOr4l5axzAQ.oeIyxy0Y1vzjj8_aOAnTog/editing_sdk.js?pin_id=ecfa0a5ebc911f3ad49657b7ff3986ec" type="text/javascript"></script>
+  <script src="/codelet/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..TLIN-0Fg9PstcCXo.VyiZFok0bW3c3dGslwTJIOXrWA8ixDR0vWtx6goh4FPz0sOImmuh_ssFzb1MDp4tPurMrZuZf0DorgUNu-0SwhgpxjckX1Pwmtp5IyYBrkYbk4u-pf6siWH2W-dMWWRjYK5-_dYi6hIpgh-3909N4lToyIXVig15mW3C3uW_eN7PskdDcM1h-h3GQBxipdcPVJY9ctr8-mDoJVxpuONXg_FOonY56maXCv14YDKAIS3iKiNOuEQZsB4Zyr1iLhoNzKBA_Q8_IYWVrJLE_5EIdWDHPdU1LUQqCw8lcE-AFsr6498ixH3DrpnWUwmdsFXwLEBHSkK1pn8Fr1IcoAmfhh5YQhi5apcrIcShwrBJqPFW0XNz0wRE9822ZxUj-A1t6upptgXmMa65ox7P24gd41MpT10aEBKTLO9bdErl3ZriLZ0sXhpmp97LVogX9wlQRg0BC-Jdl63jy3qxDtXWVv3gOr4l5axzAQ.oeIyxy0Y1vzjj8_aOAnTog/resizing_sdk.js?pin_id=ecfa0a5ebc911f3ad49657b7ff3986ec" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root">
+  <div class="app-wrapper">
+   <header data-template-id="header-section" style="background-color:#fff8e9;" class="site-header canva-header">
+    <nav class="header-inner" aria-label="Wonderland Toys product navigation">
+     <button type="button" class="brand-button" id="brandHome" aria-label="Wonderland Toys product page"> <span class="brand-mark" aria-hidden="true"></span> <span data-template-id="brand-name" class="canva-text">Wonderland Toys</span> </button> <span data-template-id="header-note" class="nav-note canva-text">A playful product-page prototype</span>
+     <div class="header-actions">
+      <button type="button" id="headerWishlist" class="icon-button" aria-label="View wishlist"><i data-lucide="heart"></i><span id="wishlistCount" class="counter">0</span></button> <button type="button" id="cartButton" class="icon-button" aria-label="Open cart"><i data-lucide="shopping-bag"></i><span id="cartCount" class="counter">0</span></button>
+     </div>
+    </nav>
+   </header>
+   <main class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+     <button type="button" class="crumb-link" id="crumbHome" data-template-id="crumb-home">Home</button> <span>/</span> <button type="button" class="crumb-link" id="crumbCategory" data-template-id="crumb-category">STEM &amp; Building</button> <span>/</span> <span data-template-id="crumb-product" class="crumb-current canva-text">Build-a-Bot Explorer Kit</span>
+    </nav>
+    <section class="hero-layout" aria-label="Build-a-Bot Explorer Kit product information">
+     <section class="gallery-wrap" aria-label="Product media gallery">
+      <div class="gallery-stage" id="galleryStage" aria-live="polite">
+       <div class="scene active" data-scene="0">
+        <span class="cloud one" aria-hidden="true"></span><span class="cloud two" aria-hidden="true"></span> <span class="spark one" aria-hidden="true">✦</span><span class="spark two" aria-hidden="true">✦</span>
+        <div class="robot" aria-label="Illustration of Build-a-Bot Explorer Kit robot">
+         <span class="antenna"></span><span class="robot-head"></span><span class="robot-body"></span><span class="arm left"></span><span class="arm right"></span><span class="wheel one"></span><span class="wheel two"></span>
+        </div>
+       </div>
+       <div class="scene" data-scene="1">
+        <span class="spark one" aria-hidden="true">✦</span>
+        <div class="piece-row" aria-label="Colourful snap-fit Build-a-Bot pieces">
+         <span class="piece a"></span><span class="piece b"></span><span class="piece c"></span>
+        </div>
+       </div>
+       <div class="scene" data-scene="2">
+        <span class="cloud one" aria-hidden="true"></span><span class="spark two" aria-hidden="true">★</span>
+        <div class="robot" style="transform:rotate(-10deg)">
+         <span class="antenna"></span><span class="robot-head"></span><span class="robot-body"></span><span class="arm left"></span><span class="arm right"></span><span class="wheel one"></span><span class="wheel two"></span>
+        </div>
+       </div>
+       <div class="scene" data-scene="3">
+        <div class="kit-box"><span>BUILD-A-BOT<br>
+           EXPLORER KIT</span>
+         <div class="robot"><span class="antenna"></span><span class="robot-head"></span><span class="robot-body"></span><span class="wheel one"></span><span class="wheel two"></span>
+         </div>
+        </div>
+       </div>
+       <div class="scene" data-scene="4">
+        <div class="video-card">
+         <div class="play-orb"><i data-lucide="play" aria-hidden="true"></i>
+         </div><strong data-template-id="video-title" class="canva-text">Demo video media</strong>
+         <p data-template-id="video-copy" class="canva-text" style="margin:9px 0 0;color:#315174;line-height:1.4">A future product-video media block would play here.</p>
+        </div>
+       </div>
+       <div class="gallery-controls">
+        <button class="gallery-control" type="button" id="galleryPrev" aria-label="Previous media"><i data-lucide="chevron-left"></i></button> <button class="gallery-control" type="button" id="galleryNext" aria-label="Next media"><i data-lucide="chevron-right"></i></button> <button class="gallery-control" type="button" id="zoomButton" aria-label="Zoom primary product image"><i data-lucide="maximize-2"></i></button>
+       </div>
+      </div>
+      <div class="thumbnail-row" role="tablist" aria-label="Product media thumbnails">
+       <button class="thumb active" type="button" role="tab" aria-selected="true" aria-label="Show assembled robot" data-gallery="0">🤖</button> <button class="thumb" type="button" role="tab" aria-selected="false" aria-label="Show colourful pieces" data-gallery="1">🧩</button> <button class="thumb" type="button" role="tab" aria-selected="false" aria-label="Show explorer mode" data-gallery="2">🚀</button> <button class="thumb" type="button" role="tab" aria-selected="false" aria-label="Show product box" data-gallery="3">📦</button> <button class="thumb" type="button" role="tab" aria-selected="false" aria-label="Show demo video placeholder" data-gallery="4">▶</button>
+      </div>
+     </section>
+     <section data-template-id="product-information" style="background-color:#fffdf7;" class="product-panel canva-panel" id="purchasePanel">
+      <div class="eyebrow-row">
+       <span data-template-id="sample-badge" class="sample-label canva-tag">SAMPLE PRODUCT DATA</span> <span data-template-id="age-badge" class="pill canva-tag">Ages 6+</span>
+      </div>
+      <h1 data-template-id="product-title" class="canva-text">Build-a-Bot Explorer Kit</h1>
+      <div class="rating-line">
+       <span class="rating-stars" aria-label="Rated 4.8 out of 5 stars">★★★★★</span> <button type="button" class="review-link" id="reviewsJump" data-template-id="rating-label">4.8 stars · 124 demo reviews</button>
+      </div>
+      <p data-template-id="product-description" class="product-copy canva-text">A friendly robot adventure with snap-together parts, curious build challenges, and plenty of make-it-your-own moments.</p>
+      <div class="price-line">
+       <span id="currentPrice" class="current-price">$34.99</span> <span id="comparePrice" class="compare-price">$39.99</span> <span id="saleChip" class="sale-chip">Save $5.00</span>
+      </div>
+      <p id="variantReference" class="variant-ref" aria-live="polite">Demo variant: Mini · Coral · Rover · Ages 6+</p>
+      <div class="option-group">
+       <div class="option-head"><span data-template-id="size-label" class="canva-text">Size</span><span id="sizeSelected" class="selected-option">Mini</span>
+       </div>
+       <div class="option-list" role="group" aria-label="Size">
+        <button type="button" class="variant-button" data-option="size" data-value="Mini" aria-pressed="true">Mini</button> <button type="button" class="variant-button" data-option="size" data-value="Mighty" aria-pressed="false">Mighty</button>
+       </div>
+      </div>
+      <div class="option-group">
+       <div class="option-head"><span data-template-id="colour-label" class="canva-text">Colour</span><span id="colourSelected" class="selected-option">Coral</span>
+       </div>
+       <div class="option-list" role="group" aria-label="Colour">
+        <button type="button" class="variant-button" data-option="colour" data-value="Coral" aria-pressed="true"><span class="swatch coral"></span>Coral</button> <button type="button" class="variant-button" data-option="colour" data-value="Mint" aria-pressed="false"><span class="swatch mint"></span>Mint</button> <button type="button" class="variant-button" data-option="colour" data-value="Lilac" aria-pressed="false"><span class="swatch lavender"></span>Lilac</button>
+       </div>
+      </div>
+      <div class="option-group">
+       <div class="option-head"><span data-template-id="style-label" class="canva-text">Style</span><span id="styleSelected" class="selected-option">Rover</span>
+       </div>
+       <div class="option-list" role="group" aria-label="Style">
+        <button type="button" class="variant-button" data-option="style" data-value="Rover" aria-pressed="true">Rover</button> <button type="button" class="variant-button" data-option="style" data-value="Space Scout" aria-pressed="false">Space Scout</button> <button type="button" class="variant-button" data-option="style" data-value="Ocean Explorer" aria-pressed="false" disabled>Ocean Explorer</button>
+       </div>
+      </div>
+      <div class="option-group">
+       <div class="option-head"><span data-template-id="age-label" class="canva-text">Age</span><span id="ageSelected" class="selected-option">Ages 6+</span>
+       </div>
+       <div class="option-list" role="group" aria-label="Age range">
+        <button type="button" class="variant-button" data-option="age" data-value="Ages 6+" aria-pressed="true">6+</button> <button type="button" class="variant-button" data-option="age" data-value="Ages 8+" aria-pressed="false">8+</button>
+       </div>
+      </div>
+      <div class="purchase-row">
+       <div class="quantity" aria-label="Quantity selector">
+        <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button> <output id="quantityValue" aria-live="polite">1</output> <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+       </div><button type="button" id="addMain" data-template-id="add-to-cart-button" class="button-main canva-button">Add to cart</button> <button type="button" id="mainWishlist" data-template-id="wishlist-button" style="color:#17345c;background-color:#c9b8f5;" class="button-main wishlist-button canva-button" aria-label="Add Build-a-Bot Explorer Kit to wishlist">♡</button>
+      </div><button type="button" id="buyNow" data-template-id="buy-now-button" class="button-main buy-button canva-button">Buy it now</button>
+      <p data-template-id="purchase-note" class="micro-copy canva-text">Secure demo checkout · no real payment or order is processed</p>
+     </section>
+    </section>
+    <section class="trust-grid" aria-label="Shopping assurances">
+     <article data-template-id="trust-shipping" style="background-color:#fffdf7;" class="trust-card canva-card"><span class="trust-icon" aria-hidden="true">🚚</span>
+      <div><strong data-template-id="trust-shipping-title" class="canva-text">Fast Shipping</strong><span data-template-id="trust-shipping-copy" class="canva-text">Ships in 1–2 playful days</span>
+      </div>
+     </article>
+     <article data-template-id="trust-returns" style="background-color:#fffdf7;" class="trust-card canva-card"><span class="trust-icon" aria-hidden="true">↩</span>
+      <div><strong data-template-id="trust-returns-title" class="canva-text">Easy Returns</strong><span data-template-id="trust-returns-copy" class="canva-text">30 days for unopened toys</span>
+      </div>
+     </article>
+     <article data-template-id="trust-secure" style="background-color:#fffdf7;" class="trust-card canva-card"><span class="trust-icon" aria-hidden="true">🔒</span>
+      <div><strong data-template-id="trust-secure-title" class="canva-text">Secure Checkout</strong><span data-template-id="trust-secure-copy" class="canva-text">Safe demo purchase flow</span>
+      </div>
+     </article>
+     <article data-template-id="trust-loved" style="background-color:#fffdf7;" class="trust-card canva-card"><span class="trust-icon" aria-hidden="true">♥</span>
+      <div><strong data-template-id="trust-loved-title" class="canva-text">Loved by Families</strong><span data-template-id="trust-loved-copy" class="canva-text">124 sample reviews shown</span>
+      </div>
+     </article>
+    </section>
+    <section class="section" aria-labelledby="loveHeading">
+     <p data-template-id="love-kicker" class="section-kicker canva-text">PLAYFUL PURPOSE</p>
+     <h2 id="loveHeading" data-template-id="love-heading" class="section-title canva-text">Why They’ll Love It</h2>
+     <div class="feature-grid">
+      <article data-template-id="feature-learning-card" style="background-color:#a7e9ca;" class="feature-card canva-card" style="background:#a7e9ca">
+       <div class="feature-icon">
+        ⚙
+       </div>
+       <h3 data-template-id="feature-learning-title" class="canva-text">Encourages Learning</h3>
+       <p data-template-id="feature-learning-copy" class="canva-text">Little builders explore simple mechanics, patterns, and problem-solving as they play.</p>
+      </article>
+      <article data-template-id="feature-creativity-card" style="background-color:#ffd451;" class="feature-card canva-card" style="background:#ffd451">
+       <div class="feature-icon">
+        ✦
+       </div>
+       <h3 data-template-id="feature-creativity-title" class="canva-text">Sparks Creativity</h3>
+       <p data-template-id="feature-creativity-copy" class="canva-text">Three suggested modes become hundreds of stories, inventions, and adventures.</p>
+      </article>
+      <article data-template-id="feature-hands-card" style="background-color:#c9b8f5;" class="feature-card canva-card" style="background:#c9b8f5">
+       <div class="feature-icon">
+        ☝
+       </div>
+       <h3 data-template-id="feature-hands-title" class="canva-text">Made for Little Hands</h3>
+       <p data-template-id="feature-hands-copy" class="canva-text">Chunky snap-fit pieces are easy to hold, connect, take apart, and rebuild.</p>
+      </article>
+      <article data-template-id="feature-fun-card" style="background-color:#92d9f6;" class="feature-card canva-card" style="background:#92d9f6">
+       <div class="feature-icon">
+        ⌁
+       </div>
+       <h3 data-template-id="feature-fun-title" class="canva-text">Hours of Fun</h3>
+       <p data-template-id="feature-fun-copy" class="canva-text">A build guide gets play started, then imagination keeps the adventure moving.</p>
+      </article>
+     </div>
+    </section>
+    <section class="section" aria-labelledby="storyHeading">
+     <article data-template-id="story-section" style="background-color:#92d9f6;" class="story-card canva-section">
+      <div class="story-copy">
+       <p data-template-id="story-kicker" class="section-kicker canva-text">THE WONDERLAND WAY</p>
+       <h2 id="storyHeading" data-template-id="story-heading" class="section-title canva-text">Made for Big Little Adventures</h2>
+       <p data-template-id="story-copy" class="canva-text">Build-a-Bot begins with a simple click, then follows wherever a curious mind goes: across a sofa mountain, into a blanket fort, or onto an imaginary new planet.</p>
+       <div class="story-points">
+        <div class="story-point"><span class="dot">✓</span><span data-template-id="story-point-one" class="canva-text">Build together or independently</span>
+        </div>
+        <div class="story-point"><span class="dot">✓</span><span data-template-id="story-point-two" class="canva-text">Make three explorer modes</span>
+        </div>
+        <div class="story-point"><span class="dot">✓</span><span data-template-id="story-point-three" class="canva-text">Tell a different story every time</span>
+        </div>
+       </div><button type="button" id="storyAdd" data-template-id="story-button" class="button-main canva-button">Start their adventure</button>
+      </div>
+      <div class="story-art" aria-label="Build-a-Bot exploring a playful planet">
+       <span class="story-star one" aria-hidden="true">✦</span><span class="story-star two" aria-hidden="true">★</span><span class="story-planet" aria-hidden="true"></span>
+       <div class="robot"><span class="antenna"></span><span class="robot-head"></span><span class="robot-body"></span><span class="arm left"></span><span class="arm right"></span><span class="wheel one"></span><span class="wheel two"></span>
+       </div>
+      </div>
+     </article>
+    </section>
+    <section class="section" aria-labelledby="detailsHeading">
+     <h2 id="detailsHeading" data-template-id="details-heading" class="section-title canva-text">Product Details</h2>
+     <div class="accordion-list">
+      <details class="accordion-item"><summary data-template-id="detail-description-title" class="canva-text">Description</summary>
+       <p data-template-id="detail-description-copy" class="canva-text">A fictional build-and-play robot kit designed for imaginative, screen-free STEM adventures.</p>
+      </details>
+      <details class="accordion-item"><summary data-template-id="detail-product-title" class="canva-text">Product details</summary>
+       <p data-template-id="detail-product-copy" class="canva-text">This sample kit features 42 snap-fit components, two rolling wheels, explorer stickers, and an illustrated build guide.</p>
+      </details>
+      <details class="accordion-item"><summary data-template-id="detail-materials-title" class="canva-text">Materials</summary>
+       <p data-template-id="detail-materials-copy" class="canva-text">Demo product data: durable, kid-friendly plastic pieces with smooth rounded edges.</p>
+      </details>
+      <details class="accordion-item"><summary data-template-id="detail-dimensions-title" class="canva-text">Dimensions</summary>
+       <p data-template-id="detail-dimensions-copy" class="canva-text">Finished Rover build: approximately 20 cm tall. Demo packaging: 28 × 22 × 9 cm.</p>
+      </details>
+      <details class="accordion-item"><summary data-template-id="detail-included-title" class="canva-text">What’s included</summary>
+       <p data-template-id="detail-included-copy" class="canva-text">42 build pieces, 2 wheels, 1 sticker sheet, 1 illustrated build guide, and 1 pretend mission card.</p>
+      </details>
+      <details class="accordion-item"><summary data-template-id="detail-care-title" class="canva-text">Care instructions</summary>
+       <p data-template-id="detail-care-copy" class="canva-text">Wipe with a soft dry cloth. Store pieces in the included sample box after play.</p>
+      </details>
+      <details class="accordion-item"><summary data-template-id="detail-shipping-title" class="canva-text">Shipping</summary>
+       <p data-template-id="detail-shipping-copy" class="canva-text">Demo policy: orders would dispatch in 1–2 business days. Delivery timing depends on destination.</p>
+      </details>
+      <details class="accordion-item"><summary data-template-id="detail-returns-title" class="canva-text">Returns</summary>
+       <p data-template-id="detail-returns-copy" class="canva-text">Demo policy: unopened items would be eligible for return within 30 days.</p>
+      </details>
+     </div>
+    </section>
+    <section class="section" aria-labelledby="adventureHeading">
+     <p data-template-id="adventure-kicker" class="section-kicker canva-text">BUILD A BIGGER DAY</p>
+     <h2 id="adventureHeading" data-template-id="adventure-heading" class="section-title canva-text">Complete the Adventure</h2>
+     <div class="products-grid">
+      <article data-template-id="product-run-card" style="background-color:#fffdf7;" class="product-card canva-card"><span data-template-id="product-run-sale" class="card-sale canva-tag">SALE</span><button class="card-wish" type="button" data-wishlist="run" aria-label="Save Rainbow Marble Run">♡</button>
+       <div class="card-art art-run"><span class="card-visual">🔴🟡🔵</span>
+       </div>
+       <div class="card-info">
+        <h3 data-template-id="product-run-title" class="canva-text">Rainbow Marble Run</h3>
+        <p data-template-id="product-run-rating" class="card-rating canva-text">★★★★★ 4.7 · demo</p>
+        <div class="card-prices"><span data-template-id="product-run-price" class="canva-text">$28.00</span><span data-template-id="product-run-compare" class="old canva-text">$32.00</span>
+        </div><button type="button" class="button-main quick-add related-add canva-button" data-product="run" data-template-id="product-run-add">Quick Add</button>
+       </div>
+      </article>
+      <article data-template-id="product-maker-card" style="background-color:#fffdf7;" class="product-card canva-card"><button class="card-wish" type="button" data-wishlist="maker" aria-label="Save Mini Maker Art Studio">♡</button>
+       <div class="card-art art-maker"><span class="card-visual">🎨</span>
+       </div>
+       <div class="card-info">
+        <h3 data-template-id="product-maker-title" class="canva-text">Mini Maker Art Studio</h3>
+        <p data-template-id="product-maker-rating" class="card-rating canva-text">★★★★★ 4.9 · demo</p>
+        <div class="card-prices"><span data-template-id="product-maker-price" class="canva-text">$24.99</span>
+        </div><button type="button" class="button-main quick-add related-add canva-button" data-product="maker" data-template-id="product-maker-add">Quick Add</button>
+       </div>
+      </article>
+      <article data-template-id="product-cloud-card" style="background-color:#fffdf7;" class="product-card canva-card"><span data-template-id="product-cloud-sale" class="card-sale canva-tag">SALE</span><button class="card-wish" type="button" data-wishlist="cloud" aria-label="Save Cosy Cloud Plush">♡</button>
+       <div class="card-art art-cloud"><span class="card-visual">☁️</span>
+       </div>
+       <div class="card-info">
+        <h3 data-template-id="product-cloud-title" class="canva-text">Cosy Cloud Plush</h3>
+        <p data-template-id="product-cloud-rating" class="card-rating canva-text">★★★★★ 4.8 · demo</p>
+        <div class="card-prices"><span data-template-id="product-cloud-price" class="canva-text">$19.99</span><span data-template-id="product-cloud-compare" class="old canva-text">$22.00</span>
+        </div><button type="button" class="button-main quick-add related-add canva-button" data-product="cloud" data-template-id="product-cloud-add">Quick Add</button>
+       </div>
+      </article>
+     </div>
+    </section>
+    <section class="section" aria-labelledby="alsoHeading">
+     <p data-template-id="also-kicker" class="section-kicker canva-text">MORE WONDER AWAITS</p>
+     <h2 id="alsoHeading" data-template-id="also-heading" class="section-title canva-text">You May Also Like</h2>
+     <div class="carousel-shell">
+      <div class="carousel-arrows"><button type="button" class="carousel-arrow" id="carouselPrev" aria-label="Scroll related products left"><i data-lucide="arrow-left"></i></button><button type="button" class="carousel-arrow" id="carouselNext" aria-label="Scroll related products right"><i data-lucide="arrow-right"></i></button>
+      </div>
+      <div class="carousel-list" id="recommendationCarousel" aria-label="More toy recommendations">
+       <article data-template-id="carousel-moon-card" style="background-color:#fffdf7;" class="product-card canva-card">
+        <div class="card-art art-moon"><span class="card-visual">🌙</span>
+        </div>
+        <div class="card-info">
+         <h3 data-template-id="carousel-moon-title" class="canva-text">Moonlight Puzzle Quest</h3>
+         <p data-template-id="carousel-moon-rating" class="card-rating canva-text">★★★★★ 4.8 · demo</p>
+         <div class="card-prices"><span data-template-id="carousel-moon-price" class="canva-text">$21.00</span>
+         </div><button type="button" class="button-main quick-add related-add canva-button" data-product="moon" data-template-id="carousel-moon-add">Quick Add</button>
+        </div>
+       </article>
+       <article data-template-id="carousel-dino-card" style="background-color:#fffdf7;" class="product-card canva-card">
+        <div class="card-art art-maker"><span class="card-visual">🦕</span>
+        </div>
+        <div class="card-info">
+         <h3 data-template-id="carousel-dino-title" class="canva-text">Dino Dig Discovery Set</h3>
+         <p data-template-id="carousel-dino-rating" class="card-rating canva-text">★★★★★ 4.6 · demo</p>
+         <div class="card-prices"><span data-template-id="carousel-dino-price" class="canva-text">$26.00</span>
+         </div><button type="button" class="button-main quick-add related-add canva-button" data-product="dino" data-template-id="carousel-dino-add">Quick Add</button>
+        </div>
+       </article>
+       <article data-template-id="carousel-garden-card" style="background-color:#fffdf7;" class="product-card canva-card">
+        <div class="card-art art-run"><span class="card-visual">🌻</span>
+        </div>
+        <div class="card-info">
+         <h3 data-template-id="carousel-garden-title" class="canva-text">Little Garden Lab</h3>
+         <p data-template-id="carousel-garden-rating" class="card-rating canva-text">★★★★★ 4.7 · demo</p>
+         <div class="card-prices"><span data-template-id="carousel-garden-price" class="canva-text">$23.00</span>
+         </div><button type="button" class="button-main quick-add related-add canva-button" data-product="garden" data-template-id="carousel-garden-add">Quick Add</button>
+        </div>
+       </article>
+      </div>
+     </div>
+    </section>
+    <section class="section" id="reviewsSection" aria-labelledby="reviewsHeading">
+     <p data-template-id="reviews-kicker" class="section-kicker canva-text">SAMPLE SOCIAL PROOF</p>
+     <h2 id="reviewsHeading" data-template-id="reviews-heading" class="section-title canva-text">Parents Are Saying</h2>
+     <div data-template-id="reviews-summary" style="background-color:#c9b8f5;" class="review-top canva-panel">
+      <div>
+       <div class="review-score">
+        4.8
+       </div>
+       <div class="rating-stars">
+        ★★★★★
+       </div>
+      </div>
+      <div><strong data-template-id="reviews-count" class="canva-text">Based on 124 demo reviews</strong>
+       <p data-template-id="reviews-disclosure" class="review-disclosure canva-text">These are fictional review placeholders for this product-page prototype. Replace this section with a future Shopify review-app block when connected to live product data.</p><span data-template-id="review-app-label" class="review-app-label canva-tag">Future Shopify review app integration point</span>
+      </div>
+     </div>
+     <div class="review-grid">
+      <article data-template-id="review-one-card" style="background-color:#fffdf7;" class="review-card canva-card">
+       <div class="review-name"><span class="avatar">S</span><span data-template-id="review-one-name" class="canva-text">Sam R. · Demo parent</span>
+       </div>
+       <div class="rating-stars">
+        ★★★★★
+       </div>
+       <p data-template-id="review-one-copy" class="canva-text">“A whole afternoon of ideas. The guide got us started and then the stories took over.”</p><span data-template-id="review-one-date" class="review-date canva-text">Sample date · 18 Aug 2026</span>
+      </article>
+      <article data-template-id="review-two-card" style="background-color:#fffdf7;" class="review-card canva-card">
+       <div class="review-name"><span class="avatar" style="background:#ffd451">P</span><span data-template-id="review-two-name" class="canva-text">Priya K. · Demo parent</span>
+       </div>
+       <div class="rating-stars">
+        ★★★★★
+       </div>
+       <p data-template-id="review-two-copy" class="canva-text">“Just the right kind of challenge. The chunky pieces felt easy for little hands.”</p><span data-template-id="review-two-date" class="review-date canva-text">Sample date · 03 Aug 2026</span>
+      </article>
+      <article data-template-id="review-three-card" style="background-color:#fffdf7;" class="review-card canva-card">
+       <div class="review-name"><span class="avatar" style="background:#c9b8f5">A</span><span data-template-id="review-three-name" class="canva-text">Alex M. · Demo parent</span>
+       </div>
+       <div class="rating-stars">
+        ★★★★★
+       </div>
+       <p data-template-id="review-three-copy" class="canva-text">“Bright, simple, and full of personality. It made a lovely pretend birthday gift.”</p><span data-template-id="review-three-date" class="review-date canva-text">Sample date · 21 Jul 2026</span>
+      </article>
+     </div>
+    </section>
+    <section class="section" aria-labelledby="faqHeading">
+     <article data-template-id="faq-section" style="background-color:#fffdf7;" class="faq-card canva-section">
+      <p data-template-id="faq-kicker" class="section-kicker canva-text">HELPFUL ANSWERS</p>
+      <h2 id="faqHeading" data-template-id="faq-heading" class="section-title canva-text">Questions Parents Ask</h2>
+      <div class="accordion-list">
+       <details class="accordion-item"><summary data-template-id="faq-age-title" class="canva-text">What age is Build-a-Bot suitable for?</summary>
+        <p data-template-id="faq-age-copy" class="canva-text">This fictional kit is designed for curious makers aged 6+. Adult help can make early builds even more fun.</p>
+       </details>
+       <details class="accordion-item"><summary data-template-id="faq-size-title" class="canva-text">What are the dimensions?</summary>
+        <p data-template-id="faq-size-copy" class="canva-text">The finished demo Rover is approximately 20 cm tall, with compact pieces designed for play at home or on the go.</p>
+       </details>
+       <details class="accordion-item"><summary data-template-id="faq-materials-title" class="canva-text">What materials are used?</summary>
+        <p data-template-id="faq-materials-copy" class="canva-text">The fictional product uses smooth, durable kid-friendly plastic parts with rounded edges.</p>
+       </details>
+       <details class="accordion-item"><summary data-template-id="faq-shipping-title" class="canva-text">How long does shipping take?</summary>
+        <p data-template-id="faq-shipping-copy" class="canva-text">In this demo, orders would dispatch in 1–2 business days. Final delivery timing would vary by location.</p>
+       </details>
+       <details class="accordion-item"><summary data-template-id="faq-returns-title" class="canva-text">What is the returns policy?</summary>
+        <p data-template-id="faq-returns-copy" class="canva-text">For this sample experience, unopened items would be eligible for return within 30 days.</p>
+       </details>
+      </div>
+     </article>
+    </section>
+    <section class="section" aria-labelledby="finalHeading">
+     <article data-template-id="final-cta-section" style="background-color:#ff765f;" class="final-cta canva-section">
+      <h2 id="finalHeading" data-template-id="final-cta-heading" class="canva-text">Ready for Their Next Adventure?</h2>
+      <p data-template-id="final-cta-copy" class="canva-text">Find something they’ll love, learn from and remember.</p><button type="button" id="finalAdd" data-template-id="final-cta-button" class="button-main canva-button">Add Build-a-Bot to cart</button>
+     </article>
+    </section>
+   </main>
+   <div id="cartBackdrop" class="cart-backdrop"></div>
+   <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-head">
+     <h2 data-template-id="cart-heading" class="canva-text">Your toy box</h2><button type="button" id="closeCart" class="close-button" aria-label="Close shopping cart">×</button>
+    </div>
+    <div class="drawer-list" id="cartList">
+     <p id="emptyCart" data-template-id="cart-empty" class="empty-cart canva-text">Your toy box is empty. Let’s find something wonderful.</p>
+    </div>
+    <div class="drawer-footer">
+     <p id="checkoutMessage" data-template-id="checkout-message" class="checkout-message canva-text">This is a fictional demo checkout. Your cart is ready, but no payment will be taken.</p>
+     <div class="subtotal"><span data-template-id="subtotal-label" class="canva-text">Subtotal</span><span id="subtotalValue">$0.00</span>
+     </div><button type="button" id="checkoutButton" data-template-id="checkout-button" class="button-main buy-button canva-button">Continue to demo checkout</button>
+    </div>
+   </aside>
+   <div id="zoomOverlay" class="zoom-overlay"></div>
+   <section id="zoomCard" class="zoom-card" role="dialog" aria-modal="true" aria-label="Zoomed Build-a-Bot product image">
+    <button type="button" id="zoomClose" class="close-button zoom-close" aria-label="Close zoom">×</button>
+    <div class="zoom-art">
+     <div class="robot"><span class="antenna"></span><span class="robot-head"></span><span class="robot-body"></span><span class="arm left"></span><span class="arm right"></span><span class="wheel one"></span><span class="wheel two"></span>
+     </div>
+    </div>
+   </section>
+   <div id="mobileBuybar" class="mobile-buybar" aria-label="Sticky add to cart">
+    <div class="sticky-thumb">
+     🤖
+    </div>
+    <div>
+     <div data-template-id="sticky-title" class="sticky-name canva-text">Build-a-Bot Explorer Kit</div>
+     <div id="stickyPrice" class="sticky-price">
+      $34.99
+     </div>
+    </div><button type="button" id="stickyAdd" data-template-id="sticky-add" class="button-main sticky-add canva-button">Add</button>
+   </div>
+   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script>
+    const products = {
+      bot:{name:"Build-a-Bot Explorer Kit",price:34.99,icon:"🤖"},
+      run:{name:"Rainbow Marble Run",price:28.00,icon:"🔴"},
+      maker:{name:"Mini Maker Art Studio",price:24.99,icon:"🎨"},
+      cloud:{name:"Cosy Cloud Plush",price:19.99,icon:"☁️"},
+      moon:{name:"Moonlight Puzzle Quest",price:21.00,icon:"🌙"},
+      dino:{name:"Dino Dig Discovery Set",price:26.00,icon:"🦕"},
+      garden:{name:"Little Garden Lab",price:23.00,icon:"🌻"}
+    };
+    const cart = {};
+    const wishlist = new Set();
+    const chosen = {size:"Mini",colour:"Coral",style:"Rover",age:"Ages 6+"};
+    let quantity = 1, galleryIndex = 0, toastTimer;
+    const money = value => "$" + value.toFixed(2);
+    const toast = document.getElementById("toast");
+
+    function showToast(message){
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function updateVariant(){
+      const mighty = chosen.size === "Mighty";
+      const scout = chosen.style === "Space Scout";
+      const price = 34.99 + (mighty ? 5 : 0) + (scout ? 2 : 0);
+      const compare = mighty ? 44.99 : scout ? 41.99 : 39.99;
+      document.getElementById("currentPrice").textContent = money(price);
+      document.getElementById("comparePrice").textContent = money(compare);
+      document.getElementById("saleChip").textContent = "Save " + money(compare - price);
+      document.getElementById("stickyPrice").textContent = money(price);
+      document.getElementById("sizeSelected").textContent = chosen.size;
+      document.getElementById("colourSelected").textContent = chosen.colour;
+      document.getElementById("styleSelected").textContent = chosen.style;
+      document.getElementById("ageSelected").textContent = chosen.age;
+      document.getElementById("variantReference").textContent = "Demo variant: " + chosen.size + " · " + chosen.colour + " · " + chosen.style + " · " + chosen.age;
+      if (chosen.style === "Space Scout") setGallery(2);
+      else if (chosen.colour === "Mint") setGallery(1);
+      else setGallery(0);
+    }
+
+    document.querySelectorAll("[data-option]").forEach(button => {
+      button.addEventListener("click", () => {
+        if (button.disabled) return;
+        const option = button.dataset.option;
+        chosen[option] = button.dataset.value;
+        document.querySelectorAll('[data-option="' + option + '"]').forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        updateVariant();
+      });
+    });
+
+    function setGallery(index){
+      galleryIndex = (index + 5) % 5;
+      document.querySelectorAll(".scene").forEach(scene => scene.classList.toggle("active", Number(scene.dataset.scene) === galleryIndex));
+      document.querySelectorAll("[data-gallery]").forEach(button => {
+        const active = Number(button.dataset.gallery) === galleryIndex;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-selected", String(active));
+      });
+    }
+    document.querySelectorAll("[data-gallery]").forEach(button => button.addEventListener("click", () => setGallery(Number(button.dataset.gallery))));
+    document.getElementById("galleryPrev").addEventListener("click", () => setGallery(galleryIndex - 1));
+    document.getElementById("galleryNext").addEventListener("click", () => setGallery(galleryIndex + 1));
+
+    function updateQuantity(){ document.getElementById("quantityValue").textContent = quantity; }
+    document.getElementById("qtyMinus").addEventListener("click", () => { quantity = Math.max(1, quantity - 1); updateQuantity(); });
+    document.getElementById("qtyPlus").addEventListener("click", () => { quantity = Math.min(10, quantity + 1); updateQuantity(); });
+
+    function addToCart(id, amount = 1){
+      cart[id] = (cart[id] || 0) + amount;
+      renderCart();
+      showToast(products[id].name + " added to your toy box.");
+    }
+
+    function renderCart(){
+      const list = document.getElementById("cartList");
+      const empty = document.getElementById("emptyCart");
+      list.querySelectorAll(".cart-item").forEach(node => node.remove());
+      const ids = Object.keys(cart).filter(id => cart[id] > 0);
+      empty.style.display = ids.length ? "none" : "block";
+      let total = 0, count = 0;
+      ids.forEach(id => {
+        const item = products[id], qty = cart[id];
+        total += item.price * qty; count += qty;
+        const row = document.createElement("article");
+        row.className = "cart-item";
+        row.innerHTML = '<div class="cart-thumb" aria-hidden="true"></div><div><div class="cart-name"></div><div class="cart-meta"></div><div class="mini-quantity"><button type="button" aria-label="Decrease quantity">−</button><strong></strong><button type="button" aria-label="Increase quantity">+</button></div></div><button type="button" class="remove-button">Remove</button>';
+        row.querySelector(".cart-thumb").textContent = item.icon;
+        row.querySelector(".cart-name").textContent = item.name;
+        row.querySelector(".cart-meta").textContent = money(item.price);
+        row.querySelector(".mini-quantity strong").textContent = qty;
+        const buttons = row.querySelectorAll(".mini-quantity button");
+        buttons[0].addEventListener("click", () => { cart[id]--; if (cart[id] < 1) delete cart[id]; renderCart(); });
+        buttons[1].addEventListener("click", () => { cart[id]++; renderCart(); });
+        row.querySelector(".remove-button").addEventListener("click", () => { delete cart[id]; renderCart(); showToast(item.name + " removed from cart."); });
+        list.appendChild(row);
+      });
+      document.getElementById("subtotalValue").textContent = money(total);
+      document.getElementById("cartCount").textContent = count;
+    }
+
+    function toggleWishlist(id, button){
+      const saved = wishlist.has(id);
+      if(saved){ wishlist.delete(id); button.classList.remove("saved"); button.textContent = "♡"; showToast(products[id].name + " removed from wishlist."); }
+      else { wishlist.add(id); button.classList.add("saved"); button.textContent = "♥"; showToast(products[id].name + " saved to wishlist."); }
+      document.getElementById("wishlistCount").textContent = wishlist.size;
+    }
+
+    document.getElementById("mainWishlist").addEventListener("click", function(){toggleWishlist("bot", this);});
+    document.querySelectorAll("[data-wishlist]").forEach(button => button.addEventListener("click", () => toggleWishlist(button.dataset.wishlist, button)));
+    document.getElementById("headerWishlist").addEventListener("click", () => showToast(wishlist.size ? wishlist.size + " demo favourite(s) saved." : "Your wishlist is ready for a favourite toy."));
+    document.getElementById("addMain").addEventListener("click", () => addToCart("bot", quantity));
+    document.getElementById("storyAdd").addEventListener("click", () => addToCart("bot", 1));
+    document.getElementById("finalAdd").addEventListener("click", () => addToCart("bot", quantity));
+    document.getElementById("stickyAdd").addEventListener("click", () => addToCart("bot", quantity));
+    document.getElementById("buyNow").addEventListener("click", () => { addToCart("bot", quantity); openCart(); showToast("Your demo cart is ready for checkout."); });
+    document.querySelectorAll(".related-add").forEach(button => button.addEventListener("click", () => addToCart(button.dataset.product)));
+
+    const drawer = document.getElementById("cartDrawer"), backdrop = document.getElementById("cartBackdrop");
+    function openCart(){drawer.classList.add("open");backdrop.classList.add("open");drawer.setAttribute("aria-hidden","false");}
+    function closeCart(){drawer.classList.remove("open");backdrop.classList.remove("open");drawer.setAttribute("aria-hidden","true");}
+    document.getElementById("cartButton").addEventListener("click", openCart);
+    document.getElementById("closeCart").addEventListener("click", closeCart);
+    backdrop.addEventListener("click", closeCart);
+    document.getElementById("checkoutButton").addEventListener("click", () => {
+      if (!Object.keys(cart).length) { showToast("Add a toy before continuing."); return; }
+      document.getElementById("checkoutMessage").classList.add("show");
+      showToast("Demo checkout feedback is shown in your cart.");
+    });
+
+    const zoomCard = document.getElementById("zoomCard"), zoomOverlay = document.getElementById("zoomOverlay");
+    function openZoom(){zoomCard.classList.add("open");zoomOverlay.classList.add("open");}
+    function closeZoom(){zoomCard.classList.remove("open");zoomOverlay.classList.remove("open");}
+    document.getElementById("zoomButton").addEventListener("click", openZoom);
+    document.getElementById("zoomClose").addEventListener("click", closeZoom);
+    zoomOverlay.addEventListener("click", closeZoom);
+
+    document.getElementById("reviewsJump").addEventListener("click", () => document.getElementById("reviewsSection").scrollIntoView({behavior:"smooth"}));
+    document.getElementById("crumbHome").addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+    document.getElementById("crumbCategory").addEventListener("click", () => document.getElementById("adventureHeading").scrollIntoView({behavior:"smooth"}));
+    document.getElementById("brandHome").addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+    document.getElementById("carouselPrev").addEventListener("click", () => document.getElementById("recommendationCarousel").scrollBy({left:-280,behavior:"smooth"}));
+    document.getElementById("carouselNext").addEventListener("click", () => document.getElementById("recommendationCarousel").scrollBy({left:280,behavior:"smooth"}));
+
+    const mobileBar = document.getElementById("mobileBuybar");
+    const purchaseObserver = new IntersectionObserver(entries => {
+      mobileBar.classList.toggle("show", !entries[0].isIntersecting && window.innerWidth < 720);
+    }, {threshold:.15});
+    purchaseObserver.observe(document.getElementById("purchasePanel"));
+    window.addEventListener("resize", () => { if(window.innerWidth >= 720) mobileBar.classList.remove("show"); });
+
+    document.addEventListener("keydown", event => { if(event.key === "Escape"){ closeCart(); closeZoom(); } });
+    renderCart();
+    lucide.createIcons();
+  </script>
+ </body>
+</html>

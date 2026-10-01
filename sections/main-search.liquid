@@ -1,0 +1,60 @@
+<section class="section section--tight" style="--section-bg: {{ section.settings.background }};">
+  <div class="container">
+    <div class="search-head">
+      <h1 class="h-section">{%- if search.performed -%}{{ 'search.results_title' | t }}{%- else -%}{{ 'search.title' | t }}{%- endif -%}</h1>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-head__form">
+        <label class="visually-hidden" for="SearchPageInput">{{ 'search.placeholder' | t }}</label>
+        <div class="search-field">
+          {%- render 'icon', name: 'search', size: 20 -%}
+          <input class="input" id="SearchPageInput" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+        </div>
+        <input type="hidden" name="options[prefix]" value="last">
+        <button class="btn btn--primary" type="submit">{{ 'general.search' | t }}</button>
+      </form>
+      {%- if search.performed -%}
+        <p class="results-note" role="status">{{ 'search.results_count' | t: count: search.results_count, terms: search.terms }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if search.performed -%}
+      {%- paginate search.results by section.settings.per_page -%}
+        {%- if search.results_count > 0 -%}
+          <ul class="product-grid" role="list" style="--cols: 4;">
+            {%- for item in search.results -%}
+              <li class="product-grid__item">
+                {%- case item.object_type -%}
+                  {%- when 'product' -%}
+                    {%- render 'product-card', product: item, section_id: section.id, layout: 'stacked' -%}
+                  {%- else -%}
+                    <a class="result-card" href="{{ item.url }}">
+                      <span class="pill" style="--pill: var(--lavender);">{{ item.object_type | capitalize }}</span>
+                      <h3 class="result-card__title">{{ item.title | escape }}</h3>
+                      <p>{{ item.content | strip_html | truncatewords: 22 }}</p>
+                    </a>
+                {%- endcase -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- render 'pagination', paginate: paginate -%}
+        {%- else -%}
+          <div class="empty-state">
+            {%- render 'illustration', name: 'bear' -%}
+            <h2 class="h-sub">{{ 'search.no_results' | t: terms: search.terms }}</h2>
+            <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.empty_cta' | t }}</a>
+          </div>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search results",
+  "class": "section-main-search",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Results per page", "min": 8, "max": 48, "step": 4, "default": 16 },
+    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" }
+  ]
+}
+{% endschema %}

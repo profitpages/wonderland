@@ -1,0 +1,21 @@
+.compare-wrap { overflow-x: auto; padding: 22px 6px 12px; }
+.compare-wrap:focus-visible { outline: 3px solid #316bd8; }
+.compare { width: 100%; min-width: 640px; border-collapse: separate; border-spacing: 0; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius-card); box-shadow: var(--shadow); }
+.compare th, .compare td { padding: 14px 16px; text-align: center; border-bottom: 1px dashed rgba(var(--ink-rgb), .25); }
+.compare tbody th { text-align: left; font-weight: 900; white-space: nowrap; }
+.compare tbody td { font-weight: 800; }
+.compare tr:last-child > * { border-bottom: 0; }
+.compare__corner { border-bottom: 2px solid var(--ink) !important; }
+.compare__col { position: relative; vertical-align: bottom; border-bottom: 2px solid var(--ink) !important; padding-top: 20px !important; }
+.compare .is-highlight { background: color-mix(in srgb, var(--col) 45%, #fff); }
+thead .is-highlight { background: var(--col); }
+.compare__flag { position: absolute; left: 50%; top: -16px; transform: translateX(-50%) rotate(-3deg); white-space: nowrap; background: var(--coral); border: 2px solid var(--ink); border-radius: 999px; padding: 2px 12px; font: 700 .8rem var(--font-heading); box-shadow: 2px 3px 0 var(--ink); }
+.compare__media { position: relative; display: grid; place-items: center; width: 110px; height: 110px; margin: 0 auto 10px; overflow: hidden; background: color-mix(in srgb, var(--col) 60%, #fff); border: 2px solid var(--ink); border-radius: 20px; }
+.compare__media img { width: 100%; height: 100%; object-fit: cover; }
+.compare__media .toy-scene { position: relative; inset: auto; transform: scale(.72); }
+.compare__name { display: block; font: 700 1.15rem/1.15 var(--font-heading); }
+.compare__price { display: block; margin-top: 4px; font-weight: 900; color: var(--ink-soft); }
+.compare__yes, .compare__no { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--ink); border-radius: 50%; }
+.compare__yes { background: var(--mint); }
+.compare__no { background: #fff; color: #c9464d; }
+.compare__actions td { padding-top: 18px; padding-bottom: 18px; }

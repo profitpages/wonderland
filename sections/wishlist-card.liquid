@@ -1,0 +1,8 @@
+{%- comment -%} Rendered via /products/{handle}?section_id=wishlist-card for the wishlist page. {%- endcomment -%}
+{%- if product -%}
+  <li class="product-grid__item">{%- render 'product-card', product: product, section_id: 'wl', layout: 'stacked' -%}</li>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Wishlist card" }
+{% endschema %}
