@@ -8,9 +8,11 @@
     </div>
 
     {%- if cart.item_count > 0 -%}
-      {%- render 'free-shipping-bar' -%}
+      {%- capture pp_top -%}{%- render 'pp-cart-upsells', part: 'top' -%}{%- endcapture -%}
+      {%- if pp_top != blank -%}{{ pp_top }}{%- else -%}{%- render 'free-shipping-bar' -%}{%- endif -%}
       <form action="{{ routes.cart_url }}" method="post" id="CartDrawerForm" class="cart-drawer__body" novalidate>
         {%- render 'cart-line-items', id_prefix: 'DrawerQty' -%}
+        {%- render 'pp-cart-upsells', part: 'bottom' -%}
         {%- if settings.cart_show_note -%}
           <details class="cart-note">
             <summary>{% render 'icon', name: 'gift', size: 18 %} {{ 'cart.note_label' | t }}</summary>

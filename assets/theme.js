@@ -202,6 +202,22 @@
   };
   window.WonderlandCart = Cart;
 
+  /* ---------- Profit Pages add-ons (assets/pp-addons.js) ---------- */
+  // The add-ons' script changes the cart itself; Wonderland re-renders its toy box and opens it.
+  document.addEventListener('pp:cart-updated', async () => {
+    try { Cart.render(await (await fetch(`${window.location.pathname}?sections=${Cart.sectionIds().join(',')}`)).json()); } catch (e) { /* keep UI */ }
+  });
+  document.addEventListener('pp:added', () => { if (!Cart.open()) toast(theme.strings.added); });
+  document.addEventListener('pp:error', (e) => toast(e.detail?.message || theme.strings.error));
+  // Picking a quantity tier sets the quantity field, so the two never disagree.
+  document.addEventListener('change', (e) => {
+    const t = e.target.closest('[data-pp-qb-tier]');
+    if (!t) return;
+    const form = document.getElementById(t.closest('[data-pp-qb]')?.dataset.form || '');
+    const q = form && $('[name="quantity"]', form);
+    if (q) q.value = t.value;
+  });
+
   // Open drawer from header icon
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-cart-open]') && Cart.open()) e.preventDefault();
@@ -389,11 +405,14 @@
       try {
         const res = await fetch(`${this.url}?variant=${variantId}&section_id=${this.sectionId}`);
         const doc = parseHTML(await res.text());
-        ['[data-product-price]', '[data-inventory]', '[data-sticky-price]'].forEach((sel) => {
+        // Quantity-tier and bundle prices depend on the variant too; keep the shopper's chosen tier.
+        const tier = $('[data-pp-qb-tier]:checked', this)?.value;
+        ['[data-product-price]', '[data-inventory]', '[data-sticky-price]', '[data-pp-qb]', '[data-pp-bundle]'].forEach((sel) => {
           const src = $(sel, doc);
           const dst = $(sel, this);
           if (src && dst) dst.innerHTML = src.innerHTML;
         });
+        if (tier) { const t = $(`[data-pp-qb-tier][value="${tier}"]`, this); if (t) t.checked = true; }
         // availability classes on option labels
         const srcLabels = $$('.variant-btn', doc);
         $$('.variant-btn', this).forEach((l, i) => { if (srcLabels[i]) l.className = srcLabels[i].className; });

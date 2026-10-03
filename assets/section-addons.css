@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Wonderland × Profit Pages add-ons: quantity breaks, the play set, reviews,
+   cart rewards and upsells. Toy-box style from the theme itself: ink
+   outlines, hard offset shadows, candy tiles, the chunky heading font and
+   price stickers. Reads the theme's tokens, so it follows the merchant's
+   palette and fonts.
+   ========================================================================== */
+
+/* ---------- Quantity breaks: candy tiles ---------- */
+.pp-qb { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.pp-qb__legend { padding: 0; margin-bottom: 4px; font-weight: 900; }
+.pp-qb__tiers { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; padding-top: 12px; }
+.pp-qb__tier {
+  position: relative; display: grid; justify-items: center; align-content: start; gap: 2px; padding: 16px 8px 12px; text-align: center;
+  border: 2px solid var(--ink); border-radius: var(--radius-card, 20px); background: #fff; cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.pp-qb__tier:hover { transform: translateY(-2px); }
+.pp-qb__input:checked + .pp-qb__tier { background: var(--tier-bg, var(--yellow)); box-shadow: 3px 4px 0 var(--ink); transform: translate(-1px, -2px); }
+.pp-qb__input:focus-visible + .pp-qb__tier { outline: 3px solid #316bd8; outline-offset: 2px; }
+.pp-qb__qty { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); font: var(--font-heading-weight) 1.1rem/1 var(--font-heading); }
+.pp-qb__label { font-weight: 800; font-size: .85rem; line-height: 1.2; }
+.pp-qb__price { font: var(--font-heading-weight) 1.2rem/1.1 var(--font-heading); }
+.pp-qb__was { font-size: .76rem; font-weight: 700; color: var(--ink-soft); }
+.pp-qb__badge {
+  position: absolute; top: 0; left: 50%; translate: -50% -60%; rotate: -4deg; white-space: nowrap;
+  padding: 2px 9px; border: 2px solid var(--ink); border-radius: 999px; background: var(--coral); color: var(--btn-primary-text, var(--ink));
+  font-size: .7rem; font-weight: 900;
+}
+@media (max-width: 420px) {
+  .pp-qb__tier { padding-inline: 4px; }
+  .pp-qb__label { font-size: .78rem; }
+}
+
+/* ---------- Bought together: the play set ---------- */
+.pp-bundle { display: grid; gap: 14px; padding: 16px; border: 2px solid var(--ink); border-radius: var(--radius-card, 22px); background: var(--paper); box-shadow: 4px 5px 0 rgba(var(--ink-rgb), .12); }
+.pp-bundle__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pp-bundle__heading { margin: 0; font: var(--font-heading-weight) 1.25rem/1.15 var(--font-heading); }
+.pp-bundle__badge { flex: none; rotate: 3deg; }
+ul.pp-bundle__items { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pp-bundle__item { position: relative; display: grid; grid-template-columns: auto 64px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border: 2px solid var(--ink); border-radius: 16px; background: #fff; }
+.pp-bundle__item + .pp-bundle__item::before {
+  content: '+'; position: absolute; left: 50%; top: 0; translate: -50% -50%; display: grid; place-items: center; width: 22px; height: 22px;
+  border: 2px solid var(--ink); border-radius: 50%; background: var(--yellow); font-weight: 900; font-size: .9rem; line-height: 1;
+}
+.pp-bundle__toggle { display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: transparent; cursor: pointer; }
+.pp-bundle__input:checked + .pp-bundle__toggle, .pp-bundle__toggle.is-locked { background: var(--mint); color: var(--ink); }
+.pp-bundle__toggle.is-locked { cursor: default; }
+.pp-bundle__input:focus-visible + .pp-bundle__toggle { outline: 3px solid #316bd8; outline-offset: 2px; }
+.pp-bundle__thumb { display: block; width: 64px; height: 64px; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; background: var(--tile-bg, var(--cream)); cursor: pointer; }
+.pp-bundle__thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pp-bundle__name { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+.pp-bundle__this { font-size: .7rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--coral); }
+.pp-bundle__title { font-weight: 800; font-size: .92rem; line-height: 1.25; text-decoration: none; color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+a.pp-bundle__title:hover { text-decoration: underline; }
+.input.pp-bundle__variant { justify-self: start; max-width: 100%; min-height: 36px; padding: 4px 10px; font-size: .84rem; font-weight: 700; }
+.pp-bundle__price { font-weight: 900; white-space: nowrap; }
+.pp-bundle__item:has(.pp-bundle__input:not(:checked)) { border-style: dashed; }
+.pp-bundle__item:has(.pp-bundle__input:not(:checked)) :is(.pp-bundle__thumb, .pp-bundle__name, .pp-bundle__price) { opacity: .45; }
+.pp-bundle__foot { display: grid; gap: 12px; }
+.pp-bundle__total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0; font-weight: 800; }
+.pp-bundle__total span { margin-right: auto; }
+.pp-bundle__total strong { font: var(--font-heading-weight) 1.6rem/1 var(--font-heading); }
+.pp-bundle__total s { color: var(--ink-soft); font-weight: 700; }
+@media (max-width: 480px) {
+  .pp-bundle__item { grid-template-columns: auto 52px minmax(0, 1fr) auto; gap: 10px; }
+  .pp-bundle__thumb { width: 52px; height: 52px; }
+}
+
+/* ---------- Reviews: Wonderland's review cards ---------- */
+.pp-reviews { display: grid; gap: 18px; }
+.pp-reviews__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.pp-review__country { margin-left: auto; font-size: .78rem; font-weight: 700; color: var(--ink-soft); }
+.pp-review__stars {
+  width: max-content; letter-spacing: 2px; font-size: .95rem;
+  background: linear-gradient(90deg, var(--stars) var(--pct), rgba(var(--ink-rgb), .18) var(--pct));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+}
+.pp-review__title { margin: 10px 0 0; font: var(--font-heading-weight) 1.05rem/1.2 var(--font-heading); }
+.pp-review__photos { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.pp-review__photos img { width: 64px; height: 64px; object-fit: cover; border: 2px solid var(--ink); border-radius: 12px; }
+.pp-reviews__more { justify-self: center; }
+.pp-reviews__note { margin: 0; text-align: center; font-size: .8rem; font-weight: 700; color: var(--ink-soft); }
+
+/* ---------- Cart: sticker stops on the striped bar, timer, protection, toy rail ---------- */
+.ship-bar__track.pp-rewards__track { position: relative; overflow: visible; margin-right: 12px; }
+.pp-rewards__track .ship-bar__fill { border-radius: 999px 0 0 999px; }
+.pp-rewards__stop {
+  position: absolute; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 28px; height: 28px;
+  border: 2px solid var(--ink); border-radius: 50%; background: #fff; font-size: .8rem; font-weight: 900;
+}
+.pp-rewards__stop:last-child { translate: -60% -50%; }
+.pp-rewards__stop.is-done { background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); }
+.pp-rewards__labels { position: relative; height: 1rem; margin: 14px 12px 0 0; font-size: .72rem; font-weight: 800; }
+.pp-rewards__label { position: absolute; top: 0; translate: -50% 0; white-space: nowrap; color: var(--ink-soft); }
+.pp-rewards__label:last-child { translate: -80% 0; }
+.pp-rewards__label.is-done { color: var(--ink); }
+.pp-timer { display: flex; align-items: center; gap: 8px; margin: 10px 20px 0; font-size: .86rem; font-weight: 800; }
+.pp-timer__clock { font-variant-numeric: tabular-nums; padding: 1px 8px; border: 2px solid var(--ink); border-radius: 999px; background: var(--lavender); }
+.pp-protect { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 12px; margin: 16px 0 0; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 16px; background: var(--sky); cursor: pointer; }
+.pp-protect input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.pp-protect__text { display: grid; gap: 2px; font-size: .88rem; font-weight: 800; }
+.pp-protect__text span { font-weight: 600; font-size: .78rem; }
+.pp-protect__price { font-weight: 900; }
+.pp-upsells { display: grid; gap: 10px; margin-top: 18px; }
+.pp-upsells__heading { margin: 0; font: var(--font-heading-weight) 1.05rem/1.2 var(--font-heading); }
+ul.pp-upsells__rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 84%); gap: 10px; margin: 0; padding: 2px 6px 8px 2px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+ul.pp-upsells__rail::-webkit-scrollbar { display: none; }
+.pp-upsell { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px; border: 2px solid var(--ink); border-radius: 16px; background: #fff; box-shadow: 3px 3px 0 rgba(var(--ink-rgb), .12); scroll-snap-align: start; }
+.pp-upsell__media { display: block; width: 56px; height: 56px; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; background: var(--cream); }
+.pp-upsell__media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pp-upsell__info { display: grid; gap: 2px; min-width: 0; font-size: .86rem; font-weight: 800; }
+.pp-upsell__title { color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-upsell__price { color: var(--ink-soft); font-weight: 700; }
+.btn.pp-upsell__add { width: 43px; min-width: 43px; padding: 0; }
+ul.pp-payments { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 18px 0 4px; padding: 14px 0 0; list-style: none; border-top: 2px dashed rgba(var(--ink-rgb), .25); }
+.pp-payments__icon { width: 38px; height: 24px; display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .pp-qb__tier { transition: none; }
+}

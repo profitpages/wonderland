@@ -259,5 +259,27 @@
     "mute": "Mute video",
     "unmute": "Unmute video",
     "watch_review": "Watch {{ name }}'s video review"
+  },
+  "addons": {
+    "qb_heading": "More toys, more savings",
+    "qb_each": "{{ price }} each",
+    "bundle_kicker": "Build a play set",
+    "bundle_this": "This toy",
+    "bundle_save": "Save {{ amount }}",
+    "bundle_total": "Play set total",
+    "bundle_add": "Add the play set",
+    "choose_options_for": "Choose options for {{ title }}",
+    "add_title": "Add {{ title }}",
+    "reviews_more": "More reviews",
+    "reward_ship_html": "You're <strong>{{ amount }}</strong> away from free shipping.",
+    "reward_percent_html": "You're <strong>{{ amount }}</strong> away from {{ percent }}% off.",
+    "reward_gift_html": "You're <strong>{{ amount }}</strong> away from a free gift.",
+    "reward_all": "You've unlocked every reward.",
+    "reward_ship_short": "Free shipping",
+    "reward_percent_short": "{{ percent }}% off",
+    "reward_gift_short": "Free gift",
+    "timer_default": "Your toy box is saved for {{ time }}",
+    "upsells_heading": "Little extras they'll love",
+    "payment_methods": "Payment methods we accept"
   }
 }

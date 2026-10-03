@@ -13,6 +13,12 @@
   endfor
   assign r = product.metafields.reviews.rating.value
   assign count = product.metafields.reviews.rating_count.value | default: 0
+  assign addons = shop.metafields.profitpages.addons.value
+  assign pp = product.metafields.profitpages.reviews.value
+  assign has_pp = false
+  if addons.active and pp.items.size > 0
+    assign has_pp = true
+  endif
 -%}
 <section class="section" id="reviews" style="--section-bg: {{ s.background }};">
   <div class="container">
@@ -29,6 +35,19 @@
         </div>
       {%- endif -%}
     {%- endunless -%}
+
+    {%- if has_pp -%}
+      <div class="pp-reviews" data-pp-reviews data-product-id="{{ product.id }}">
+        <div class="pp-reviews__list" data-pp-reviews-list>
+          {%- for item in pp.items -%}{%- render 'pp-review-card', review: item -%}{%- endfor -%}
+        </div>
+        <template data-pp-review-template>{%- render 'pp-review-card', review: blank -%}</template>
+        {%- if pp.count > pp.items.size -%}
+          <button type="button" class="btn btn--secondary btn--small pp-reviews__more" data-pp-reviews-more>{{ 'addons.reviews_more' | t }}</button>
+        {%- endif -%}
+        {%- if pp.disclosure != blank -%}<p class="pp-reviews__note">{{ pp.disclosure | escape }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
 
     <div class="review-grid">
       {%- for block in section.blocks -%}

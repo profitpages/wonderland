@@ -217,6 +217,16 @@
                 {%- endif -%}
               </p>
 
+            {%- when 'quantity_breaks' -%}
+              <div class="product-qb" {{ block.shopify_attributes }}>
+                {%- render 'pp-quantity-breaks', product: product, variant: current_variant, form_id: form_id, heading: block.settings.heading, uid: section.id -%}
+              </div>
+
+            {%- when 'bundle' -%}
+              <div class="product-bundle" {{ block.shopify_attributes }}>
+                {%- render 'pp-bundle', product: product, variant: current_variant, heading: block.settings.heading -%}
+              </div>
+
             {%- when 'buy_buttons' -%}
               <div class="buy-box" {{ block.shopify_attributes }}>
                 {%- form 'product', product, id: form_id, class: 'product-form', data-product-form: '', novalidate: 'novalidate' -%}
@@ -327,52 +337,189 @@
   "name": "Product information",
   "class": "section-main-product",
   "settings": [
-    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
-    { "type": "checkbox", "id": "enable_zoom", "label": "Enable image zoom", "default": true },
-    { "type": "checkbox", "id": "enable_sticky", "label": "Sticky add-to-cart bar", "default": true, "info": "Appears once the main button scrolls out of view." },
-    { "type": "color", "id": "gallery_bg", "label": "Gallery background", "default": "#d9f3ff" },
-    { "type": "color", "id": "background", "label": "Section background", "default": "#fff9ee" }
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_zoom",
+      "label": "Enable image zoom",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Sticky add-to-cart bar",
+      "default": true,
+      "info": "Appears once the main button scrolls out of view."
+    },
+    {
+      "type": "color",
+      "id": "gallery_bg",
+      "label": "Gallery background",
+      "default": "#d9f3ff"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section background",
+      "default": "#fff9ee"
+    }
   ],
   "blocks": [
-    { "type": "@app" },
+    {
+      "type": "@app"
+    },
     {
       "type": "badges",
       "name": "Badges",
       "limit": 1,
       "settings": [
-        { "type": "text", "id": "text", "label": "Custom badge", "default": "New in" },
-        { "type": "color", "id": "color", "label": "Badge color", "default": "#c9b7f7" },
-        { "type": "checkbox", "id": "show_age", "label": "Show age badge", "default": true, "info": "From the product metafield custom.age_range (e.g. '6+')." },
-        { "type": "checkbox", "id": "show_type", "label": "Show product type", "default": false }
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Custom badge",
+          "default": "New in"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Badge color",
+          "default": "#c9b7f7"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_age",
+          "label": "Show age badge",
+          "default": true,
+          "info": "From the product metafield custom.age_range (e.g. '6+')."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_type",
+          "label": "Show product type",
+          "default": false
+        }
       ]
     },
-    { "type": "title", "name": "Title", "limit": 1 },
-    { "type": "rating", "name": "Rating", "limit": 1 },
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1
+    },
+    {
+      "type": "rating",
+      "name": "Rating",
+      "limit": 1
+    },
     {
       "type": "description",
       "name": "Short description",
       "limit": 1,
       "settings": [
-        { "type": "richtext", "id": "text", "label": "Text", "info": "Connect to a metafield, or leave empty to use the start of the product description." },
-        { "type": "range", "id": "words", "label": "Words from description", "min": 10, "max": 80, "step": 5, "default": 30 }
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "info": "Connect to a metafield, or leave empty to use the start of the product description."
+        },
+        {
+          "type": "range",
+          "id": "words",
+          "label": "Words from description",
+          "min": 10,
+          "max": 80,
+          "step": 5,
+          "default": 30
+        }
       ]
     },
-    { "type": "price", "name": "Price", "limit": 1 },
-    { "type": "variant_picker", "name": "Variant picker", "limit": 1 },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1
+    },
+    {
+      "type": "quantity_breaks",
+      "name": "Quantity breaks",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "More toys, more savings"
+        },
+        {
+          "type": "paragraph",
+          "content": "Shows the tiers you set up in Profit Pages → Bundle Offers → Quantity breaks. Hidden on products without a rule."
+        }
+      ]
+    },
+    {
+      "type": "bundle",
+      "name": "Bought together",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Build a play set"
+        },
+        {
+          "type": "paragraph",
+          "content": "Shows the bundle you set up in Profit Pages → Bundle Offers → Bought together. Hidden on products without one."
+        }
+      ]
+    },
     {
       "type": "inventory",
       "name": "Inventory status",
       "limit": 1,
-      "settings": [{ "type": "range", "id": "threshold", "label": "Low stock under", "min": 1, "max": 20, "step": 1, "default": 5 }]
+      "settings": [
+        {
+          "type": "range",
+          "id": "threshold",
+          "label": "Low stock under",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "default": 5
+        }
+      ]
     },
     {
       "type": "buy_buttons",
       "name": "Buy buttons",
       "limit": 1,
       "settings": [
-        { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show 'Buy it now' button", "default": true },
-        { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist button", "default": true },
-        { "type": "text", "id": "micro_copy", "label": "Note under buttons", "default": "Secure checkout · Free returns on unopened toys" }
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "label": "Show 'Buy it now' button",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_wishlist",
+          "label": "Show wishlist button",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "micro_copy",
+          "label": "Note under buttons",
+          "default": "Secure checkout · Free returns on unopened toys"
+        }
       ]
     },
     {
@@ -380,25 +527,63 @@
       "name": "Mini trust list",
       "limit": 1,
       "settings": [
-        { "type": "text", "id": "line_1", "label": "Line 1", "default": "Ships in 1–2 playful days" },
-        { "type": "text", "id": "line_2", "label": "Line 2", "default": "30-day returns on unopened toys" },
-        { "type": "text", "id": "line_3", "label": "Line 3", "default": "Safety-tested materials" }
+        {
+          "type": "text",
+          "id": "line_1",
+          "label": "Line 1",
+          "default": "Ships in 1–2 playful days"
+        },
+        {
+          "type": "text",
+          "id": "line_2",
+          "label": "Line 2",
+          "default": "30-day returns on unopened toys"
+        },
+        {
+          "type": "text",
+          "id": "line_3",
+          "label": "Line 3",
+          "default": "Safety-tested materials"
+        }
       ]
     },
     {
       "type": "collapsible",
       "name": "Collapsible row",
       "settings": [
-        { "type": "text", "id": "heading", "label": "Heading", "default": "Shipping & returns" },
-        { "type": "richtext", "id": "content", "label": "Content" },
-        { "type": "page", "id": "page", "label": "Content from page" }
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shipping & returns"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Content from page"
+        }
       ]
     },
-    { "type": "share", "name": "Share", "limit": 1 },
+    {
+      "type": "share",
+      "name": "Share",
+      "limit": 1
+    },
     {
       "type": "custom_liquid",
       "name": "Custom Liquid",
-      "settings": [{ "type": "liquid", "id": "custom_liquid", "label": "Custom Liquid" }]
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "Custom Liquid"
+        }
+      ]
     }
   ]
 }

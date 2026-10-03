@@ -51,6 +51,18 @@
         "share_9": {
           "type": "share",
           "settings": {}
+        },
+        "quantity_breaks": {
+          "type": "quantity_breaks",
+          "settings": {
+            "heading": "More toys, more savings"
+          }
+        },
+        "bundle": {
+          "type": "bundle",
+          "settings": {
+            "heading": "Build a play set"
+          }
         }
       },
       "block_order": [
@@ -61,7 +73,9 @@
         "price_5",
         "variant_picker_6",
         "inventory_7",
+        "quantity_breaks",
         "buy_buttons_8",
+        "bundle",
         "share_9"
       ],
       "settings": {
