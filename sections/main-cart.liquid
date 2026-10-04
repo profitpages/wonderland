@@ -6,11 +6,13 @@
       <div class="cart-page">
         <form action="{{ routes.cart_url }}" method="post" id="CartPageForm" class="cart-page__items card-box" novalidate>
           {%- render 'cart-line-items', id_prefix: 'PageQty' -%}
+          {%- render 'pp-cart-upsells', part: 'bottom' -%}
           <noscript><button type="submit" class="btn btn--secondary btn--small" name="update">{{ 'cart.update' | t }}</button></noscript>
         </form>
 
         <aside class="cart-page__summary card-box">
-          {%- render 'free-shipping-bar' -%}
+          {%- capture pp_top -%}{%- render 'pp-cart-upsells', part: 'top' -%}{%- endcapture -%}
+          {%- if pp_top != blank -%}{{ pp_top }}{%- else -%}{%- render 'free-shipping-bar' -%}{%- endif -%}
           {%- if settings.cart_show_note -%}
             <label class="field-label" for="CartPageNote">{{ 'cart.note_label' | t }}</label>
             <textarea class="input" id="CartPageNote" name="note" form="CartPageForm" rows="3" data-cart-note placeholder="{{ 'cart.note_placeholder' | t }}">{{ cart.note }}</textarea>

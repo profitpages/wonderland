@@ -115,6 +115,10 @@ ul.pp-upsells__rail::-webkit-scrollbar { display: none; }
 .btn.pp-upsell__add { width: 43px; min-width: 43px; padding: 0; }
 ul.pp-payments { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 18px 0 4px; padding: 14px 0 0; list-style: none; border-top: 2px dashed rgba(var(--ink-rgb), .25); }
 .pp-payments__icon { width: 38px; height: 24px; display: block; }
+/* On the cart page the bar and timer sit inside the summary card. */
+.cart-page__summary .pp-timer { margin: 10px 0 14px; }
+.cart-page__items .pp-upsells, .cart-page__items .pp-protect { margin-inline: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   .pp-qb__tier { transition: none; }
 }
