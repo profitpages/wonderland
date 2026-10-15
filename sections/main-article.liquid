@@ -60,11 +60,21 @@
 
 {% schema %}
 {
-  "name": "Blog post",
+  "name": "t:sections.main-article.name",
   "class": "section-main-article",
   "settings": [
-    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": true },
-    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" }
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:sections.main-article.settings.show_author.label",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.main-article.settings.background.label",
+      "default": "#fff9ee"
+    }
   ]
 }
 {% endschema %}

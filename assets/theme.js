@@ -879,7 +879,7 @@
       const data = { title: share.dataset.title, url: share.dataset.url };
       if (navigator.share) { try { await navigator.share(data); } catch (err) { /* cancelled */ } } else if (navigator.clipboard) {
         await navigator.clipboard.writeText(data.url);
-        toast('Link copied!');
+        toast(window.theme?.strings?.linkCopied || 'Link copied!');
       }
     }
     const recover = e.target.closest('[data-recover-toggle]');

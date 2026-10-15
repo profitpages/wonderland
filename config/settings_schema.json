@@ -8,62 +8,62 @@
     "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
   },
   {
-    "name": "Getting started",
+    "name": "t:settings_schema.getting_started.name",
     "settings": [
       {
         "type": "paragraph",
-        "content": "👋 Welcome to Wonderland! Five quick steps get your store looking like the demo."
+        "content": "t:settings_schema.getting_started.settings.paragraph__1.content"
       },
       {
         "type": "header",
-        "content": "1. Menus"
+        "content": "t:settings_schema.getting_started.settings.header__2.content"
       },
       {
         "type": "paragraph",
-        "content": "Go to Online Store › Navigation › Main menu. Point your shop link to Collections (/collections) for the illustrated collections page, or to a single collection. Suggested items: Shop, New Arrivals, Best Sellers, Gift Guide, Collections. A Collections link is also added to the header automatically — see Header › Collections link."
+        "content": "t:settings_schema.getting_started.settings.paragraph__3.content"
       },
       {
         "type": "header",
-        "content": "2. Collections"
+        "content": "t:settings_schema.getting_started.settings.header__4.content"
       },
       {
         "type": "paragraph",
-        "content": "Create collections such as Building & STEM, Pretend Play, Plush Friends, Outdoor Fun and Arts & Crafts, then pick them in the Category tiles, Product tabs and Collection cards sections."
+        "content": "t:settings_schema.getting_started.settings.paragraph__5.content"
       },
       {
         "type": "header",
-        "content": "3. Age badges"
+        "content": "t:settings_schema.getting_started.settings.header__6.content"
       },
       {
         "type": "paragraph",
-        "content": "Settings › Custom data › Products › Add definition: name 'Age range', namespace and key custom.age_range, type Single line text (e.g. 3-5, 6+). It powers the age badge and the Shop by age / Gift finder filters."
+        "content": "t:settings_schema.getting_started.settings.paragraph__7.content"
       },
       {
         "type": "header",
-        "content": "4. Filters & 'Complete the adventure'"
+        "content": "t:settings_schema.getting_started.settings.header__8.content"
       },
       {
         "type": "paragraph",
-        "content": "Install the free Shopify Search & Discovery app. Add filters (Availability, Price, Product type, Age range, Color) and set complementary products to fill the 'Complete the adventure' row."
+        "content": "t:settings_schema.getting_started.settings.paragraph__9.content"
       },
       {
         "type": "header",
-        "content": "5. Reviews & wishlist"
+        "content": "t:settings_schema.getting_started.settings.header__10.content"
       },
       {
         "type": "paragraph",
-        "content": "Install a reviews app (Judge.me, Okendo, Shopify Product Reviews…) — star ratings appear automatically. Add its block to the Product reviews section. For the wishlist, create a page using the 'page.wishlist' template and select it under Theme settings › Wishlist."
+        "content": "t:settings_schema.getting_started.settings.paragraph__11.content"
       }
     ]
   },
   {
-    "name": "Logo",
+    "name": "t:settings_schema.logo.name",
     "settings": [
       {
         "type": "image_picker",
         "id": "logo",
-        "label": "Logo image",
-        "info": "Leave empty to use the playful star mark + shop name."
+        "label": "t:settings_schema.logo.settings.logo.label",
+        "info": "t:settings_schema.logo.settings.logo.info"
       },
       {
         "type": "range",
@@ -72,29 +72,29 @@
         "max": 260,
         "step": 5,
         "unit": "px",
-        "label": "Logo width",
+        "label": "t:settings_schema.logo.settings.logo_width.label",
         "default": 150
       },
       {
         "type": "select",
         "id": "brand_mark_style",
-        "label": "Brand mark (when no logo image)",
+        "label": "t:settings_schema.logo.settings.brand_mark_style.label",
         "options": [
           {
             "value": "star",
-            "label": "Coral star tile"
+            "label": "t:settings_schema.logo.settings.brand_mark_style.options__1.label"
           },
           {
             "value": "sparkle",
-            "label": "Yellow sparkle tile"
+            "label": "t:settings_schema.logo.settings.brand_mark_style.options__2.label"
           },
           {
             "value": "face",
-            "label": "Smiley tile"
+            "label": "t:settings_schema.logo.settings.brand_mark_style.options__3.label"
           },
           {
             "value": "none",
-            "label": "None"
+            "label": "t:settings_schema.logo.settings.brand_mark_style.options__4.label"
           }
         ],
         "default": "star"
@@ -102,127 +102,127 @@
       {
         "type": "image_picker",
         "id": "favicon",
-        "label": "Favicon",
-        "info": "32 × 32px .png recommended"
+        "label": "t:settings_schema.logo.settings.favicon.label",
+        "info": "t:settings_schema.logo.settings.favicon.info"
       }
     ]
   },
   {
-    "name": "Colors",
+    "name": "t:settings_schema.colors.name",
     "settings": [
       {
         "type": "header",
-        "content": "Core palette"
+        "content": "t:settings_schema.colors.settings.header__1.content"
       },
       {
         "type": "color",
         "id": "color_ink",
-        "label": "Ink (text, outlines, shadows)",
+        "label": "t:settings_schema.colors.settings.color_ink.label",
         "default": "#183153"
       },
       {
         "type": "color",
         "id": "color_ink_soft",
-        "label": "Soft ink (secondary text)",
+        "label": "t:settings_schema.colors.settings.color_ink_soft.label",
         "default": "#49617e"
       },
       {
         "type": "color",
         "id": "color_cream",
-        "label": "Cream (page background)",
+        "label": "t:settings_schema.colors.settings.color_cream.label",
         "default": "#fff9ee"
       },
       {
         "type": "color",
         "id": "color_paper",
-        "label": "Paper (cards)",
+        "label": "t:settings_schema.colors.settings.color_paper.label",
         "default": "#fffdf8"
       },
       {
         "type": "header",
-        "content": "Playful accents"
+        "content": "t:settings_schema.colors.settings.header__6.content"
       },
       {
         "type": "color",
         "id": "color_coral",
-        "label": "Coral",
+        "label": "t:settings_schema.colors.settings.color_coral.label",
         "default": "#ff826f"
       },
       {
         "type": "color",
         "id": "color_yellow",
-        "label": "Sunshine yellow",
+        "label": "t:settings_schema.colors.settings.color_yellow.label",
         "default": "#ffd84d"
       },
       {
         "type": "color",
         "id": "color_sky",
-        "label": "Sky blue",
+        "label": "t:settings_schema.colors.settings.color_sky.label",
         "default": "#aee4f5"
       },
       {
         "type": "color",
         "id": "color_mint",
-        "label": "Mint",
+        "label": "t:settings_schema.colors.settings.color_mint.label",
         "default": "#9be1c3"
       },
       {
         "type": "color",
         "id": "color_lavender",
-        "label": "Lavender",
+        "label": "t:settings_schema.colors.settings.color_lavender.label",
         "default": "#c9b7f7"
       },
       {
         "type": "header",
-        "content": "Buttons"
+        "content": "t:settings_schema.colors.settings.header__12.content"
       },
       {
         "type": "color",
         "id": "color_button_primary_text",
-        "label": "Primary (coral) button text",
+        "label": "t:settings_schema.colors.settings.color_button_primary_text.label",
         "default": "#183153",
-        "info": "Ink passes accessibility contrast on coral. White matches the original Canva look but is harder to read."
+        "info": "t:settings_schema.colors.settings.color_button_primary_text.info"
       },
       {
         "type": "color",
         "id": "color_card_button",
-        "label": "Product card button",
+        "label": "t:settings_schema.colors.settings.color_card_button.label",
         "default": "#9be1c3"
       },
       {
         "type": "color",
         "id": "color_sale",
-        "label": "Sale badge",
+        "label": "t:settings_schema.colors.settings.color_sale.label",
         "default": "#ff826f"
       },
       {
         "type": "color",
         "id": "color_stars",
-        "label": "Rating stars",
+        "label": "t:settings_schema.colors.settings.color_stars.label",
         "default": "#ef9b16"
       }
     ]
   },
   {
-    "name": "Typography",
+    "name": "t:settings_schema.typography.name",
     "settings": [
       {
         "type": "checkbox",
         "id": "use_wonderland_fonts",
-        "label": "Use Wonderland fonts (Fredoka + Nunito)",
+        "label": "t:settings_schema.typography.settings.use_wonderland_fonts.label",
         "default": true,
-        "info": "Loaded from Google Fonts. Untick to use the Shopify font pickers below instead."
+        "info": "t:settings_schema.typography.settings.use_wonderland_fonts.info"
       },
       {
         "type": "font_picker",
         "id": "type_header_font",
-        "label": "Heading font",
+        "label": "t:settings_schema.typography.settings.type_header_font.label",
         "default": "nunito_n8"
       },
       {
         "type": "font_picker",
         "id": "type_body_font",
-        "label": "Body font",
+        "label": "t:settings_schema.typography.settings.type_body_font.label",
         "default": "nunito_n6"
       },
       {
@@ -232,7 +232,7 @@
         "max": 130,
         "step": 5,
         "unit": "%",
-        "label": "Heading size",
+        "label": "t:settings_schema.typography.settings.heading_scale.label",
         "default": 100
       },
       {
@@ -242,13 +242,13 @@
         "max": 120,
         "step": 5,
         "unit": "%",
-        "label": "Body text size",
+        "label": "t:settings_schema.typography.settings.body_scale.label",
         "default": 100
       }
     ]
   },
   {
-    "name": "Shape & playfulness",
+    "name": "t:settings_schema.shape_playfulness.name",
     "settings": [
       {
         "type": "range",
@@ -257,7 +257,7 @@
         "max": 36,
         "step": 1,
         "unit": "px",
-        "label": "Card corner radius",
+        "label": "t:settings_schema.shape_playfulness.settings.radius_card.label",
         "default": 24
       },
       {
@@ -267,7 +267,7 @@
         "max": 30,
         "step": 1,
         "unit": "px",
-        "label": "Button corner radius",
+        "label": "t:settings_schema.shape_playfulness.settings.radius_button.label",
         "default": 16
       },
       {
@@ -277,20 +277,20 @@
         "max": 10,
         "step": 1,
         "unit": "px",
-        "label": "Chunky shadow depth",
+        "label": "t:settings_schema.shape_playfulness.settings.shadow_offset.label",
         "default": 5
       },
       {
         "type": "checkbox",
         "id": "enable_wiggle",
-        "label": "Playful hover animations",
+        "label": "t:settings_schema.shape_playfulness.settings.enable_wiggle.label",
         "default": true,
-        "info": "Always switched off for visitors who prefer reduced motion."
+        "info": "t:settings_schema.shape_playfulness.settings.enable_wiggle.info"
       }
     ]
   },
   {
-    "name": "Layout",
+    "name": "t:settings_schema.layout.name",
     "settings": [
       {
         "type": "range",
@@ -299,115 +299,139 @@
         "max": 1600,
         "step": 20,
         "unit": "px",
-        "label": "Page width",
+        "label": "t:settings_schema.layout.settings.page_width.label",
         "default": 1240
       }
     ]
   },
   {
-    "name": "Product cards",
+    "name": "t:settings_schema.product_cards.name",
     "settings": [
       {
         "type": "select",
         "id": "card_image_ratio",
-        "label": "Image shape",
+        "label": "t:settings_schema.product_cards.settings.card_image_ratio.label",
         "options": [
           {
+            "value": "adapt",
+            "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__1.label"
+          },
+          {
             "value": "square",
-            "label": "Square"
+            "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__2.label"
           },
           {
             "value": "portrait",
-            "label": "Portrait"
+            "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__3.label"
           },
           {
             "value": "landscape",
-            "label": "Landscape"
+            "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__4.label"
           }
         ],
-        "default": "landscape"
+        "default": "adapt"
       },
       {
         "type": "select",
         "id": "card_image_fit",
-        "label": "Image fit",
+        "label": "t:settings_schema.product_cards.settings.card_image_fit.label",
         "options": [
           {
             "value": "cover",
-            "label": "Fill"
+            "label": "t:settings_schema.product_cards.settings.card_image_fit.options__1.label"
           },
           {
             "value": "contain",
-            "label": "Fit (good for cut-out product shots)"
+            "label": "t:settings_schema.product_cards.settings.card_image_fit.options__2.label"
           }
         ],
-        "default": "cover"
+        "default": "contain"
       },
       {
         "type": "color",
         "id": "card_image_bg",
-        "label": "Image background tint",
+        "label": "t:settings_schema.product_cards.settings.card_image_bg.label",
         "default": "#d9f1fc"
       },
       {
         "type": "checkbox",
         "id": "card_show_rating",
-        "label": "Show rating",
+        "label": "t:settings_schema.product_cards.settings.card_show_rating.label",
         "default": true,
-        "info": "Uses the standard reviews metafield written by most review apps."
+        "info": "t:settings_schema.product_cards.settings.card_show_rating.info"
       },
       {
         "type": "checkbox",
         "id": "card_show_quick_add",
-        "label": "Show quick add button",
+        "label": "t:settings_schema.product_cards.settings.card_show_quick_add.label",
         "default": true
       },
       {
         "type": "checkbox",
         "id": "card_show_secondary_image",
-        "label": "Show second image on hover",
+        "label": "t:settings_schema.product_cards.settings.card_show_secondary_image.label",
         "default": true
       },
       {
         "type": "checkbox",
         "id": "card_show_vendor",
-        "label": "Show vendor",
+        "label": "t:settings_schema.product_cards.settings.card_show_vendor.label",
         "default": false
+      },
+      {
+        "type": "select",
+        "id": "product_image_fit",
+        "label": "t:settings_schema.product_cards.settings.product_image_fit.label",
+        "options": [
+          {
+            "value": "contain",
+            "label": "t:settings_schema.product_cards.settings.product_image_fit.options__1.label"
+          },
+          {
+            "value": "cover",
+            "label": "t:settings_schema.product_cards.settings.product_image_fit.options__2.label"
+          },
+          {
+            "value": "adapt",
+            "label": "t:settings_schema.product_cards.settings.product_image_fit.options__3.label"
+          }
+        ],
+        "default": "contain"
       }
     ]
   },
   {
-    "name": "Wishlist",
+    "name": "t:settings_schema.wishlist.name",
     "settings": [
       {
         "type": "checkbox",
         "id": "wishlist_enable",
-        "label": "Enable wishlist hearts",
+        "label": "t:settings_schema.wishlist.settings.wishlist_enable.label",
         "default": true,
-        "info": "Saved in the shopper's browser. Create a page using the 'wishlist' template and select it below."
+        "info": "t:settings_schema.wishlist.settings.wishlist_enable.info"
       },
       {
         "type": "page",
         "id": "wishlist_page",
-        "label": "Wishlist page"
+        "label": "t:settings_schema.wishlist.settings.wishlist_page.label"
       }
     ]
   },
   {
-    "name": "Cart",
+    "name": "t:settings_schema.cart.name",
     "settings": [
       {
         "type": "select",
         "id": "cart_type",
-        "label": "Cart type",
+        "label": "t:settings_schema.cart.settings.cart_type.label",
         "options": [
           {
             "value": "drawer",
-            "label": "Drawer"
+            "label": "t:settings_schema.cart.settings.cart_type.options__1.label"
           },
           {
             "value": "page",
-            "label": "Page"
+            "label": "t:settings_schema.cart.settings.cart_type.options__2.label"
           }
         ],
         "default": "drawer"
@@ -415,67 +439,66 @@
       {
         "type": "number",
         "id": "free_shipping_threshold",
-        "label": "Free shipping threshold",
-        "info": "In your store's currency. Shows a progress bar in the cart. Set to 0 to hide.",
+        "label": "t:settings_schema.cart.settings.free_shipping_threshold.label",
+        "info": "t:settings_schema.cart.settings.free_shipping_threshold.info",
         "default": 50
       },
       {
         "type": "checkbox",
         "id": "cart_show_note",
-        "label": "Enable gift note",
+        "label": "t:settings_schema.cart.settings.cart_show_note.label",
         "default": true
       },
       {
         "type": "text",
         "id": "cart_reassurance",
-        "label": "Reassurance line",
-        "default": "Safe checkout · Easy returns · Big smiles"
+        "label": "t:settings_schema.cart.settings.cart_reassurance.label"
       }
     ]
   },
   {
-    "name": "Search",
+    "name": "t:settings_schema.search.name",
     "settings": [
       {
         "type": "checkbox",
         "id": "predictive_search_enabled",
-        "label": "Enable search suggestions",
+        "label": "t:settings_schema.search.settings.predictive_search_enabled.label",
         "default": true
       }
     ]
   },
   {
-    "name": "Social media",
+    "name": "t:settings_schema.social_media.name",
     "settings": [
       {
         "type": "text",
         "id": "social_instagram_link",
-        "label": "Instagram",
-        "placeholder": "https://instagram.com/shopify"
+        "label": "t:settings_schema.social_media.settings.social_instagram_link.label",
+        "placeholder": "t:settings_schema.social_media.settings.social_instagram_link.placeholder"
       },
       {
         "type": "text",
         "id": "social_facebook_link",
-        "label": "Facebook",
-        "placeholder": "https://facebook.com/shopify"
+        "label": "t:settings_schema.social_media.settings.social_facebook_link.label",
+        "placeholder": "t:settings_schema.social_media.settings.social_facebook_link.placeholder"
       },
       {
         "type": "text",
         "id": "social_pinterest_link",
-        "label": "Pinterest",
-        "placeholder": "https://pinterest.com/shopify"
+        "label": "t:settings_schema.social_media.settings.social_pinterest_link.label",
+        "placeholder": "t:settings_schema.social_media.settings.social_pinterest_link.placeholder"
       },
       {
         "type": "text",
         "id": "social_tiktok_link",
-        "label": "TikTok",
-        "placeholder": "https://tiktok.com/@shopify"
+        "label": "t:settings_schema.social_media.settings.social_tiktok_link.label",
+        "placeholder": "t:settings_schema.social_media.settings.social_tiktok_link.placeholder"
       },
       {
         "type": "text",
         "id": "social_youtube_link",
-        "label": "YouTube",
-        "placeholder": "https://youtube.com/shopify"
+        "label": "t:settings_schema.social_media.settings.social_youtube_link.label",
+        "placeholder": "t:settings_schema.social_media.settings.social_youtube_link.placeholder"
       }
     ]
   }

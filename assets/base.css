@@ -467,10 +467,11 @@ textarea.input { min-height: 110px; resize: vertical; }
   box-shadow: var(--shadow); transition: transform .25s ease;
 }
 .has-wiggle .product-card:hover { transform: translateY(-6px); }
-.product-card__media { position: relative; aspect-ratio: var(--ratio, 1.33); background: var(--card-tint); overflow: hidden; border-bottom: 2px solid var(--ink); }
+.product-card__media { position: relative; flex-shrink: 0; aspect-ratio: var(--ratio, 1); background: var(--card-tint); overflow: hidden; border-bottom: 2px solid var(--ink); }
 .product-card__media-link { display: block; height: 100%; }
 .product-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .3s, transform .4s; }
 .product-card--contain .product-card__img { object-fit: contain; padding: 10%; mix-blend-mode: multiply; }
+.product-card--adapt .product-card__img { object-fit: contain; }
 .product-card__img--hover { opacity: 0; }
 .product-card:hover .product-card__img--hover { opacity: 1; }
 .product-card--contain .product-card__media::after { content: ''; position: absolute; inset: auto 20px 12px; height: 14px; border-radius: 50%; background: rgba(var(--ink-rgb), .12); filter: blur(4px); pointer-events: none; }
@@ -534,6 +535,8 @@ a.rating__count { color: var(--ink); text-decoration: underline; text-underline-
 .split-banner__media { position: relative; min-height: 325px; border-right: 2px solid var(--ink); }
 .split-banner--reverse .split-banner__media { border-right: 0; border-left: 2px solid var(--ink); }
 .split-banner__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.split-banner__media--adapt { min-height: 0; aspect-ratio: var(--banner-image-ratio, 1.5); align-self: center; }
+.split-banner__media--adapt .split-banner__img { object-fit: contain; }
 .split-banner__art { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(255, 255, 255, .25); }
 .split-banner__art .toy-scene { position: relative; inset: auto; transform: scale(1.6); }
 .split-banner__copy { padding: 44px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; }

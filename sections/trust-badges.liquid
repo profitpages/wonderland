@@ -17,45 +17,123 @@
 
 {% schema %}
 {
-  "name": "Trust badges",
+  "name": "t:sections.trust-badges.name",
   "class": "section-trust-badges",
   "max_blocks": 6,
   "settings": [
-    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" }
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.trust-badges.settings.background.label",
+      "default": "#fff9ee"
+    }
   ],
   "blocks": [
     {
       "type": "badge",
-      "name": "Badge",
+      "name": "t:sections.trust-badges.blocks.badge.name",
       "settings": [
         {
-          "type": "select", "id": "icon", "label": "Icon",
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.trust-badges.blocks.badge.settings.icon.label",
           "options": [
-            { "value": "truck", "label": "Truck" },
-            { "value": "return", "label": "Return" },
-            { "value": "shield", "label": "Shield" },
-            { "value": "heart", "label": "Heart" },
-            { "value": "gift", "label": "Gift" },
-            { "value": "star", "label": "Star" },
-            { "value": "leaf", "label": "Leaf" },
-            { "value": "smile", "label": "Smile" }
+            {
+              "value": "truck",
+              "label": "t:sections.trust-badges.blocks.badge.settings.icon.options__1.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.trust-badges.blocks.badge.settings.icon.options__2.label"
+            },
+            {
+              "value": "shield",
+              "label": "t:sections.trust-badges.blocks.badge.settings.icon.options__3.label"
+            },
+            {
+              "value": "heart",
+              "label": "t:sections.trust-badges.blocks.badge.settings.icon.options__4.label"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.trust-badges.blocks.badge.settings.icon.options__5.label"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.trust-badges.blocks.badge.settings.icon.options__6.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.trust-badges.blocks.badge.settings.icon.options__7.label"
+            },
+            {
+              "value": "smile",
+              "label": "t:sections.trust-badges.blocks.badge.settings.icon.options__8.label"
+            }
           ],
           "default": "truck"
         },
-        { "type": "text", "id": "title", "label": "Title", "default": "Fast shipping" },
-        { "type": "text", "id": "text", "label": "Text", "default": "Ships in 1–2 playful days" },
-        { "type": "color", "id": "color", "label": "Icon background", "default": "#ffd84d" }
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.trust-badges.blocks.badge.settings.title.label",
+          "default": "Fast shipping"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.trust-badges.blocks.badge.settings.text.label",
+          "default": "Ships in 1–2 playful days"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "t:sections.trust-badges.blocks.badge.settings.color.label",
+          "default": "#ffd84d"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Trust badges",
+      "name": "t:sections.trust-badges.presets.presets__1.name",
       "blocks": [
-        { "type": "badge", "settings": { "icon": "truck", "title": "Fast shipping", "text": "Ships in 1–2 playful days", "color": "#ffd84d" } },
-        { "type": "badge", "settings": { "icon": "return", "title": "Easy returns", "text": "30 days for unopened toys", "color": "#9be1c3" } },
-        { "type": "badge", "settings": { "icon": "shield", "title": "Secure checkout", "text": "Safe, encrypted payments", "color": "#aee4f5" } },
-        { "type": "badge", "settings": { "icon": "heart", "title": "Loved by families", "text": "Thousands of happy players", "color": "#c9b7f7" } }
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "title": "Fast shipping",
+            "text": "Ships in 1–2 playful days",
+            "color": "#ffd84d"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "return",
+            "title": "Easy returns",
+            "text": "30 days for unopened toys",
+            "color": "#9be1c3"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure checkout",
+            "text": "Safe, encrypted payments",
+            "color": "#aee4f5"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "heart",
+            "title": "Loved by families",
+            "text": "Thousands of happy players",
+            "color": "#c9b7f7"
+          }
+        }
       ]
     }
   ]

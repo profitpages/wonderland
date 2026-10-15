@@ -40,25 +40,69 @@
 
 {% schema %}
 {
-  "name": "Newsletter",
+  "name": "t:sections.newsletter.name",
   "class": "section-newsletter",
   "settings": [
     {
-      "type": "select", "id": "style", "label": "Style",
+      "type": "select",
+      "id": "style",
+      "label": "t:sections.newsletter.settings.style.label",
       "options": [
-        { "value": "band", "label": "Full-width band (centered)" },
-        { "value": "card", "label": "Rounded card" }
+        {
+          "value": "band",
+          "label": "t:sections.newsletter.settings.style.options__1.label"
+        },
+        {
+          "value": "card",
+          "label": "t:sections.newsletter.settings.style.options__2.label"
+        }
       ],
       "default": "band"
     },
-    { "type": "text", "id": "kicker", "label": "Kicker" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Stay in the loop-de-loop" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Fresh play ideas, new toy drops, and cheerful gifting inspiration — straight to your inbox.</p>" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Join the fun" },
-    { "type": "color", "id": "background", "label": "Section background", "default": "#183153" },
-    { "type": "color", "id": "card_color", "label": "Card color (card style)", "default": "#c9b7f7" },
-    { "type": "paragraph", "content": "Subscribers are added to Customers with the 'newsletter' tag and accept marketing." }
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.newsletter.settings.kicker.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.newsletter.settings.heading.label",
+      "default": "Stay in the loop-de-loop"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.newsletter.settings.text.label",
+      "default": "<p>Fresh play ideas, new toy drops, and cheerful gifting inspiration — straight to your inbox.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.newsletter.settings.button_label.label",
+      "default": "Join the fun"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.newsletter.settings.background.label",
+      "default": "#183153"
+    },
+    {
+      "type": "color",
+      "id": "card_color",
+      "label": "t:sections.newsletter.settings.card_color.label",
+      "default": "#c9b7f7"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.newsletter.settings.paragraph__8.content"
+    }
   ],
-  "presets": [{ "name": "Newsletter" }]
+  "presets": [
+    {
+      "name": "t:sections.newsletter.presets.presets__1.name"
+    }
+  ]
 }
 {% endschema %}

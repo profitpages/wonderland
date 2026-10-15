@@ -57,70 +57,270 @@
 
 {% schema %}
 {
-  "name": "Image with text",
+  "name": "t:sections.image-with-text.name",
   "class": "section-image-with-text",
   "max_blocks": 8,
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Image" },
-    { "type": "image_picker", "id": "image_2", "label": "Second photo (polaroid overlay)" },
     {
-      "type": "select", "id": "illustration", "label": "Illustration (when no image)",
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.image-with-text.settings.image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "t:sections.image-with-text.settings.image_2.label"
+    },
+    {
+      "type": "select",
+      "id": "illustration",
+      "label": "t:sections.image-with-text.settings.illustration.label",
       "options": [
-        { "value": "blocks", "label": "Blocks" }, { "value": "rocket", "label": "Rocket" }, { "value": "bear", "label": "Bear" },
-        { "value": "ball", "label": "Ball" }, { "value": "crayons", "label": "Crayons" }, { "value": "gift", "label": "Gift" }
+        {
+          "value": "blocks",
+          "label": "t:sections.image-with-text.settings.illustration.options__1.label"
+        },
+        {
+          "value": "rocket",
+          "label": "t:sections.image-with-text.settings.illustration.options__2.label"
+        },
+        {
+          "value": "bear",
+          "label": "t:sections.image-with-text.settings.illustration.options__3.label"
+        },
+        {
+          "value": "ball",
+          "label": "t:sections.image-with-text.settings.illustration.options__4.label"
+        },
+        {
+          "value": "crayons",
+          "label": "t:sections.image-with-text.settings.illustration.options__5.label"
+        },
+        {
+          "value": "gift",
+          "label": "t:sections.image-with-text.settings.illustration.options__6.label"
+        }
       ],
       "default": "bear"
     },
-    { "type": "text", "id": "sticker", "label": "Round sticker", "default": "Since 2019" },
     {
-      "type": "select", "id": "layout", "label": "Layout",
+      "type": "text",
+      "id": "sticker",
+      "label": "t:sections.image-with-text.settings.sticker.label",
+      "default": "Since 2019"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.image-with-text.settings.layout.label",
       "options": [
-        { "value": "open", "label": "Open (no card)" },
-        { "value": "card", "label": "Inside a colored card" }
+        {
+          "value": "open",
+          "label": "t:sections.image-with-text.settings.layout.options__1.label"
+        },
+        {
+          "value": "card",
+          "label": "t:sections.image-with-text.settings.layout.options__2.label"
+        }
       ],
       "default": "open"
     },
     {
-      "type": "select", "id": "image_position", "label": "Image position",
-      "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }],
+      "type": "select",
+      "id": "image_position",
+      "label": "t:sections.image-with-text.settings.image_position.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.image-with-text.settings.image_position.options__1.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.image-with-text.settings.image_position.options__2.label"
+        }
+      ],
       "default": "left"
     },
     {
-      "type": "select", "id": "image_ratio", "label": "Image shape",
-      "options": [{ "value": "1.33", "label": "Landscape" }, { "value": "1", "label": "Square" }, { "value": "0.8", "label": "Portrait" }],
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:sections.image-with-text.settings.image_ratio.label",
+      "options": [
+        {
+          "value": "1.33",
+          "label": "t:sections.image-with-text.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "1",
+          "label": "t:sections.image-with-text.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "0.8",
+          "label": "t:sections.image-with-text.settings.image_ratio.options__3.label"
+        }
+      ],
       "default": "1"
     },
-    { "type": "color", "id": "card_color", "label": "Card / image background color", "default": "#ffd84d" },
-    { "type": "color", "id": "background", "label": "Section background", "default": "#fff9ee" }
+    {
+      "type": "color",
+      "id": "card_color",
+      "label": "t:sections.image-with-text.settings.card_color.label",
+      "default": "#ffd84d"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.image-with-text.settings.background.label",
+      "default": "#fff9ee"
+    }
   ],
   "blocks": [
-    { "type": "pill", "name": "Badge", "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Our story" }] },
-    { "type": "kicker", "name": "Kicker", "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Hello from Wonderland" }] },
-    { "type": "heading", "name": "Heading", "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Started by parents, built for play" }] },
-    { "type": "text", "name": "Text", "settings": [{ "type": "richtext", "id": "text", "label": "Text", "default": "<p>We were tired of toys that broke by Tuesday and bored them by Wednesday. So we set out to find the ones that spark real, lasting play.</p>" }] },
-    { "type": "checklist", "name": "Checklist", "settings": [{ "type": "textarea", "id": "items", "label": "Items (one per line)", "default": "Hand-picked by real parents\nSafety-tested materials\nFree gift wrapping" }] },
     {
-      "type": "quote", "name": "Quote",
+      "type": "pill",
+      "name": "t:sections.image-with-text.blocks.pill.name",
       "settings": [
-        { "type": "textarea", "id": "quote", "label": "Quote", "default": "The best toys are 10% toy and 90% kid." },
-        { "type": "text", "id": "author", "label": "Author", "default": "Our founder" }
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.image-with-text.blocks.pill.settings.text.label",
+          "default": "Our story"
+        }
       ]
     },
     {
-      "type": "buttons", "name": "Buttons",
+      "type": "kicker",
+      "name": "t:sections.image-with-text.blocks.kicker.name",
       "settings": [
-        { "type": "text", "id": "label", "label": "Button label", "default": "Meet the team" },
-        { "type": "url", "id": "link", "label": "Button link" },
-        { "type": "select", "id": "style", "label": "Button color", "options": [{ "value": "primary", "label": "Coral" }, { "value": "yellow", "label": "Yellow" }, { "value": "secondary", "label": "White" }], "default": "primary" },
-        { "type": "text", "id": "label2", "label": "Second button label" },
-        { "type": "url", "id": "link2", "label": "Second button link" }
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.image-with-text.blocks.kicker.settings.text.label",
+          "default": "Hello from Wonderland"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "t:sections.image-with-text.blocks.heading.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.image-with-text.blocks.heading.settings.heading.label",
+          "default": "Started by parents, built for play"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.image-with-text.blocks.text.name",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.image-with-text.blocks.text.settings.text.label",
+          "default": "<p>We were tired of toys that broke by Tuesday and bored them by Wednesday. So we set out to find the ones that spark real, lasting play.</p>"
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "name": "t:sections.image-with-text.blocks.checklist.name",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "items",
+          "label": "t:sections.image-with-text.blocks.checklist.settings.items.label",
+          "default": "Hand-picked by real parents\nSafety-tested materials\nFree gift wrapping"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "name": "t:sections.image-with-text.blocks.quote.name",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "t:sections.image-with-text.blocks.quote.settings.quote.label",
+          "default": "The best toys are 10% toy and 90% kid."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "t:sections.image-with-text.blocks.quote.settings.author.label",
+          "default": "Our founder"
+        }
+      ]
+    },
+    {
+      "type": "buttons",
+      "name": "t:sections.image-with-text.blocks.buttons.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.image-with-text.blocks.buttons.settings.label.label",
+          "default": "Meet the team"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.image-with-text.blocks.buttons.settings.link.label"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "t:sections.image-with-text.blocks.buttons.settings.style.label",
+          "options": [
+            {
+              "value": "primary",
+              "label": "t:sections.image-with-text.blocks.buttons.settings.style.options__1.label"
+            },
+            {
+              "value": "yellow",
+              "label": "t:sections.image-with-text.blocks.buttons.settings.style.options__2.label"
+            },
+            {
+              "value": "secondary",
+              "label": "t:sections.image-with-text.blocks.buttons.settings.style.options__3.label"
+            }
+          ],
+          "default": "primary"
+        },
+        {
+          "type": "text",
+          "id": "label2",
+          "label": "t:sections.image-with-text.blocks.buttons.settings.label2.label"
+        },
+        {
+          "type": "url",
+          "id": "link2",
+          "label": "t:sections.image-with-text.blocks.buttons.settings.link2.label"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Image with text",
-      "blocks": [{ "type": "pill" }, { "type": "heading" }, { "type": "text" }, { "type": "checklist" }, { "type": "buttons" }]
+      "name": "t:sections.image-with-text.presets.presets__1.name",
+      "blocks": [
+        {
+          "type": "pill"
+        },
+        {
+          "type": "heading"
+        },
+        {
+          "type": "text"
+        },
+        {
+          "type": "checklist"
+        },
+        {
+          "type": "buttons"
+        }
+      ]
     }
   ]
 }

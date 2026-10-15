@@ -50,11 +50,24 @@
 
 {% schema %}
 {
-  "name": "Search results",
+  "name": "t:sections.main-search.name",
   "class": "section-main-search",
   "settings": [
-    { "type": "range", "id": "per_page", "label": "Results per page", "min": 8, "max": 48, "step": 4, "default": 16 },
-    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" }
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "t:sections.main-search.settings.per_page.label",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.main-search.settings.background.label",
+      "default": "#fff9ee"
+    }
   ]
 }
 {% endschema %}

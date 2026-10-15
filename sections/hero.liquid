@@ -41,23 +41,86 @@
 
 {% schema %}
 {
-  "name": "Playful hero",
+  "name": "t:sections.hero.name",
   "class": "section-hero",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Badge", "default": "Made for little wonderers" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Big adventures start here" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Thoughtfully chosen toys that spark imaginative play for curious kids and joyful grown-ups.</p>" },
-    { "type": "text", "id": "button_label", "label": "Primary button label", "default": "Shop toys" },
-    { "type": "url", "id": "button_link", "label": "Primary button link" },
-    { "type": "text", "id": "button2_label", "label": "Secondary button label", "default": "Explore gift guide" },
-    { "type": "url", "id": "button2_link", "label": "Secondary button link" },
-    { "type": "header", "content": "Artwork" },
-    { "type": "image_picker", "id": "image", "label": "Image", "info": "Replaces the illustrated toy scene. Transparent PNGs look great." },
-    { "type": "header", "content": "Colors" },
-    { "type": "color", "id": "background", "label": "Background", "default": "#aee4f5" },
-    { "type": "color", "id": "text_color", "label": "Text", "default": "#183153" },
-    { "type": "checkbox", "id": "show_dots", "label": "Polka-dot texture", "default": true }
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.hero.settings.eyebrow.label",
+      "default": "Made for little wonderers"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.hero.settings.heading.label",
+      "default": "Big adventures start here"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.hero.settings.text.label",
+      "default": "<p>Thoughtfully chosen toys that spark imaginative play for curious kids and joyful grown-ups.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.hero.settings.button_label.label",
+      "default": "Shop toys"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.hero.settings.button_link.label"
+    },
+    {
+      "type": "text",
+      "id": "button2_label",
+      "label": "t:sections.hero.settings.button2_label.label",
+      "default": "Explore gift guide"
+    },
+    {
+      "type": "url",
+      "id": "button2_link",
+      "label": "t:sections.hero.settings.button2_link.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.hero.settings.header__8.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.hero.settings.image.label",
+      "info": "t:sections.hero.settings.image.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.hero.settings.header__10.content"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.hero.settings.background.label",
+      "default": "#aee4f5"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:sections.hero.settings.text_color.label",
+      "default": "#183153"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "t:sections.hero.settings.show_dots.label",
+      "default": true
+    }
   ],
-  "presets": [{ "name": "Playful hero" }]
+  "presets": [
+    {
+      "name": "t:sections.hero.presets.presets__1.name"
+    }
+  ]
 }
 {% endschema %}

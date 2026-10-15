@@ -46,11 +46,21 @@
 
 {% schema %}
 {
-  "name": "Cart",
+  "name": "t:sections.main-cart.name",
   "class": "section-main-cart",
   "settings": [
-    { "type": "checkbox", "id": "show_express", "label": "Show express checkout buttons", "default": true },
-    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" }
+    {
+      "type": "checkbox",
+      "id": "show_express",
+      "label": "t:sections.main-cart.settings.show_express.label",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.main-cart.settings.background.label",
+      "default": "#fff9ee"
+    }
   ]
 }
 {% endschema %}

@@ -52,10 +52,19 @@
 
 {% schema %}
 {
-  "name": "Cart drawer",
+  "name": "t:sections.cart-drawer.name",
   "settings": [
-    { "type": "text", "id": "title", "label": "Heading", "default": "Your toy box" },
-    { "type": "url", "id": "empty_link", "label": "Empty cart button link" }
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.cart-drawer.settings.title.label",
+      "default": "Your toy box"
+    },
+    {
+      "type": "url",
+      "id": "empty_link",
+      "label": "t:sections.cart-drawer.settings.empty_link.label"
+    }
   ]
 }
 {% endschema %}

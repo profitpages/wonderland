@@ -7,7 +7,10 @@
   assign card_layout = layout | default: 'stacked'
   assign tint = image_bg | default: settings.card_image_bg
   assign uid = section_id | append: '-' | append: product.id
-  case settings.card_image_ratio
+  assign card_ratio = settings.card_image_ratio | default: 'adapt'
+  case card_ratio
+    when 'adapt'
+      assign ratio = product.featured_media.preview_image.aspect_ratio | default: product.featured_media.aspect_ratio | default: 1
     when 'square'
       assign ratio = 1
     when 'portrait'
@@ -21,7 +24,7 @@
   endif
 -%}
 
-<article class="product-card product-card--{{ card_layout }}{% if settings.card_image_fit == 'contain' %} product-card--contain{% endif %}" style="--card-tint: {{ tint }};">
+<article data-image-fit="{{ settings.card_image_fit | default: 'contain' }}" class="product-card product-card--{{ card_layout }}{% if card_ratio == 'adapt' %} product-card--adapt{% elsif settings.card_image_fit == 'contain' %} product-card--contain{% endif %}" style="--card-tint: {{ tint }};">
   <div class="product-card__media" style="--ratio: {{ ratio }};">
     {%- if product != blank -%}
       <a href="{{ product.url }}" class="product-card__media-link" tabindex="-1" aria-hidden="true">

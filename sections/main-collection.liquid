@@ -162,22 +162,62 @@
 
 {% schema %}
 {
-  "name": "Product grid",
+  "name": "t:sections.main-collection.name",
   "class": "section-main-collection",
   "settings": [
-    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 16 },
-    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 3 },
     {
-      "type": "select", "id": "card_layout", "label": "Card style",
+      "type": "range",
+      "id": "per_page",
+      "label": "t:sections.main-collection.settings.per_page.label",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.main-collection.settings.columns.label",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "card_layout",
+      "label": "t:sections.main-collection.settings.card_layout.label",
       "options": [
-        { "value": "inline", "label": "Compact (price + Add)" },
-        { "value": "stacked", "label": "Full-width add button" }
+        {
+          "value": "inline",
+          "label": "t:sections.main-collection.settings.card_layout.options__1.label"
+        },
+        {
+          "value": "stacked",
+          "label": "t:sections.main-collection.settings.card_layout.options__2.label"
+        }
       ],
       "default": "stacked"
     },
-    { "type": "checkbox", "id": "enable_filters", "label": "Enable filters", "default": true, "info": "Set up filters with the Shopify Search & Discovery app (e.g. Age, Price, Product type)." },
-    { "type": "checkbox", "id": "enable_sorting", "label": "Enable sorting", "default": true },
-    { "type": "color", "id": "background", "label": "Background", "default": "#ffffff" }
+    {
+      "type": "checkbox",
+      "id": "enable_filters",
+      "label": "t:sections.main-collection.settings.enable_filters.label",
+      "default": true,
+      "info": "t:sections.main-collection.settings.enable_filters.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "t:sections.main-collection.settings.enable_sorting.label",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.main-collection.settings.background.label",
+      "default": "#ffffff"
+    }
   ]
 }
 {% endschema %}

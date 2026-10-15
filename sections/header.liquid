@@ -98,8 +98,8 @@
         </a>
       {%- endif -%}
 
-      {%- if settings.wishlist_enable -%}
-        <a class="icon-btn" href="{% if settings.wishlist_page != blank %}{{ settings.wishlist_page.url }}{% else %}{{ routes.root_url }}{% endif %}" aria-label="{{ 'general.wishlist' | t }}">
+      {%- if settings.wishlist_enable and settings.wishlist_page != blank -%}
+        <a class="icon-btn" href="{{ settings.wishlist_page.url }}" aria-label="{{ 'general.wishlist' | t }}">
           {%- render 'icon', name: 'heart', size: 21 -%}
           <span class="count-bubble" data-wishlist-count hidden>0</span>
         </a>
@@ -176,17 +176,55 @@
 
 {% schema %}
 {
-  "name": "Header",
+  "name": "t:sections.header.name",
   "class": "section-header",
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "If no menu is chosen, Home and Shop all links are shown automatically." },
-    { "type": "header", "content": "Collections link" },
-    { "type": "checkbox", "id": "show_collections_link", "label": "Always show a Collections link", "default": true, "info": "Links to your collections page even if your menu doesn't. Hidden automatically when your menu already links there." },
-    { "type": "text", "id": "collections_label", "label": "Label", "default": "Collections" },
-    { "type": "url", "id": "collections_link", "label": "Link", "info": "Defaults to your collections page (/collections)." },
-    { "type": "header", "content": "Style" },
-    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
-    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" }
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:sections.header.settings.menu.label",
+      "default": "main-menu",
+      "info": "t:sections.header.settings.menu.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header__2.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collections_link",
+      "label": "t:sections.header.settings.show_collections_link.label",
+      "default": true,
+      "info": "t:sections.header.settings.show_collections_link.info"
+    },
+    {
+      "type": "text",
+      "id": "collections_label",
+      "label": "t:sections.header.settings.collections_label.label",
+      "default": "Collections"
+    },
+    {
+      "type": "url",
+      "id": "collections_link",
+      "label": "t:sections.header.settings.collections_link.label",
+      "info": "t:sections.header.settings.collections_link.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header__6.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "t:sections.header.settings.sticky.label",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.header.settings.background.label",
+      "default": "#fff9ee"
+    }
   ]
 }
 {% endschema %}

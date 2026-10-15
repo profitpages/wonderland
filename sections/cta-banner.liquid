@@ -29,18 +29,61 @@
 
 {% schema %}
 {
-  "name": "Call to action",
+  "name": "t:sections.cta-banner.name",
   "class": "section-cta",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Ready for their next adventure?" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Find something they’ll love, learn from and remember.</p>" },
-    { "type": "checkbox", "id": "add_to_cart", "label": "On product pages, button adds the product to cart", "default": true },
-    { "type": "text", "id": "button_label", "label": "Button label", "info": "On product pages, defaults to 'Add [product] to cart'." },
-    { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "color", "id": "color", "label": "Banner color", "default": "#ff826f" },
-    { "type": "color", "id": "text_color", "label": "Text color", "default": "#183153" },
-    { "type": "color", "id": "background", "label": "Section background", "default": "#fff9ee" }
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.cta-banner.settings.heading.label",
+      "default": "Ready for their next adventure?"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.cta-banner.settings.text.label",
+      "default": "<p>Find something they’ll love, learn from and remember.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_to_cart",
+      "label": "t:sections.cta-banner.settings.add_to_cart.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.cta-banner.settings.button_label.label",
+      "info": "t:sections.cta-banner.settings.button_label.info"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.cta-banner.settings.button_link.label"
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "t:sections.cta-banner.settings.color.label",
+      "default": "#ff826f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:sections.cta-banner.settings.text_color.label",
+      "default": "#183153"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.cta-banner.settings.background.label",
+      "default": "#fff9ee"
+    }
   ],
-  "presets": [{ "name": "Call to action" }]
+  "presets": [
+    {
+      "name": "t:sections.cta-banner.presets.presets__1.name"
+    }
+  ]
 }
 {% endschema %}

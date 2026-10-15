@@ -20,7 +20,10 @@
     "social_hint": "Add your social links in Theme settings.",
     "tagged_with": "Tagged \"{{ tags }}\"",
     "view_all_of": "All {{ title }}",
-    "wishlist": "Wishlist"
+    "wishlist": "Wishlist",
+    "image_placeholder": "Image placeholder",
+    "product_details": "Product details",
+    "link_copied": "Link copied!"
   },
   "products": {
     "add_short": "Add +",
@@ -280,6 +283,7 @@
     "reward_gift_short": "Free gift",
     "timer_default": "Your toy box is saved for {{ time }}",
     "upsells_heading": "Little extras they'll love",
-    "payment_methods": "Payment methods we accept"
+    "payment_methods": "Payment methods we accept",
+    "qb_save": "Save {{ amount }}"
   }
 }

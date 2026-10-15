@@ -53,41 +53,118 @@
 
 {% schema %}
 {
-  "name": "Collapsible content",
+  "name": "t:sections.collapsible-content.name",
   "class": "section-collapsible",
   "max_blocks": 16,
   "settings": [
     {
-      "type": "select", "id": "style", "label": "Style",
-      "options": [{ "value": "plain", "label": "Plain" }, { "value": "card", "label": "Inside a card" }],
+      "type": "select",
+      "id": "style",
+      "label": "t:sections.collapsible-content.settings.style.label",
+      "options": [
+        {
+          "value": "plain",
+          "label": "t:sections.collapsible-content.settings.style.options__1.label"
+        },
+        {
+          "value": "card",
+          "label": "t:sections.collapsible-content.settings.style.options__2.label"
+        }
+      ],
       "default": "plain"
     },
-    { "type": "text", "id": "kicker", "label": "Kicker" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Product details" },
-    { "type": "richtext", "id": "text", "label": "Text" },
-    { "type": "checkbox", "id": "faq_schema", "label": "Mark up as FAQ for Google", "default": false },
-    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" }
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.collapsible-content.settings.kicker.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.collapsible-content.settings.heading.label",
+      "default": "Product details"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.collapsible-content.settings.text.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "faq_schema",
+      "label": "t:sections.collapsible-content.settings.faq_schema.label",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.collapsible-content.settings.background.label",
+      "default": "#fff9ee"
+    }
   ],
   "blocks": [
     {
       "type": "row",
-      "name": "Row",
+      "name": "t:sections.collapsible-content.blocks.row.name",
       "settings": [
-        { "type": "text", "id": "heading", "label": "Heading", "default": "Materials" },
-        { "type": "checkbox", "id": "use_description", "label": "Use product description", "default": false },
-        { "type": "richtext", "id": "content", "label": "Content", "info": "Tip: connect a product metafield with the dynamic source button." },
-        { "type": "page", "id": "page", "label": "Content from page" },
-        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.collapsible-content.blocks.row.settings.heading.label",
+          "default": "Materials"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_description",
+          "label": "t:sections.collapsible-content.blocks.row.settings.use_description.label",
+          "default": false
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.collapsible-content.blocks.row.settings.content.label",
+          "info": "t:sections.collapsible-content.blocks.row.settings.content.info"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "t:sections.collapsible-content.blocks.row.settings.page.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "t:sections.collapsible-content.blocks.row.settings.open.label",
+          "default": false
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Collapsible content",
+      "name": "t:sections.collapsible-content.presets.presets__1.name",
       "blocks": [
-        { "type": "row", "settings": { "heading": "Description", "use_description": true, "open": true } },
-        { "type": "row", "settings": { "heading": "Materials", "content": "<p>Durable, kid-friendly materials with smooth rounded edges.</p>" } },
-        { "type": "row", "settings": { "heading": "Care instructions", "content": "<p>Wipe with a soft dry cloth.</p>" } }
+        {
+          "type": "row",
+          "settings": {
+            "heading": "Description",
+            "use_description": true,
+            "open": true
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "heading": "Materials",
+            "content": "<p>Durable, kid-friendly materials with smooth rounded edges.</p>"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "heading": "Care instructions",
+            "content": "<p>Wipe with a soft dry cloth.</p>"
+          }
+        }
       ]
     }
   ]

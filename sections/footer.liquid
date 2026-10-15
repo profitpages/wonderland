@@ -19,6 +19,7 @@
       </div>
 
       {%- for block in section.blocks -%}
+        {%- if block.type == 'social' and has_social == false and request.design_mode == false -%}{%- continue -%}{%- endif -%}
         <div class="footer-col" {{ block.shopify_attributes }}>
           {%- case block.type -%}
             {%- when 'menu' -%}
@@ -43,7 +44,7 @@
                     {%- endif -%}
                   {%- endfor -%}
                 </ul>
-              {%- else -%}
+              {%- elsif request.design_mode -%}
                 <p class="footer-hint">{{ 'general.social_hint' | t }}</p>
               {%- endif -%}
             {%- when 'text' -%}
@@ -72,40 +73,93 @@
 
 {% schema %}
 {
-  "name": "Footer",
+  "name": "t:sections.footer.name",
   "class": "section-footer",
   "max_blocks": 5,
   "settings": [
-    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" },
-    { "type": "richtext", "id": "brand_copy", "label": "Brand text", "default": "<p>Playful pieces for bright beginnings and big imagination.</p>" },
-    { "type": "text", "id": "bottom_text", "label": "Bottom line", "default": "Safe checkout · Easy returns · Big smiles" },
-    { "type": "checkbox", "id": "show_policies", "label": "Show policy links", "default": true },
-    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": false }
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.footer.settings.background.label",
+      "default": "#fff9ee"
+    },
+    {
+      "type": "richtext",
+      "id": "brand_copy",
+      "label": "t:sections.footer.settings.brand_copy.label",
+      "default": "<p>Playful pieces for bright beginnings and big imagination.</p>"
+    },
+    {
+      "type": "text",
+      "id": "bottom_text",
+      "label": "t:sections.footer.settings.bottom_text.label",
+      "default": "Safe checkout · Easy returns · Big smiles"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policies",
+      "label": "t:sections.footer.settings.show_policies.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "t:sections.footer.settings.show_payment_icons.label",
+      "default": false
+    }
   ],
   "blocks": [
     {
       "type": "menu",
-      "name": "Menu",
+      "name": "t:sections.footer.blocks.menu.name",
       "settings": [
-        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
-        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer.blocks.menu.settings.heading.label",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "t:sections.footer.blocks.menu.settings.menu.label",
+          "default": "footer"
+        }
       ]
     },
     {
       "type": "social",
-      "name": "Social links",
+      "name": "t:sections.footer.blocks.social.name",
       "limit": 1,
       "settings": [
-        { "type": "text", "id": "heading", "label": "Heading", "default": "Follow along" },
-        { "type": "paragraph", "content": "Add your social links in Theme settings › Social media." }
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer.blocks.social.settings.heading.label",
+          "default": "Follow along"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.footer.blocks.social.settings.paragraph__2.content"
+        }
       ]
     },
     {
       "type": "text",
-      "name": "Text",
+      "name": "t:sections.footer.blocks.text.name",
       "settings": [
-        { "type": "text", "id": "heading", "label": "Heading", "default": "Visit us" },
-        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Share store hours, a phone number or a friendly hello.</p>" }
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer.blocks.text.settings.heading.label",
+          "default": "Visit us"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.footer.blocks.text.settings.text.label",
+          "default": "<p>Share store hours, a phone number or a friendly hello.</p>"
+        }
       ]
     }
   ]

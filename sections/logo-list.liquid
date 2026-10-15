@@ -41,34 +41,87 @@
 
 {% schema %}
 {
-  "name": "Logo strip",
+  "name": "t:sections.logo-list.name",
   "class": "section-logo-list",
   "max_blocks": 12,
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "As seen in" },
-    { "type": "checkbox", "id": "grayscale", "label": "Show logos in grey until hovered", "default": true },
-    { "type": "color", "id": "background", "label": "Background", "default": "#fff9ee" }
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.logo-list.settings.heading.label",
+      "default": "As seen in"
+    },
+    {
+      "type": "checkbox",
+      "id": "grayscale",
+      "label": "t:sections.logo-list.settings.grayscale.label",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.logo-list.settings.background.label",
+      "default": "#fff9ee"
+    }
   ],
   "blocks": [
     {
       "type": "logo",
-      "name": "Logo",
+      "name": "t:sections.logo-list.blocks.logo.name",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Logo" },
-        { "type": "text", "id": "name", "label": "Name", "default": "Brand name" },
-        { "type": "url", "id": "link", "label": "Link" }
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.logo-list.blocks.logo.settings.image.label"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "t:sections.logo-list.blocks.logo.settings.name.label",
+          "default": "Brand name"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.logo-list.blocks.logo.settings.link.label"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Logo strip",
+      "name": "t:sections.logo-list.presets.presets__1.name",
       "blocks": [
-        { "type": "logo", "settings": { "name": "Parents Weekly" } },
-        { "type": "logo", "settings": { "name": "Toy Times" } },
-        { "type": "logo", "settings": { "name": "Kids Today" } },
-        { "type": "logo", "settings": { "name": "Play Mag" } },
-        { "type": "logo", "settings": { "name": "Mama Blog" } }
+        {
+          "type": "logo",
+          "settings": {
+            "name": "Parents Weekly"
+          }
+        },
+        {
+          "type": "logo",
+          "settings": {
+            "name": "Toy Times"
+          }
+        },
+        {
+          "type": "logo",
+          "settings": {
+            "name": "Kids Today"
+          }
+        },
+        {
+          "type": "logo",
+          "settings": {
+            "name": "Play Mag"
+          }
+        },
+        {
+          "type": "logo",
+          "settings": {
+            "name": "Mama Blog"
+          }
+        }
       ]
     }
   ]

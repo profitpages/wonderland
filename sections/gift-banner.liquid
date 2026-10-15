@@ -2,7 +2,7 @@
 <section class="section" style="--section-bg: {{ s.background }};" id="gift-{{ section.id }}">
   <div class="container">
     <div class="split-banner{% if s.image_position == 'right' %} split-banner--reverse{% endif %}" style="--banner-bg: {{ s.color }};">
-      <div class="split-banner__media">
+      <div class="split-banner__media{% unless s.image_fit == 'cover' %} split-banner__media--adapt{% endunless %}"{% if s.image != blank %} style="--banner-image-ratio: {{ s.image.aspect_ratio }};"{% endif %}>
         {%- if s.image != blank -%}
           {{ s.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 600, 900, 1200', sizes: '(min-width: 990px) 50vw, 100vw', class: 'split-banner__img' }}
         {%- else -%}
@@ -23,34 +23,120 @@
 
 {% schema %}
 {
-  "name": "Image with text banner",
+  "name": "t:sections.gift-banner.name",
   "class": "section-gift-banner",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Image" },
     {
-      "type": "select", "id": "illustration", "label": "Illustration (when no image)",
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.gift-banner.settings.image.label"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "t:sections.gift-banner.settings.image_fit.label",
       "options": [
-        { "value": "gift", "label": "Gift" },
-        { "value": "bear", "label": "Bear" },
-        { "value": "rocket", "label": "Rocket" },
-        { "value": "blocks", "label": "Blocks" },
-        { "value": "robot", "label": "Robot" }
+        {
+          "value": "adapt",
+          "label": "t:sections.gift-banner.settings.image_fit.options__1.label"
+        },
+        {
+          "value": "cover",
+          "label": "t:sections.gift-banner.settings.image_fit.options__2.label"
+        }
+      ],
+      "default": "adapt"
+    },
+    {
+      "type": "select",
+      "id": "illustration",
+      "label": "t:sections.gift-banner.settings.illustration.label",
+      "options": [
+        {
+          "value": "gift",
+          "label": "t:sections.gift-banner.settings.illustration.options__1.label"
+        },
+        {
+          "value": "bear",
+          "label": "t:sections.gift-banner.settings.illustration.options__2.label"
+        },
+        {
+          "value": "rocket",
+          "label": "t:sections.gift-banner.settings.illustration.options__3.label"
+        },
+        {
+          "value": "blocks",
+          "label": "t:sections.gift-banner.settings.illustration.options__4.label"
+        },
+        {
+          "value": "robot",
+          "label": "t:sections.gift-banner.settings.illustration.options__5.label"
+        }
       ],
       "default": "gift"
     },
     {
-      "type": "select", "id": "image_position", "label": "Image position",
-      "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }],
+      "type": "select",
+      "id": "image_position",
+      "label": "t:sections.gift-banner.settings.image_position.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.gift-banner.settings.image_position.options__1.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.gift-banner.settings.image_position.options__2.label"
+        }
+      ],
       "default": "left"
     },
-    { "type": "text", "id": "eyebrow", "label": "Badge", "default": "Gift giving, simplified" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Find a little something wonderful" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>From first birthdays to just-because surprises, our guide makes choosing feel easy.</p>" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Browse gift ideas" },
-    { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "color", "id": "color", "label": "Banner color", "default": "#c9b7f7" },
-    { "type": "color", "id": "background", "label": "Section background", "default": "#ffffff" }
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.gift-banner.settings.eyebrow.label",
+      "default": "Gift giving, simplified"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.gift-banner.settings.heading.label",
+      "default": "Find a little something wonderful"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.gift-banner.settings.text.label",
+      "default": "<p>From first birthdays to just-because surprises, our guide makes choosing feel easy.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.gift-banner.settings.button_label.label",
+      "default": "Browse gift ideas"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.gift-banner.settings.button_link.label"
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "t:sections.gift-banner.settings.color.label",
+      "default": "#c9b7f7"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.gift-banner.settings.background.label",
+      "default": "#ffffff"
+    }
   ],
-  "presets": [{ "name": "Image with text banner" }]
+  "presets": [
+    {
+      "name": "t:sections.gift-banner.presets.presets__1.name"
+    }
+  ]
 }
 {% endschema %}

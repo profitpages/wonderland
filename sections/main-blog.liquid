@@ -24,13 +24,36 @@
 
 {% schema %}
 {
-  "name": "Blog posts",
+  "name": "t:sections.main-blog.name",
   "class": "section-main-blog",
   "settings": [
-    { "type": "range", "id": "per_page", "label": "Posts per page", "min": 3, "max": 24, "step": 3, "default": 9 },
-    { "type": "checkbox", "id": "show_date", "label": "Show date", "default": true },
-    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": false },
-    { "type": "color", "id": "background", "label": "Background", "default": "#ffffff" }
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "t:sections.main-blog.settings.per_page.label",
+      "min": 3,
+      "max": 24,
+      "step": 3,
+      "default": 9
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "t:sections.main-blog.settings.show_date.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:sections.main-blog.settings.show_author.label",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.main-blog.settings.background.label",
+      "default": "#ffffff"
+    }
   ]
 }
 {% endschema %}

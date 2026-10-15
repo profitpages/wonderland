@@ -48,36 +48,127 @@
 
 {% schema %}
 {
-  "name": "Featured collection",
+  "name": "t:sections.featured-collection.name",
   "class": "section-featured-collection",
   "settings": [
-    { "type": "collection", "id": "collection", "label": "Collection" },
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Fresh from the toybox" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "New adventures this season" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>A joyful little lineup made for bright ideas, busy hands and big backyard stories.</p>" },
-    { "type": "text", "id": "link_label", "label": "Link label", "default": "See all new toys" },
-    { "type": "url", "id": "link", "label": "Link", "info": "Defaults to the collection." },
-    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 16, "step": 1, "default": 4 },
-    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
     {
-      "type": "select", "id": "layout", "label": "Layout",
-      "options": [{ "value": "grid", "label": "Grid" }, { "value": "carousel", "label": "Carousel" }],
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.featured-collection.settings.collection.label"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.featured-collection.settings.kicker.label",
+      "default": "Fresh from the toybox"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.featured-collection.settings.heading.label",
+      "default": "New adventures this season"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.featured-collection.settings.text.label",
+      "default": "<p>A joyful little lineup made for bright ideas, busy hands and big backyard stories.</p>"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.featured-collection.settings.link_label.label",
+      "default": "See all new toys"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.featured-collection.settings.link.label",
+      "info": "t:sections.featured-collection.settings.link.info"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "t:sections.featured-collection.settings.limit.label",
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.featured-collection.settings.columns.label",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.featured-collection.settings.layout.label",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.featured-collection.settings.layout.options__1.label"
+        },
+        {
+          "value": "carousel",
+          "label": "t:sections.featured-collection.settings.layout.options__2.label"
+        }
+      ],
       "default": "grid"
     },
     {
-      "type": "select", "id": "card_layout", "label": "Card style",
+      "type": "select",
+      "id": "card_layout",
+      "label": "t:sections.featured-collection.settings.card_layout.label",
       "options": [
-        { "value": "inline", "label": "Compact (price + Add)" },
-        { "value": "stacked", "label": "Full-width add button" }
+        {
+          "value": "inline",
+          "label": "t:sections.featured-collection.settings.card_layout.options__1.label"
+        },
+        {
+          "value": "stacked",
+          "label": "t:sections.featured-collection.settings.card_layout.options__2.label"
+        }
       ],
       "default": "inline"
     },
-    { "type": "header", "content": "Colors" },
-    { "type": "checkbox", "id": "panel", "label": "Wrap in colored panel", "default": true },
-    { "type": "color", "id": "panel_color", "label": "Panel color", "default": "#ff826f" },
-    { "type": "color", "id": "tint", "label": "Product image background", "default": "#fff4d6" },
-    { "type": "color", "id": "background", "label": "Section background", "default": "#fff3d5" }
+    {
+      "type": "header",
+      "content": "t:sections.featured-collection.settings.header__11.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "panel",
+      "label": "t:sections.featured-collection.settings.panel.label",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "panel_color",
+      "label": "t:sections.featured-collection.settings.panel_color.label",
+      "default": "#ff826f"
+    },
+    {
+      "type": "color",
+      "id": "tint",
+      "label": "t:sections.featured-collection.settings.tint.label",
+      "default": "#fff4d6"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.featured-collection.settings.background.label",
+      "default": "#fff3d5"
+    }
   ],
-  "presets": [{ "name": "Featured collection" }]
+  "presets": [
+    {
+      "name": "t:sections.featured-collection.presets.presets__1.name"
+    }
+  ]
 }
 {% endschema %}

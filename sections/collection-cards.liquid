@@ -96,56 +96,206 @@
 
 {% schema %}
 {
-  "name": "Collection cards",
+  "name": "t:sections.collection-cards.name",
   "class": "section-collection-cards",
   "max_blocks": 24,
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Pick a play path" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "A whole world to explore" },
-    { "type": "richtext", "id": "text", "label": "Side note", "default": "<p>Browse by what sparks their curiosity, then let the adventures begin.</p>" },
-    { "type": "checkbox", "id": "show_tools", "label": "Show filter chips, search and sort", "default": true },
-    { "type": "text", "id": "all_label", "label": "'All' chip label", "default": "All play" },
-    { "type": "color", "id": "background", "label": "Background", "default": "#ffffff" },
-    { "type": "paragraph", "content": "Tip: with no cards added, every collection in your store is shown automatically." }
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.collection-cards.settings.kicker.label",
+      "default": "Pick a play path"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.collection-cards.settings.heading.label",
+      "default": "A whole world to explore"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.collection-cards.settings.text.label",
+      "default": "<p>Browse by what sparks their curiosity, then let the adventures begin.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tools",
+      "label": "t:sections.collection-cards.settings.show_tools.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "t:sections.collection-cards.settings.all_label.label",
+      "default": "All play"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.collection-cards.settings.background.label",
+      "default": "#ffffff"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.collection-cards.settings.paragraph__7.content"
+    }
   ],
   "blocks": [
     {
       "type": "collection",
-      "name": "Collection card",
+      "name": "t:sections.collection-cards.blocks.collection.name",
       "settings": [
-        { "type": "collection", "id": "collection", "label": "Collection" },
-        { "type": "text", "id": "title", "label": "Title", "info": "Defaults to the collection title." },
-        { "type": "text", "id": "tag", "label": "Pill label", "default": "Curious builders" },
-        { "type": "text", "id": "text", "label": "Description", "info": "Defaults to the collection description." },
-        { "type": "text", "id": "group", "label": "Filter chip", "info": "Cards with the same chip label are grouped, e.g. 'Pretend play'." },
-        { "type": "image_picker", "id": "image", "label": "Image", "info": "Replaces the illustration. Transparent PNGs work best." },
         {
-          "type": "select", "id": "illustration", "label": "Illustration",
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.collection-cards.blocks.collection.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.collection-cards.blocks.collection.settings.title.label",
+          "info": "t:sections.collection-cards.blocks.collection.settings.title.info"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "t:sections.collection-cards.blocks.collection.settings.tag.label",
+          "default": "Curious builders"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.collection-cards.blocks.collection.settings.text.label",
+          "info": "t:sections.collection-cards.blocks.collection.settings.text.info"
+        },
+        {
+          "type": "text",
+          "id": "group",
+          "label": "t:sections.collection-cards.blocks.collection.settings.group.label",
+          "info": "t:sections.collection-cards.blocks.collection.settings.group.info"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.collection-cards.blocks.collection.settings.image.label",
+          "info": "t:sections.collection-cards.blocks.collection.settings.image.info"
+        },
+        {
+          "type": "select",
+          "id": "illustration",
+          "label": "t:sections.collection-cards.blocks.collection.settings.illustration.label",
           "options": [
-            { "value": "blocks", "label": "Blocks" },
-            { "value": "rocket", "label": "Rocket" },
-            { "value": "bear", "label": "Bear" },
-            { "value": "ball", "label": "Ball" },
-            { "value": "crayons", "label": "Crayons" },
-            { "value": "gift", "label": "Gift" },
-            { "value": "none", "label": "None" }
+            {
+              "value": "blocks",
+              "label": "t:sections.collection-cards.blocks.collection.settings.illustration.options__1.label"
+            },
+            {
+              "value": "rocket",
+              "label": "t:sections.collection-cards.blocks.collection.settings.illustration.options__2.label"
+            },
+            {
+              "value": "bear",
+              "label": "t:sections.collection-cards.blocks.collection.settings.illustration.options__3.label"
+            },
+            {
+              "value": "ball",
+              "label": "t:sections.collection-cards.blocks.collection.settings.illustration.options__4.label"
+            },
+            {
+              "value": "crayons",
+              "label": "t:sections.collection-cards.blocks.collection.settings.illustration.options__5.label"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.collection-cards.blocks.collection.settings.illustration.options__6.label"
+            },
+            {
+              "value": "none",
+              "label": "t:sections.collection-cards.blocks.collection.settings.illustration.options__7.label"
+            }
           ],
           "default": "blocks"
         },
-        { "type": "color", "id": "color", "label": "Card color", "default": "#c9efff" }
+        {
+          "type": "color",
+          "id": "color",
+          "label": "t:sections.collection-cards.blocks.collection.settings.color.label",
+          "default": "#c9efff"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Collection cards",
+      "name": "t:sections.collection-cards.presets.presets__1.name",
       "blocks": [
-        { "type": "collection", "settings": { "title": "Building & STEM", "tag": "Curious builders", "text": "Stack, click, test and invent bright new ideas.", "group": "Building & STEM", "illustration": "blocks", "color": "#c9efff" } },
-        { "type": "collection", "settings": { "title": "Pretend Play", "tag": "Imagine more", "text": "For tiny chefs, space captains, vets and heroes.", "group": "Pretend play", "illustration": "rocket", "color": "#ffe2a8" } },
-        { "type": "collection", "settings": { "title": "Plush Friends", "tag": "Soft sidekicks", "text": "Cuddly companions for naptime, bedtime and beyond.", "group": "Soft & cuddly", "illustration": "bear", "color": "#f0ddff" } },
-        { "type": "collection", "settings": { "title": "Outdoor Fun", "tag": "Fresh-air fun", "text": "Big backyard energy for every sunny-day explorer.", "group": "Building & STEM", "illustration": "ball", "color": "#c9f3de" } },
-        { "type": "collection", "settings": { "title": "Arts & Crafts", "tag": "Make a mess", "text": "Colour, cut, stamp and make every day brighter.", "group": "Creative time", "illustration": "crayons", "color": "#ffd8d1" } },
-        { "type": "collection", "settings": { "title": "Gifts Under $50", "tag": "Little big surprises", "text": "Wonder-filled gifts that make every budget beam.", "group": "Gifts", "illustration": "gift", "color": "#e4dcff" } }
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Building & STEM",
+            "tag": "Curious builders",
+            "text": "Stack, click, test and invent bright new ideas.",
+            "group": "Building & STEM",
+            "illustration": "blocks",
+            "color": "#c9efff"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Pretend Play",
+            "tag": "Imagine more",
+            "text": "For tiny chefs, space captains, vets and heroes.",
+            "group": "Pretend play",
+            "illustration": "rocket",
+            "color": "#ffe2a8"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Plush Friends",
+            "tag": "Soft sidekicks",
+            "text": "Cuddly companions for naptime, bedtime and beyond.",
+            "group": "Soft & cuddly",
+            "illustration": "bear",
+            "color": "#f0ddff"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Outdoor Fun",
+            "tag": "Fresh-air fun",
+            "text": "Big backyard energy for every sunny-day explorer.",
+            "group": "Building & STEM",
+            "illustration": "ball",
+            "color": "#c9f3de"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Arts & Crafts",
+            "tag": "Make a mess",
+            "text": "Colour, cut, stamp and make every day brighter.",
+            "group": "Creative time",
+            "illustration": "crayons",
+            "color": "#ffd8d1"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Gifts Under $50",
+            "tag": "Little big surprises",
+            "text": "Wonder-filled gifts that make every budget beam.",
+            "group": "Gifts",
+            "illustration": "gift",
+            "color": "#e4dcff"
+          }
+        }
       ]
     }
   ]

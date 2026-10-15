@@ -67,67 +67,279 @@
 
 {% schema %}
 {
-  "name": "Gift finder quiz",
+  "name": "t:sections.gift-finder.name",
   "class": "section-gift-finder",
   "max_blocks": 18,
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Badge", "default": "Gift finder" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Find the perfect present in 3 taps" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell us a little about them and we'll do the rummaging through the toy box.</p>" },
-    { "type": "text", "id": "q_age", "label": "Question 1", "default": "How old are they?" },
-    { "type": "text", "id": "q_interest", "label": "Question 2", "default": "What do they love?" },
-    { "type": "text", "id": "q_budget", "label": "Question 3", "default": "What's your budget?" },
-    { "type": "text", "id": "done_heading", "label": "Final message", "default": "Ta-da! We found some wonderful ideas." },
-    { "type": "text", "id": "button_label", "label": "Results button", "default": "Show my gift ideas" },
-    { "type": "collection", "id": "collection", "label": "Results collection", "info": "Defaults to all products. Filters must be enabled in the Search & Discovery app." },
-    { "type": "color", "id": "card_color", "label": "Card color", "default": "#aee4f5" },
-    { "type": "color", "id": "background", "label": "Section background", "default": "#fff9ee" },
-    { "type": "checkbox", "id": "show_dots", "label": "Polka-dot texture", "default": true }
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.gift-finder.settings.kicker.label",
+      "default": "Gift finder"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.gift-finder.settings.heading.label",
+      "default": "Find the perfect present in 3 taps"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.gift-finder.settings.text.label",
+      "default": "<p>Tell us a little about them and we'll do the rummaging through the toy box.</p>"
+    },
+    {
+      "type": "text",
+      "id": "q_age",
+      "label": "t:sections.gift-finder.settings.q_age.label",
+      "default": "How old are they?"
+    },
+    {
+      "type": "text",
+      "id": "q_interest",
+      "label": "t:sections.gift-finder.settings.q_interest.label",
+      "default": "What do they love?"
+    },
+    {
+      "type": "text",
+      "id": "q_budget",
+      "label": "t:sections.gift-finder.settings.q_budget.label",
+      "default": "What's your budget?"
+    },
+    {
+      "type": "text",
+      "id": "done_heading",
+      "label": "t:sections.gift-finder.settings.done_heading.label",
+      "default": "Ta-da! We found some wonderful ideas."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.gift-finder.settings.button_label.label",
+      "default": "Show my gift ideas"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.gift-finder.settings.collection.label",
+      "info": "t:sections.gift-finder.settings.collection.info"
+    },
+    {
+      "type": "color",
+      "id": "card_color",
+      "label": "t:sections.gift-finder.settings.card_color.label",
+      "default": "#aee4f5"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.gift-finder.settings.background.label",
+      "default": "#fff9ee"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "t:sections.gift-finder.settings.show_dots.label",
+      "default": true
+    }
   ],
   "blocks": [
     {
-      "type": "age", "name": "Answer · Age",
+      "type": "age",
+      "name": "t:sections.gift-finder.blocks.age.name",
       "settings": [
-        { "type": "text", "id": "label", "label": "Label", "default": "3–5 years" },
-        { "type": "text", "id": "emoji", "label": "Emoji", "default": "🧸" },
-        { "type": "text", "id": "param", "label": "Filter parameter", "default": "filter.p.m.custom.age_range=3-5", "info": "Appended to the results URL." },
-        { "type": "color", "id": "color", "label": "Color", "default": "#ffd84d" }
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.gift-finder.blocks.age.settings.label.label",
+          "default": "3–5 years"
+        },
+        {
+          "type": "text",
+          "id": "emoji",
+          "label": "t:sections.gift-finder.blocks.age.settings.emoji.label",
+          "default": "🧸"
+        },
+        {
+          "type": "text",
+          "id": "param",
+          "label": "t:sections.gift-finder.blocks.age.settings.param.label",
+          "default": "filter.p.m.custom.age_range=3-5",
+          "info": "t:sections.gift-finder.blocks.age.settings.param.info"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "t:sections.gift-finder.blocks.age.settings.color.label",
+          "default": "#ffd84d"
+        }
       ]
     },
     {
-      "type": "interest", "name": "Answer · Interest",
+      "type": "interest",
+      "name": "t:sections.gift-finder.blocks.interest.name",
       "settings": [
-        { "type": "text", "id": "label", "label": "Label", "default": "Building & STEM" },
-        { "type": "text", "id": "emoji", "label": "Emoji", "default": "🤖" },
-        { "type": "text", "id": "param", "label": "Filter parameter", "default": "filter.p.product_type=Building" },
-        { "type": "color", "id": "color", "label": "Color", "default": "#9be1c3" }
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.gift-finder.blocks.interest.settings.label.label",
+          "default": "Building & STEM"
+        },
+        {
+          "type": "text",
+          "id": "emoji",
+          "label": "t:sections.gift-finder.blocks.interest.settings.emoji.label",
+          "default": "🤖"
+        },
+        {
+          "type": "text",
+          "id": "param",
+          "label": "t:sections.gift-finder.blocks.interest.settings.param.label",
+          "default": "filter.p.product_type=Building"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "t:sections.gift-finder.blocks.interest.settings.color.label",
+          "default": "#9be1c3"
+        }
       ]
     },
     {
-      "type": "budget", "name": "Answer · Budget",
+      "type": "budget",
+      "name": "t:sections.gift-finder.blocks.budget.name",
       "settings": [
-        { "type": "text", "id": "label", "label": "Label", "default": "Under $25" },
-        { "type": "text", "id": "emoji", "label": "Emoji", "default": "🪙" },
-        { "type": "text", "id": "param", "label": "Filter parameter", "default": "filter.v.price.lte=25" },
-        { "type": "color", "id": "color", "label": "Color", "default": "#c9b7f7" }
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.gift-finder.blocks.budget.settings.label.label",
+          "default": "Under $25"
+        },
+        {
+          "type": "text",
+          "id": "emoji",
+          "label": "t:sections.gift-finder.blocks.budget.settings.emoji.label",
+          "default": "🪙"
+        },
+        {
+          "type": "text",
+          "id": "param",
+          "label": "t:sections.gift-finder.blocks.budget.settings.param.label",
+          "default": "filter.v.price.lte=25"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "t:sections.gift-finder.blocks.budget.settings.color.label",
+          "default": "#c9b7f7"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Gift finder quiz",
+      "name": "t:sections.gift-finder.presets.presets__1.name",
       "blocks": [
-        { "type": "age", "settings": { "label": "0–2 years", "emoji": "🍼", "param": "filter.p.m.custom.age_range=0-2", "color": "#aee4f5" } },
-        { "type": "age", "settings": { "label": "3–5 years", "emoji": "🧸", "param": "filter.p.m.custom.age_range=3-5", "color": "#ffd84d" } },
-        { "type": "age", "settings": { "label": "6–8 years", "emoji": "🚀", "param": "filter.p.m.custom.age_range=6-8", "color": "#9be1c3" } },
-        { "type": "age", "settings": { "label": "9+ years", "emoji": "🧩", "param": "filter.p.m.custom.age_range=9%2B", "color": "#c9b7f7" } },
-        { "type": "interest", "settings": { "label": "Building & STEM", "emoji": "🤖", "param": "filter.p.product_type=Building", "color": "#9be1c3" } },
-        { "type": "interest", "settings": { "label": "Pretend play", "emoji": "👩‍🚀", "param": "filter.p.product_type=Pretend", "color": "#ffb8a9" } },
-        { "type": "interest", "settings": { "label": "Arts & crafts", "emoji": "🖍️", "param": "filter.p.product_type=Arts", "color": "#ffd84d" } },
-        { "type": "interest", "settings": { "label": "Cuddly friends", "emoji": "🐻", "param": "filter.p.product_type=Plush", "color": "#c9b7f7" } },
-        { "type": "budget", "settings": { "label": "Under $25", "emoji": "🪙", "param": "filter.v.price.lte=25", "color": "#aee4f5" } },
-        { "type": "budget", "settings": { "label": "Under $50", "emoji": "🎁", "param": "filter.v.price.lte=50", "color": "#ffd84d" } },
-        { "type": "budget", "settings": { "label": "Treat them!", "emoji": "🌟", "param": "filter.v.price.gte=50", "color": "#ff826f" } }
+        {
+          "type": "age",
+          "settings": {
+            "label": "0–2 years",
+            "emoji": "🍼",
+            "param": "filter.p.m.custom.age_range=0-2",
+            "color": "#aee4f5"
+          }
+        },
+        {
+          "type": "age",
+          "settings": {
+            "label": "3–5 years",
+            "emoji": "🧸",
+            "param": "filter.p.m.custom.age_range=3-5",
+            "color": "#ffd84d"
+          }
+        },
+        {
+          "type": "age",
+          "settings": {
+            "label": "6–8 years",
+            "emoji": "🚀",
+            "param": "filter.p.m.custom.age_range=6-8",
+            "color": "#9be1c3"
+          }
+        },
+        {
+          "type": "age",
+          "settings": {
+            "label": "9+ years",
+            "emoji": "🧩",
+            "param": "filter.p.m.custom.age_range=9%2B",
+            "color": "#c9b7f7"
+          }
+        },
+        {
+          "type": "interest",
+          "settings": {
+            "label": "Building & STEM",
+            "emoji": "🤖",
+            "param": "filter.p.product_type=Building",
+            "color": "#9be1c3"
+          }
+        },
+        {
+          "type": "interest",
+          "settings": {
+            "label": "Pretend play",
+            "emoji": "👩‍🚀",
+            "param": "filter.p.product_type=Pretend",
+            "color": "#ffb8a9"
+          }
+        },
+        {
+          "type": "interest",
+          "settings": {
+            "label": "Arts & crafts",
+            "emoji": "🖍️",
+            "param": "filter.p.product_type=Arts",
+            "color": "#ffd84d"
+          }
+        },
+        {
+          "type": "interest",
+          "settings": {
+            "label": "Cuddly friends",
+            "emoji": "🐻",
+            "param": "filter.p.product_type=Plush",
+            "color": "#c9b7f7"
+          }
+        },
+        {
+          "type": "budget",
+          "settings": {
+            "label": "Under $25",
+            "emoji": "🪙",
+            "param": "filter.v.price.lte=25",
+            "color": "#aee4f5"
+          }
+        },
+        {
+          "type": "budget",
+          "settings": {
+            "label": "Under $50",
+            "emoji": "🎁",
+            "param": "filter.v.price.lte=50",
+            "color": "#ffd84d"
+          }
+        },
+        {
+          "type": "budget",
+          "settings": {
+            "label": "Treat them!",
+            "emoji": "🌟",
+            "param": "filter.v.price.gte=50",
+            "color": "#ff826f"
+          }
+        }
       ]
     }
   ]

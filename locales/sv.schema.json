@@ -1,0 +1,3013 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "Meddelandefält",
+      "settings": {
+        "background": {
+          "label": "Bakgrund"
+        },
+        "text_color": {
+          "label": "Text"
+        },
+        "interval": {
+          "label": "Rotera var"
+        }
+      },
+      "blocks": {
+        "announcement": {
+          "name": "Meddelande",
+          "settings": {
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Länk"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Meddelandefält"
+        }
+      }
+    },
+    "blog-posts": {
+      "name": "Blogginlägg",
+      "settings": {
+        "blog": {
+          "label": "Blogg"
+        },
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "link_label": {
+          "label": "Etikett för Visa alla"
+        },
+        "limit": {
+          "label": "Inlägg"
+        },
+        "show_date": {
+          "label": "Visa datum"
+        },
+        "show_author": {
+          "label": "Visa författare"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Blogginlägg"
+        }
+      }
+    },
+    "cart-drawer": {
+      "name": "Varukorgspanel",
+      "settings": {
+        "title": {
+          "label": "Rubrik"
+        },
+        "empty_link": {
+          "label": "Länk för knappen i tom varukorg"
+        }
+      }
+    },
+    "cart-icon-bubble": {
+      "name": "Varukorgsikon"
+    },
+    "category-tiles": {
+      "name": "Kategorirutor",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "columns": {
+          "label": "Rutor per rad (dator)"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      },
+      "blocks": {
+        "tile": {
+          "name": "Ruta",
+          "settings": {
+            "collection": {
+              "label": "Kollektion"
+            },
+            "label": {
+              "label": "Etikett",
+              "info": "Använder samlingens titel som standard."
+            },
+            "image": {
+              "label": "Bild",
+              "info": "Använder först kollektionsbilden, sedan illustrationen."
+            },
+            "illustration": {
+              "label": "Illustration",
+              "options__1": {
+                "label": "Block"
+              },
+              "options__2": {
+                "label": "Raket"
+              },
+              "options__3": {
+                "label": "Björn"
+              },
+              "options__4": {
+                "label": "Boll"
+              },
+              "options__5": {
+                "label": "Vaxkritor"
+              },
+              "options__6": {
+                "label": "Present"
+              },
+              "options__7": {
+                "label": "Ingen"
+              }
+            },
+            "color": {
+              "label": "Rutans färg"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Kategorirutor"
+        }
+      }
+    },
+    "collapsible-content": {
+      "name": "Utfällbart innehåll",
+      "settings": {
+        "style": {
+          "label": "Stil",
+          "options__1": {
+            "label": "Enkel"
+          },
+          "options__2": {
+            "label": "Inuti ett kort"
+          }
+        },
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "faq_schema": {
+          "label": "Märk upp som FAQ för Google"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Rad",
+          "settings": {
+            "heading": {
+              "label": "Rubrik"
+            },
+            "use_description": {
+              "label": "Använd produktbeskrivning"
+            },
+            "content": {
+              "label": "Innehåll",
+              "info": "Tips: koppla ett produktmetafält med knappen för dynamisk källa."
+            },
+            "page": {
+              "label": "Innehåll från sida"
+            },
+            "open": {
+              "label": "Öppen som standard"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Utfällbart innehåll"
+        }
+      }
+    },
+    "collection-cards": {
+      "name": "Kollektionskort",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Sidanteckning"
+        },
+        "show_tools": {
+          "label": "Visa filtermärken, sök och sortering"
+        },
+        "all_label": {
+          "label": "Etikett för märket ”Alla”"
+        },
+        "background": {
+          "label": "Bakgrund"
+        },
+        "paragraph__7": {
+          "content": "Tips: om inga kort har lagts till visas alla kollektioner i butiken automatiskt."
+        }
+      },
+      "blocks": {
+        "collection": {
+          "name": "Kollektionskort",
+          "settings": {
+            "collection": {
+              "label": "Kollektion"
+            },
+            "title": {
+              "label": "Titel",
+              "info": "Använder samlingens titel som standard."
+            },
+            "tag": {
+              "label": "Etikett i kapsel"
+            },
+            "text": {
+              "label": "Beskrivning",
+              "info": "Använder som standard kollektionsbeskrivningen."
+            },
+            "group": {
+              "label": "Filtermärke",
+              "info": "Kort med samma filtermärke grupperas, till exempel ”Låtsaslek”."
+            },
+            "image": {
+              "label": "Bild",
+              "info": "Ersätter illustrationen. Genomskinliga PNG-bilder fungerar bäst."
+            },
+            "illustration": {
+              "label": "Illustration",
+              "options__1": {
+                "label": "Block"
+              },
+              "options__2": {
+                "label": "Raket"
+              },
+              "options__3": {
+                "label": "Björn"
+              },
+              "options__4": {
+                "label": "Boll"
+              },
+              "options__5": {
+                "label": "Vaxkritor"
+              },
+              "options__6": {
+                "label": "Present"
+              },
+              "options__7": {
+                "label": "Ingen"
+              }
+            },
+            "color": {
+              "label": "Kortets färg"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Kollektionskort"
+        }
+      }
+    },
+    "comparison-table": {
+      "name": "Jämförelsetabell",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "rows": {
+          "label": "Radetiketter",
+          "info": "En per rad. Värdena för varje kolumn följer samma ordning."
+        },
+        "highlight_label": {
+          "label": "Markering av framhävd kolumn"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Kolumn",
+          "settings": {
+            "product": {
+              "label": "Produkt"
+            },
+            "title": {
+              "label": "Titel",
+              "info": "Använder produktens titel som standard."
+            },
+            "image": {
+              "label": "Bild"
+            },
+            "illustration": {
+              "label": "Illustration (utan bild)",
+              "options__1": {
+                "label": "Block"
+              },
+              "options__2": {
+                "label": "Raket"
+              },
+              "options__3": {
+                "label": "Björn"
+              },
+              "options__4": {
+                "label": "Boll"
+              },
+              "options__5": {
+                "label": "Vaxkritor"
+              },
+              "options__6": {
+                "label": "Present"
+              }
+            },
+            "values": {
+              "label": "Värden",
+              "info": "En per rad. Skriv ja/nej för bock- och kryssikoner."
+            },
+            "highlight": {
+              "label": "Framhäv den här kolumnen"
+            },
+            "color": {
+              "label": "Kolumnens färg"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Jämförelsetabell"
+        }
+      }
+    },
+    "contact-form": {
+      "name": "Kontaktformulär",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Kontaktformulär"
+        }
+      }
+    },
+    "countdown": {
+      "name": "Nedräkningsbanner",
+      "settings": {
+        "end_date": {
+          "label": "Slutdatum",
+          "info": "Format: ÅÅÅÅ-MM-DD"
+        },
+        "end_time": {
+          "label": "Sluttid",
+          "info": "24-timmarsformat HH:MM, enligt butikens tidszon"
+        },
+        "when_expired": {
+          "label": "När timern är slut",
+          "options__1": {
+            "label": "Dölj sektionen"
+          },
+          "options__2": {
+            "label": "Visa ett meddelande"
+          }
+        },
+        "expired_text": {
+          "label": "Meddelande när tiden gått ut"
+        },
+        "eyebrow": {
+          "label": "Märke"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Knapptext"
+        },
+        "button_link": {
+          "label": "Knapplänk"
+        },
+        "color": {
+          "label": "Bannerfärg"
+        },
+        "background": {
+          "label": "Sektionsbakgrund"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Nedräkningsbanner"
+        }
+      }
+    },
+    "cta-banner": {
+      "name": "Uppmaning till handling",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "add_to_cart": {
+          "label": "På produktsidor lägger knappen produkten i varukorgen"
+        },
+        "button_label": {
+          "label": "Knapptext",
+          "info": "På produktsidor används ”Lägg till [product] i varukorgen” som standard."
+        },
+        "button_link": {
+          "label": "Knapplänk"
+        },
+        "color": {
+          "label": "Bannerfärg"
+        },
+        "text_color": {
+          "label": "Textfärg"
+        },
+        "background": {
+          "label": "Sektionsbakgrund"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Uppmaning till handling"
+        }
+      }
+    },
+    "custom-liquid": {
+      "name": "Anpassad Liquid",
+      "settings": {
+        "custom_liquid": {
+          "label": "Anpassad Liquid",
+          "info": "Lägg till appkodsnuttar eller annan Liquid-kod."
+        },
+        "contain": {
+          "label": "Håll dig inom sidbredden"
+        },
+        "no_padding": {
+          "label": "Ta bort sektionsavstånd"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Anpassad Liquid"
+        }
+      }
+    },
+    "feature-cards": {
+      "name": "Funktionskort",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "columns": {
+          "label": "Kort per rad (dator)"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      },
+      "blocks": {
+        "card": {
+          "name": "Kort",
+          "settings": {
+            "icon": {
+              "label": "Ikon",
+              "options__1": {
+                "label": "Glitter"
+              },
+              "options__2": {
+                "label": "Hjärta"
+              },
+              "options__3": {
+                "label": "Present"
+              },
+              "options__4": {
+                "label": "Skydd"
+              },
+              "options__5": {
+                "label": "Glödlampa"
+              },
+              "options__6": {
+                "label": "Hand"
+              },
+              "options__7": {
+                "label": "Klocka"
+              },
+              "options__8": {
+                "label": "Leende"
+              },
+              "options__9": {
+                "label": "Lastbil"
+              },
+              "options__10": {
+                "label": "Löv"
+              },
+              "options__11": {
+                "label": "Stjärna"
+              }
+            },
+            "icon_image": {
+              "label": "Anpassad ikonbild"
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "color": {
+              "label": "Kortets färg"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Funktionskort"
+        }
+      }
+    },
+    "featured-collection": {
+      "name": "Utvald kollektion",
+      "settings": {
+        "collection": {
+          "label": "Kollektion"
+        },
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "link_label": {
+          "label": "Länktext"
+        },
+        "link": {
+          "label": "Länk",
+          "info": "Standard är samlingen."
+        },
+        "limit": {
+          "label": "Produkter"
+        },
+        "columns": {
+          "label": "Kolumner (dator)"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Rutnät"
+          },
+          "options__2": {
+            "label": "Karusell"
+          }
+        },
+        "card_layout": {
+          "label": "Kortstil",
+          "options__1": {
+            "label": "Kompakt (pris + Lägg till)"
+          },
+          "options__2": {
+            "label": "Knapp för att lägga till i full bredd"
+          }
+        },
+        "header__11": {
+          "content": "Färger"
+        },
+        "panel": {
+          "label": "Omslut med färgad panel"
+        },
+        "panel_color": {
+          "label": "Panelfärg"
+        },
+        "tint": {
+          "label": "Produktbildens bakgrund"
+        },
+        "background": {
+          "label": "Sektionsbakgrund"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Utvald kollektion"
+        }
+      }
+    },
+    "featured-product": {
+      "name": "Utvald produkt",
+      "settings": {
+        "product": {
+          "label": "Produkt"
+        },
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "badge": {
+          "label": "Rund dekal på bilden"
+        },
+        "pill": {
+          "label": "Etikett i kapsel"
+        },
+        "pill_color": {
+          "label": "Pillerfärg"
+        },
+        "show_description": {
+          "label": "Visa beskrivning"
+        },
+        "gallery_bg": {
+          "label": "Galleribakgrund"
+        },
+        "background": {
+          "label": "Sektionsbakgrund"
+        },
+        "show_dots": {
+          "label": "Prickmönster"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Utvald produkt"
+        }
+      }
+    },
+    "footer": {
+      "name": "Sidfot",
+      "settings": {
+        "background": {
+          "label": "Bakgrund"
+        },
+        "brand_copy": {
+          "label": "Varumärkestext"
+        },
+        "bottom_text": {
+          "label": "Nedersta rad"
+        },
+        "show_policies": {
+          "label": "Visa länkar till policyer"
+        },
+        "show_payment_icons": {
+          "label": "Visa betalningsikoner"
+        }
+      },
+      "blocks": {
+        "menu": {
+          "name": "Meny",
+          "settings": {
+            "heading": {
+              "label": "Rubrik"
+            },
+            "menu": {
+              "label": "Meny"
+            }
+          }
+        },
+        "social": {
+          "name": "Sociala länkar",
+          "settings": {
+            "heading": {
+              "label": "Rubrik"
+            },
+            "paragraph__2": {
+              "content": "Lägg till dina sociala länkar under Temainställningar › Sociala medier."
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "heading": {
+              "label": "Rubrik"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      }
+    },
+    "gift-banner": {
+      "name": "Banner med bild och text",
+      "settings": {
+        "image": {
+          "label": "Bild"
+        },
+        "image_fit": {
+          "label": "Bildstorlek",
+          "options__1": {
+            "label": "Anpassa till bilden (visa hela fotot)"
+          },
+          "options__2": {
+            "label": "Fyll ramen (beskär)"
+          }
+        },
+        "illustration": {
+          "label": "Illustration (utan bild)",
+          "options__1": {
+            "label": "Present"
+          },
+          "options__2": {
+            "label": "Björn"
+          },
+          "options__3": {
+            "label": "Raket"
+          },
+          "options__4": {
+            "label": "Block"
+          },
+          "options__5": {
+            "label": "Robot"
+          }
+        },
+        "image_position": {
+          "label": "Bildposition",
+          "options__1": {
+            "label": "Vänster"
+          },
+          "options__2": {
+            "label": "Höger"
+          }
+        },
+        "eyebrow": {
+          "label": "Märke"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Knapptext"
+        },
+        "button_link": {
+          "label": "Knapplänk"
+        },
+        "color": {
+          "label": "Bannerfärg"
+        },
+        "background": {
+          "label": "Sektionsbakgrund"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Banner med bild och text"
+        }
+      }
+    },
+    "gift-finder": {
+      "name": "Presentguide-quiz",
+      "settings": {
+        "kicker": {
+          "label": "Märke"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "q_age": {
+          "label": "Fråga 1"
+        },
+        "q_interest": {
+          "label": "Fråga 2"
+        },
+        "q_budget": {
+          "label": "Fråga 3"
+        },
+        "done_heading": {
+          "label": "Slutligt meddelande"
+        },
+        "button_label": {
+          "label": "Resultatknapp"
+        },
+        "collection": {
+          "label": "Resultatkollektion",
+          "info": "Använder som standard alla produkter. Filter måste vara aktiverade i appen Search & Discovery."
+        },
+        "card_color": {
+          "label": "Kortets färg"
+        },
+        "background": {
+          "label": "Sektionsbakgrund"
+        },
+        "show_dots": {
+          "label": "Prickmönster"
+        }
+      },
+      "blocks": {
+        "age": {
+          "name": "Svar · Ålder",
+          "settings": {
+            "label": {
+              "label": "Etikett"
+            },
+            "emoji": {
+              "label": "Emoji"
+            },
+            "param": {
+              "label": "Filterparameter",
+              "info": "Läggs till i resultatens URL."
+            },
+            "color": {
+              "label": "Färg"
+            }
+          }
+        },
+        "interest": {
+          "name": "Svar · Intresse",
+          "settings": {
+            "label": {
+              "label": "Etikett"
+            },
+            "emoji": {
+              "label": "Emoji"
+            },
+            "param": {
+              "label": "Filterparameter"
+            },
+            "color": {
+              "label": "Färg"
+            }
+          }
+        },
+        "budget": {
+          "name": "Svar · Budget",
+          "settings": {
+            "label": {
+              "label": "Etikett"
+            },
+            "emoji": {
+              "label": "Emoji"
+            },
+            "param": {
+              "label": "Filterparameter"
+            },
+            "color": {
+              "label": "Färg"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Presentguide-quiz"
+        }
+      }
+    },
+    "header": {
+      "name": "Sidhuvud",
+      "settings": {
+        "menu": {
+          "label": "Meny",
+          "info": "Om ingen meny har valts visas länkarna Hem och Handla allt automatiskt."
+        },
+        "header__2": {
+          "content": "Länk till kollektioner"
+        },
+        "show_collections_link": {
+          "label": "Visa alltid en länk till kollektioner",
+          "info": "Länkar till sidan med dina kollektioner även om menyn saknar länken. Döljs automatiskt om menyn redan länkar dit."
+        },
+        "collections_label": {
+          "label": "Etikett"
+        },
+        "collections_link": {
+          "label": "Länk",
+          "info": "Standard är sidan med dina kollektioner (/collections)."
+        },
+        "header__6": {
+          "content": "Stil"
+        },
+        "sticky": {
+          "label": "Klistrat sidhuvud"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      }
+    },
+    "hero": {
+      "name": "Lekfull hero",
+      "settings": {
+        "eyebrow": {
+          "label": "Märke"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Primär knapptext"
+        },
+        "button_link": {
+          "label": "Primär knapplänk"
+        },
+        "button2_label": {
+          "label": "Sekundär knapptext"
+        },
+        "button2_link": {
+          "label": "Sekundär knapplänk"
+        },
+        "header__8": {
+          "content": "Illustration"
+        },
+        "image": {
+          "label": "Bild",
+          "info": "Ersätter den illustrerade leksaksscenen. PNG-bilder med genomskinlig bakgrund passar bra."
+        },
+        "header__10": {
+          "content": "Färger"
+        },
+        "background": {
+          "label": "Bakgrund"
+        },
+        "text_color": {
+          "label": "Text"
+        },
+        "show_dots": {
+          "label": "Prickmönster"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Lekfull hero"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "Bild med text",
+      "settings": {
+        "image": {
+          "label": "Bild"
+        },
+        "image_2": {
+          "label": "Andra fotot (polaroid ovanpå)"
+        },
+        "illustration": {
+          "label": "Illustration (utan bild)",
+          "options__1": {
+            "label": "Block"
+          },
+          "options__2": {
+            "label": "Raket"
+          },
+          "options__3": {
+            "label": "Björn"
+          },
+          "options__4": {
+            "label": "Boll"
+          },
+          "options__5": {
+            "label": "Vaxkritor"
+          },
+          "options__6": {
+            "label": "Present"
+          }
+        },
+        "sticker": {
+          "label": "Rund klistermärkning"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Öppen (utan kort)"
+          },
+          "options__2": {
+            "label": "I ett färgat kort"
+          }
+        },
+        "image_position": {
+          "label": "Bildposition",
+          "options__1": {
+            "label": "Vänster"
+          },
+          "options__2": {
+            "label": "Höger"
+          }
+        },
+        "image_ratio": {
+          "label": "Bildform",
+          "options__1": {
+            "label": "Liggande"
+          },
+          "options__2": {
+            "label": "Kvadratisk"
+          },
+          "options__3": {
+            "label": "Stående"
+          }
+        },
+        "card_color": {
+          "label": "Bakgrundsfärg för kort/bild"
+        },
+        "background": {
+          "label": "Sektionsbakgrund"
+        }
+      },
+      "blocks": {
+        "pill": {
+          "name": "Märke",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "kicker": {
+          "name": "Överrubrik",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "heading": {
+          "name": "Rubrik",
+          "settings": {
+            "heading": {
+              "label": "Rubrik"
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "checklist": {
+          "name": "Checklista",
+          "settings": {
+            "items": {
+              "label": "Objekt (ett per rad)"
+            }
+          }
+        },
+        "quote": {
+          "name": "Citat",
+          "settings": {
+            "quote": {
+              "label": "Citat"
+            },
+            "author": {
+              "label": "Författare"
+            }
+          }
+        },
+        "buttons": {
+          "name": "Knappar",
+          "settings": {
+            "label": {
+              "label": "Knapptext"
+            },
+            "link": {
+              "label": "Knapplänk"
+            },
+            "style": {
+              "label": "Knappfärg",
+              "options__1": {
+                "label": "Korall"
+              },
+              "options__2": {
+                "label": "Gul"
+              },
+              "options__3": {
+                "label": "Vit"
+              }
+            },
+            "label2": {
+              "label": "Etikett för andra knappen"
+            },
+            "link2": {
+              "label": "Länk för andra knappen"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Bild med text"
+        }
+      }
+    },
+    "logo-list": {
+      "name": "Logofält",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "grayscale": {
+          "label": "Visa logotyper i grått tills man håller pekaren över dem"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      },
+      "blocks": {
+        "logo": {
+          "name": "Logotyp",
+          "settings": {
+            "image": {
+              "label": "Logotyp"
+            },
+            "name": {
+              "label": "Namn"
+            },
+            "link": {
+              "label": "Länk"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Logofält"
+        }
+      }
+    },
+    "main-404": {
+      "name": "404-sida",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      }
+    },
+    "main-account": {
+      "name": "Konto"
+    },
+    "main-addresses": {
+      "name": "Adresser"
+    },
+    "main-article": {
+      "name": "Blogginlägg",
+      "settings": {
+        "show_author": {
+          "label": "Visa författare"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "Blogginlägg",
+      "settings": {
+        "per_page": {
+          "label": "Inlägg per sida"
+        },
+        "show_date": {
+          "label": "Visa datum"
+        },
+        "show_author": {
+          "label": "Visa författare"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "Varukorg",
+      "settings": {
+        "show_express": {
+          "label": "Visa knappar för expressbetalning"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      }
+    },
+    "main-collection": {
+      "name": "Produkt rutnät",
+      "settings": {
+        "per_page": {
+          "label": "Produkter per sida"
+        },
+        "columns": {
+          "label": "Kolumner (dator)"
+        },
+        "card_layout": {
+          "label": "Kortstil",
+          "options__1": {
+            "label": "Kompakt (pris + Lägg till)"
+          },
+          "options__2": {
+            "label": "Knapp för att lägga till i full bredd"
+          }
+        },
+        "enable_filters": {
+          "label": "Aktivera filter",
+          "info": "Konfigurera filter med appen Shopify Search & Discovery (t.ex. ålder, pris, produkttyp)."
+        },
+        "enable_sorting": {
+          "label": "Aktivera sortering"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      }
+    },
+    "main-login": {
+      "name": "Logga in"
+    },
+    "main-order": {
+      "name": "Beställning"
+    },
+    "main-page": {
+      "name": "Sidinnehåll",
+      "settings": {
+        "show_title": {
+          "label": "Visa sidtitel",
+          "info": "Stäng av om en sidhero-sektion visar titeln."
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      }
+    },
+    "main-password-reset": {
+      "name": "Lösenordsformulär"
+    },
+    "main-password": {
+      "name": "Lösenordssida",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      }
+    },
+    "main-product": {
+      "name": "Produktinformation",
+      "settings": {
+        "show_breadcrumb": {
+          "label": "Visa sökväg"
+        },
+        "enable_zoom": {
+          "label": "Aktivera bildzoom"
+        },
+        "enable_sticky": {
+          "label": "Fäst köpknapp",
+          "info": "Visas när huvudknappen har rullat ut ur vyn."
+        },
+        "gallery_bg": {
+          "label": "Galleribakgrund"
+        },
+        "background": {
+          "label": "Sektionsbakgrund"
+        }
+      },
+      "blocks": {
+        "badges": {
+          "name": "Märken",
+          "settings": {
+            "text": {
+              "label": "Anpassat märke"
+            },
+            "color": {
+              "label": "Märkets färg"
+            },
+            "show_age": {
+              "label": "Visa åldersmärke",
+              "info": "Från produktens metafield custom.age_range (t.ex. ”6+”)."
+            },
+            "show_type": {
+              "label": "Visa produkttyp"
+            }
+          }
+        },
+        "title": {
+          "name": "Titel"
+        },
+        "rating": {
+          "name": "Betyg"
+        },
+        "description": {
+          "name": "Kort beskrivning",
+          "settings": {
+            "text": {
+              "label": "Text",
+              "info": "Anslut till ett metafield eller lämna tomt för att använda början av produktbeskrivningen."
+            },
+            "words": {
+              "label": "Ord från beskrivningen"
+            }
+          }
+        },
+        "price": {
+          "name": "Pris"
+        },
+        "variant_picker": {
+          "name": "Variantväljare"
+        },
+        "quantity_breaks": {
+          "name": "Kvantitetsrabatter",
+          "settings": {
+            "heading": {
+              "label": "Rubrik"
+            },
+            "paragraph__2": {
+              "content": "Visar nivåerna du har konfigurerat i Profit Pages → Paketerbjudanden → Kvantitetsrabatter. Döljs för produkter utan en regel."
+            }
+          }
+        },
+        "bundle": {
+          "name": "Köps tillsammans",
+          "settings": {
+            "heading": {
+              "label": "Rubrik"
+            },
+            "paragraph__2": {
+              "content": "Visar paketet du har konfigurerat i Profit Pages → Paketerbjudanden → Köps tillsammans. Döljs för produkter utan paket."
+            }
+          }
+        },
+        "inventory": {
+          "name": "Lagerstatus",
+          "settings": {
+            "threshold": {
+              "label": "Lågt lager under"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Köpknappar",
+          "settings": {
+            "show_dynamic_checkout": {
+              "label": "Visa knappen ”Köp nu”"
+            },
+            "show_wishlist": {
+              "label": "Visa önskelisteknapp"
+            },
+            "micro_copy": {
+              "label": "Text under knapparna"
+            }
+          }
+        },
+        "trust": {
+          "name": "Mini trust list",
+          "settings": {
+            "line_1": {
+              "label": "Rad 1"
+            },
+            "line_2": {
+              "label": "Rad 2"
+            },
+            "line_3": {
+              "label": "Rad 3"
+            }
+          }
+        },
+        "collapsible": {
+          "name": "Utfällbar rad",
+          "settings": {
+            "heading": {
+              "label": "Rubrik"
+            },
+            "content": {
+              "label": "Innehåll"
+            },
+            "page": {
+              "label": "Innehåll från sida"
+            }
+          }
+        },
+        "share": {
+          "name": "Dela"
+        },
+        "custom_liquid": {
+          "name": "Anpassad Liquid",
+          "settings": {
+            "custom_liquid": {
+              "label": "Anpassad Liquid"
+            }
+          }
+        },
+        "benefit_list": {
+          "name": "Fördelar med emoji",
+          "settings": {
+            "source": {
+              "label": "Fördelar",
+              "options__1": {
+                "label": "Produktens höjdpunkter, annars listan nedan"
+              },
+              "options__2": {
+                "label": "Alltid listan nedan"
+              }
+            },
+            "items": {
+              "label": "Lista",
+              "info": "En per rad. Börja raden med en emoji om du vill använda den som markör."
+            },
+            "marker": {
+              "label": "Markör",
+              "options__1": {
+                "label": "Emoji i början av raden"
+              },
+              "options__2": {
+                "label": "Bockmarkering"
+              },
+              "options__3": {
+                "label": "Punkt"
+              }
+            }
+          }
+        },
+        "urgency": {
+          "name": "Brådskande text",
+          "settings": {
+            "paragraph__1": {
+              "content": "Bara verklig brådska: en nedräkning till dagens sista tid för utskick eller en egen sanningsenlig rad. Hitta aldrig på lagersaldo eller antal besökare."
+            },
+            "mode": {
+              "label": "Visa",
+              "options__1": {
+                "label": "Nedräkning till sista utskickstid"
+              },
+              "options__2": {
+                "label": "Min egen rad"
+              }
+            },
+            "cutoff_hour": {
+              "label": "Sista utskickstid (butikens tid, timme)"
+            },
+            "weekdays_only": {
+              "label": "Skicka bara ut på vardagar"
+            },
+            "before_text": {
+              "label": "Före sista utskickstiden",
+              "info": "[time] blir nedräkningen."
+            },
+            "after_text": {
+              "label": "Efter sista utskickstiden"
+            },
+            "text": {
+              "label": "Min egen rad"
+            },
+            "icon": {
+              "label": "Ikon",
+              "options__1": {
+                "label": "Klocka"
+              },
+              "options__2": {
+                "label": "Leverans"
+              },
+              "options__3": {
+                "label": "Låda"
+              },
+              "options__4": {
+                "label": "Blixt"
+              },
+              "options__5": {
+                "label": "Present"
+              },
+              "options__6": {
+                "label": "Glitter"
+              }
+            }
+          }
+        },
+        "discount_code": {
+          "name": "Klickbar rabatt",
+          "settings": {
+            "paragraph__1": {
+              "content": "Skapa rabattkoden först i Shopify-admin › Rabatter. När kunden trycker på knappen kopieras koden och används i kassan."
+            },
+            "code": {
+              "label": "Rabattkod"
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "text": {
+              "label": "Rad"
+            },
+            "button_label": {
+              "label": "Knapptext"
+            },
+            "applied_label": {
+              "label": "Etikett när rabatten har använts"
+            }
+          }
+        },
+        "checkpoints": {
+          "name": "Leveranssteg",
+          "settings": {
+            "paragraph__1": {
+              "content": "Datumen räknas från i dag i butikens tidszon. Ange dina faktiska tider för utskick och leverans."
+            },
+            "ship_days": {
+              "label": "Dagar till utskick"
+            },
+            "min_days": {
+              "label": "Levereras efter minst (dagar)"
+            },
+            "max_days": {
+              "label": "Levereras efter högst (dagar)"
+            },
+            "skip_weekends": {
+              "label": "Räkna bara vardagar"
+            },
+            "ordered_label": {
+              "label": "Första steget"
+            },
+            "shipped_label": {
+              "label": "Andra steget"
+            },
+            "delivered_label": {
+              "label": "Tredje steget"
+            }
+          }
+        },
+        "quantity": {
+          "name": "Kvantitetsväljare",
+          "settings": {
+            "paragraph__1": {
+              "content": "När det här blocket används döljs kvantitetsväljaren i Köpknappar automatiskt."
+            },
+            "label": {
+              "label": "Etikett"
+            }
+          }
+        }
+      }
+    },
+    "main-register": {
+      "name": "Registrera dig"
+    },
+    "main-search": {
+      "name": "Sökresultat",
+      "settings": {
+        "per_page": {
+          "label": "Resultat per sida"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      }
+    },
+    "main-wishlist": {
+      "name": "Önskelista",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      }
+    },
+    "marquee": {
+      "name": "Rullande text",
+      "settings": {
+        "label": {
+          "label": "Tillgängligt namn"
+        },
+        "separator": {
+          "label": "Avskiljare"
+        },
+        "speed": {
+          "label": "Loopens varaktighet (högre = långsammare)"
+        },
+        "direction": {
+          "label": "Riktning",
+          "options__1": {
+            "label": "Vänster"
+          },
+          "options__2": {
+            "label": "Höger"
+          }
+        },
+        "tilt": {
+          "label": "Lekfull lutning"
+        },
+        "background": {
+          "label": "Bandfärg"
+        },
+        "text_color": {
+          "label": "Text"
+        },
+        "separator_color": {
+          "label": "Avdelarfärg"
+        },
+        "section_background": {
+          "label": "Sektionsbakgrund"
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Länk"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Rullande text"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "Flera kolumner",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "heading_align": {
+          "label": "Rubrikjustering",
+          "options__1": {
+            "label": "Vänster"
+          },
+          "options__2": {
+            "label": "Mitten"
+          }
+        },
+        "columns": {
+          "label": "Kolumner (dator)"
+        },
+        "style": {
+          "label": "Stil",
+          "options__1": {
+            "label": "Färgade kort"
+          },
+          "options__2": {
+            "label": "Inramade bilder"
+          },
+          "options__3": {
+            "label": "Enkel"
+          }
+        },
+        "image_shape": {
+          "label": "Bildform",
+          "options__1": {
+            "label": "Liggande"
+          },
+          "options__2": {
+            "label": "Kvadratisk"
+          },
+          "options__3": {
+            "label": "Cirkel"
+          }
+        },
+        "text_align": {
+          "label": "Textjustering",
+          "options__1": {
+            "label": "Vänster"
+          },
+          "options__2": {
+            "label": "Mitten"
+          }
+        },
+        "swipe_mobile": {
+          "label": "Svep på mobil"
+        },
+        "button_label": {
+          "label": "Knapptext"
+        },
+        "button_link": {
+          "label": "Knapplänk"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Kolumn",
+          "settings": {
+            "image": {
+              "label": "Bild"
+            },
+            "illustration": {
+              "label": "Illustration (utan bild)",
+              "options__1": {
+                "label": "Block"
+              },
+              "options__2": {
+                "label": "Raket"
+              },
+              "options__3": {
+                "label": "Björn"
+              },
+              "options__4": {
+                "label": "Boll"
+              },
+              "options__5": {
+                "label": "Vaxkritor"
+              },
+              "options__6": {
+                "label": "Present"
+              }
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link_label": {
+              "label": "Länktext"
+            },
+            "link": {
+              "label": "Länk"
+            },
+            "color": {
+              "label": "Kortets färg"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Flera kolumner"
+        }
+      }
+    },
+    "multirow": {
+      "name": "Flera rader",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "alternate": {
+          "label": "Växla bildsida för varje rad"
+        },
+        "image_first": {
+          "label": "Börja med bilden till vänster"
+        },
+        "image_ratio": {
+          "label": "Bildform",
+          "options__1": {
+            "label": "Liggande"
+          },
+          "options__2": {
+            "label": "Kvadratisk"
+          },
+          "options__3": {
+            "label": "Stående"
+          }
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Rad",
+          "settings": {
+            "image": {
+              "label": "Bild"
+            },
+            "illustration": {
+              "label": "Illustration (utan bild)",
+              "options__1": {
+                "label": "Block"
+              },
+              "options__2": {
+                "label": "Raket"
+              },
+              "options__3": {
+                "label": "Björn"
+              },
+              "options__4": {
+                "label": "Boll"
+              },
+              "options__5": {
+                "label": "Vaxkritor"
+              },
+              "options__6": {
+                "label": "Present"
+              }
+            },
+            "sticker": {
+              "label": "Rund klistermärkning",
+              "info": "Kort, t.ex. ”Miljö!”"
+            },
+            "kicker": {
+              "label": "Överrubrik"
+            },
+            "heading": {
+              "label": "Rubrik"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "button_label": {
+              "label": "Knapptext"
+            },
+            "button_link": {
+              "label": "Knapplänk"
+            },
+            "button_style": {
+              "label": "Knappfärg",
+              "options__1": {
+                "label": "Korall"
+              },
+              "options__2": {
+                "label": "Gul"
+              },
+              "options__3": {
+                "label": "Vit"
+              }
+            },
+            "color": {
+              "label": "Radfärg"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Flera rader"
+        }
+      }
+    },
+    "newsletter": {
+      "name": "Nyhetsbrev",
+      "settings": {
+        "style": {
+          "label": "Stil",
+          "options__1": {
+            "label": "Helfältsband (centrerat)"
+          },
+          "options__2": {
+            "label": "Rundat kort"
+          }
+        },
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Knapptext"
+        },
+        "background": {
+          "label": "Sektionsbakgrund"
+        },
+        "card_color": {
+          "label": "Kortfärg (kortstil)"
+        },
+        "paragraph__8": {
+          "content": "Prenumeranter läggs till bland kunder med taggen ”newsletter” och godkänner marknadsföring."
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Nyhetsbrev"
+        }
+      }
+    },
+    "page-hero": {
+      "name": "Sidhero",
+      "settings": {
+        "use_resource": {
+          "label": "Använd automatiskt titeln på kollektionen, bloggen eller sidan"
+        },
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "image": {
+          "label": "Bild"
+        },
+        "illustration": {
+          "label": "Illustration (utan bild)",
+          "options__1": {
+            "label": "Block"
+          },
+          "options__2": {
+            "label": "Raket"
+          },
+          "options__3": {
+            "label": "Björn"
+          },
+          "options__4": {
+            "label": "Boll"
+          },
+          "options__5": {
+            "label": "Vaxkritor"
+          },
+          "options__6": {
+            "label": "Present"
+          },
+          "options__7": {
+            "label": "Ingen"
+          }
+        },
+        "show_breadcrumb": {
+          "label": "Visa sökväg"
+        },
+        "card_color": {
+          "label": "Kortets färg"
+        },
+        "background": {
+          "label": "Sektionsbakgrund"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Sidhero"
+        }
+      }
+    },
+    "predictive-search": {
+      "name": "Prediktiv sökning"
+    },
+    "product-recommendations": {
+      "name": "Produktrekommendationer",
+      "settings": {
+        "intent": {
+          "label": "Typ",
+          "info": "Kompletterande produkter väljs i appen Shopify Search & Discovery.",
+          "options__1": {
+            "label": "Relaterade (du kanske också gillar)"
+          },
+          "options__2": {
+            "label": "Kompletterande (Fortsätt äventyret)"
+          }
+        },
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "limit": {
+          "label": "Produkter"
+        },
+        "columns": {
+          "label": "Kolumner (rutnät)"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Rutnät"
+          },
+          "options__2": {
+            "label": "Karusell"
+          }
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      }
+    },
+    "product-reviews": {
+      "name": "Produktrecensioner",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "summary_color": {
+          "label": "Färg på sammanfattningskort"
+        },
+        "background": {
+          "label": "Bakgrund"
+        },
+        "paragraph__5": {
+          "content": "Installera en recensionsapp och lägg sedan till dess block här. Betygssammanfattningen läser standardmetafields för recensioner."
+        }
+      },
+      "blocks": {
+        "review": {
+          "name": "Utvald recension",
+          "settings": {
+            "name": {
+              "label": "Namn"
+            },
+            "quote": {
+              "label": "Recension"
+            },
+            "stars": {
+              "label": "Stjärnor"
+            },
+            "detail": {
+              "label": "Detalj"
+            }
+          }
+        }
+      }
+    },
+    "product-tabs": {
+      "name": "Produktflikar",
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "limit": {
+          "label": "Produkter per flik"
+        },
+        "columns": {
+          "label": "Kolumner (dator)"
+        },
+        "show_search": {
+          "label": "Visa snabbsökning"
+        },
+        "view_all_label": {
+          "label": "Knappen Visa alla"
+        },
+        "view_all_link": {
+          "label": "Länken Visa alla"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Flik",
+          "settings": {
+            "collection": {
+              "label": "Kollektion"
+            },
+            "label": {
+              "label": "Fliknamn",
+              "info": "Använder samlingens titel som standard."
+            },
+            "tint": {
+              "label": "Bildbakgrund"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Produktflikar"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "Formaterad text",
+      "settings": {
+        "alignment": {
+          "label": "Justering",
+          "options__1": {
+            "label": "Vänster"
+          },
+          "options__2": {
+            "label": "Mitten"
+          }
+        },
+        "width": {
+          "label": "Maximal bredd"
+        },
+        "card": {
+          "label": "Visa som kort"
+        },
+        "card_color": {
+          "label": "Kortets färg"
+        },
+        "background": {
+          "label": "Bakgrund"
+        },
+        "show_dots": {
+          "label": "Prickmönster"
+        }
+      },
+      "blocks": {
+        "kicker": {
+          "name": "Överrubrik",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "pill": {
+          "name": "Märke",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "heading": {
+          "name": "Rubrik",
+          "settings": {
+            "heading": {
+              "label": "Rubrik"
+            },
+            "size": {
+              "label": "Storlek",
+              "options__1": {
+                "label": "Sektion"
+              },
+              "options__2": {
+                "label": "Stor visning"
+              }
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "buttons": {
+          "name": "Knappar",
+          "settings": {
+            "label": {
+              "label": "Knapptext"
+            },
+            "link": {
+              "label": "Knapplänk"
+            },
+            "style": {
+              "label": "Knappfärg",
+              "options__1": {
+                "label": "Korall"
+              },
+              "options__2": {
+                "label": "Gul"
+              },
+              "options__3": {
+                "label": "Vit"
+              }
+            },
+            "label2": {
+              "label": "Etikett för andra knappen"
+            },
+            "link2": {
+              "label": "Länk för andra knappen"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Formaterad text"
+        }
+      }
+    },
+    "shop-by-age": {
+      "name": "Handla efter ålder",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "badge_label": {
+          "label": "Liten etikett på varje ruta"
+        },
+        "background": {
+          "label": "Bakgrund"
+        },
+        "show_dots": {
+          "label": "Prickmönster"
+        }
+      },
+      "blocks": {
+        "age": {
+          "name": "Åldersgrupp",
+          "settings": {
+            "age": {
+              "label": "Ålder"
+            },
+            "unit": {
+              "label": "Enhet"
+            },
+            "label": {
+              "label": "Etikett"
+            },
+            "collection": {
+              "label": "Kollektion"
+            },
+            "link": {
+              "label": "Anpassad länk",
+              "info": "Åsidosätter kollektionen, t.ex. med en filtrerad länk som /collections/all?filter.p.m.custom.age_range=3-5"
+            },
+            "color": {
+              "label": "Rutans färg"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Handla efter ålder"
+        }
+      }
+    },
+    "shoppable-gallery": {
+      "name": "Köpbar bildgalleri",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "link_label": {
+          "label": "Knapptext"
+        },
+        "link": {
+          "label": "Knapplänk"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      },
+      "blocks": {
+        "photo": {
+          "name": "Foto",
+          "settings": {
+            "image": {
+              "label": "Bild"
+            },
+            "handle": {
+              "label": "Kredit"
+            },
+            "caption": {
+              "label": "Bildbeskrivning (för skärmläsare)"
+            },
+            "product": {
+              "label": "Taggad produkt"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Köpbar bildgalleri"
+        }
+      }
+    },
+    "slideshow": {
+      "name": "Bildspel",
+      "settings": {
+        "label": {
+          "label": "Tillgängligt namn"
+        },
+        "height": {
+          "label": "Höjd",
+          "options__1": {
+            "label": "Anpassa efter innehåll"
+          },
+          "options__2": {
+            "label": "Hög"
+          }
+        },
+        "autoplay": {
+          "label": "Rotera bilder automatiskt"
+        },
+        "interval": {
+          "label": "Byt bild var"
+        }
+      },
+      "blocks": {
+        "slide": {
+          "name": "Bild",
+          "settings": {
+            "eyebrow": {
+              "label": "Märke"
+            },
+            "heading": {
+              "label": "Rubrik"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "button_label": {
+              "label": "Primär knapp"
+            },
+            "button_link": {
+              "label": "Primär länk"
+            },
+            "button2_label": {
+              "label": "Sekundär knapp"
+            },
+            "button2_link": {
+              "label": "Sekundär länk"
+            },
+            "header__8": {
+              "content": "Illustration"
+            },
+            "image": {
+              "label": "Bild"
+            },
+            "image_mobile": {
+              "label": "Bild för mobil"
+            },
+            "illustration": {
+              "label": "Illustration (utan bild)",
+              "options__1": {
+                "label": "Scen med raket, björn och klossar"
+              },
+              "options__2": {
+                "label": "Robot"
+              },
+              "options__3": {
+                "label": "Present"
+              },
+              "options__4": {
+                "label": "Block"
+              },
+              "options__5": {
+                "label": "Raket"
+              },
+              "options__6": {
+                "label": "Björn"
+              },
+              "options__7": {
+                "label": "Boll"
+              },
+              "options__8": {
+                "label": "Vaxkritor"
+              }
+            },
+            "layout": {
+              "label": "Illustrationens position",
+              "options__1": {
+                "label": "Höger"
+              },
+              "options__2": {
+                "label": "Vänster"
+              }
+            },
+            "header__13": {
+              "content": "Färger"
+            },
+            "background": {
+              "label": "Bakgrund"
+            },
+            "text_color": {
+              "label": "Text"
+            },
+            "show_dots": {
+              "label": "Prickmönster"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Bildspel"
+        }
+      }
+    },
+    "story": {
+      "name": "Berättelse med checklista",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Knapptext"
+        },
+        "button_link": {
+          "label": "Knapplänk",
+          "info": "Lämna tomt för att rulla tillbaka till början av produkten."
+        },
+        "image": {
+          "label": "Bild"
+        },
+        "video": {
+          "label": "Video (när ingen bild finns)"
+        },
+        "image_first": {
+          "label": "Bild till vänster"
+        },
+        "color": {
+          "label": "Kortets färg"
+        },
+        "background": {
+          "label": "Sektionsbakgrund"
+        }
+      },
+      "blocks": {
+        "point": {
+          "name": "Punkt i checklistan",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Berättelse med checklista"
+        }
+      }
+    },
+    "testimonials": {
+      "name": "Kundomdömen",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      },
+      "blocks": {
+        "quote": {
+          "name": "Kundomdöme",
+          "settings": {
+            "quote": {
+              "label": "Citat"
+            },
+            "name": {
+              "label": "Namn"
+            },
+            "role": {
+              "label": "Detalj"
+            },
+            "avatar": {
+              "label": "Foto"
+            },
+            "stars": {
+              "label": "Stjärnor"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Kundomdömen"
+        }
+      }
+    },
+    "trust-badges": {
+      "name": "Förtroendemärken",
+      "settings": {
+        "background": {
+          "label": "Bakgrund"
+        }
+      },
+      "blocks": {
+        "badge": {
+          "name": "Märke",
+          "settings": {
+            "icon": {
+              "label": "Ikon",
+              "options__1": {
+                "label": "Lastbil"
+              },
+              "options__2": {
+                "label": "Retur"
+              },
+              "options__3": {
+                "label": "Skydd"
+              },
+              "options__4": {
+                "label": "Hjärta"
+              },
+              "options__5": {
+                "label": "Present"
+              },
+              "options__6": {
+                "label": "Stjärna"
+              },
+              "options__7": {
+                "label": "Löv"
+              },
+              "options__8": {
+                "label": "Leende"
+              }
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "color": {
+              "label": "Ikonbakgrund"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Förtroendemärken"
+        }
+      }
+    },
+    "video-reviews": {
+      "name": "Videorecensioner",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "autoplay": {
+          "label": "Spela upp förhandsvisningar automatiskt utan ljud",
+          "info": "Spelas bara upp när den är synlig. Alltid av för besökare som föredrar mindre rörelse."
+        },
+        "background": {
+          "label": "Bakgrund"
+        },
+        "paragraph__6": {
+          "content": "Tips: ladda upp vertikala MP4-klipp (9:16) på under 30 sekunder i Innehåll › Filer för bästa resultat."
+        }
+      },
+      "blocks": {
+        "review": {
+          "name": "Videorecension",
+          "settings": {
+            "video": {
+              "label": "Video"
+            },
+            "poster": {
+              "label": "Omslagsbild",
+              "info": "Valfritt. Standard är videons första bildruta."
+            },
+            "name": {
+              "label": "Namn"
+            },
+            "handle": {
+              "label": "Handtag/detalj"
+            },
+            "quote": {
+              "label": "Bildtext"
+            },
+            "stars": {
+              "label": "Stjärnor"
+            },
+            "product": {
+              "label": "Visad produkt"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Videorecensioner"
+        }
+      }
+    },
+    "video": {
+      "name": "Video",
+      "settings": {
+        "kicker": {
+          "label": "Överrubrik"
+        },
+        "heading": {
+          "label": "Rubrik"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "video": {
+          "label": "Video som finns på Shopify"
+        },
+        "video_url": {
+          "label": "Eller länk till YouTube/Vimeo"
+        },
+        "cover": {
+          "label": "Omslagsbild"
+        },
+        "full_width": {
+          "label": "Använd hela sidans bredd"
+        },
+        "frame_color": {
+          "label": "Ramfärg"
+        },
+        "background": {
+          "label": "Bakgrund"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Video"
+        }
+      }
+    },
+    "wishlist-card": {
+      "name": "Önskelistekort"
+    }
+  },
+  "settings_schema": {
+    "getting_started": {
+      "name": "Kom igång",
+      "settings": {
+        "paragraph__1": {
+          "content": "👋 Välkommen till Wonderland! Fem snabba steg hjälper dig att få butiken att se ut som demon."
+        },
+        "header__2": {
+          "content": "1. Menyer"
+        },
+        "paragraph__3": {
+          "content": "Gå till Webbshop › Navigering › Huvudmeny. Ställ in butikslänken till Kollektioner (/collections) för den illustrerade kollektionssidan eller till en enskild kollektion. Förslag: Handla, Nyheter, Bästsäljare, Presentguide, Kollektioner. En länk till Kollektioner läggs också automatiskt till i sidhuvudet – se Sidhuvud › Länk till kollektioner."
+        },
+        "header__4": {
+          "content": "2. Kollektioner"
+        },
+        "paragraph__5": {
+          "content": "Skapa kollektioner som Bygg och STEM, Låtsaslek, Mjuka vänner, Utomhuslek och Konst och pyssel. Välj dem sedan i sektionerna Kategorirutor, Produktflikar och Kollektionskort."
+        },
+        "header__6": {
+          "content": "3. Åldersmärken"
+        },
+        "paragraph__7": {
+          "content": "Inställningar › Anpassade data › Produkter › Lägg till definition: namn ”Åldersintervall”, namnområde och nyckel custom.age_range, typ Enradig text (t.ex. 3-5, 6+). Den används för åldersmärket och filtren Handla efter ålder och Presentväljare."
+        },
+        "header__8": {
+          "content": "4. Filter och ”Fortsätt äventyret”"
+        },
+        "paragraph__9": {
+          "content": "Installera den kostnadsfria appen Shopify Search & Discovery. Lägg till filter (Tillgänglighet, Pris, Produkttyp, Åldersintervall, Färg) och ställ in kompletterande produkter för raden ”Fortsätt äventyret”."
+        },
+        "header__10": {
+          "content": "5. Recensioner och önskelista"
+        },
+        "paragraph__11": {
+          "content": "Installera en recensionsapp (Judge.me, Okendo, Shopify Product Reviews…). Stjärnbetyg visas automatiskt. Lägg till appens block i sektionen Produktrecensioner. Skapa en sida med mallen ”page.wishlist” för önskelistan och välj den under Temainställningar › Önskelista."
+        }
+      }
+    },
+    "logo": {
+      "name": "Logotyp",
+      "settings": {
+        "logo": {
+          "label": "Logotypbild",
+          "info": "Lämna tomt för att använda den lekfulla stjärnsymbolen och butiksnamnet."
+        },
+        "logo_width": {
+          "label": "Logotypens bredd"
+        },
+        "brand_mark_style": {
+          "label": "Varumärkessymbol (när ingen logotypbild finns)",
+          "options__1": {
+            "label": "Korallfärgad stjärnruta"
+          },
+          "options__2": {
+            "label": "Gul glittrig ruta"
+          },
+          "options__3": {
+            "label": "Smiley-ruta"
+          },
+          "options__4": {
+            "label": "Ingen"
+          }
+        },
+        "favicon": {
+          "label": "Favicon",
+          "info": "32 × 32 px .png rekommenderas"
+        }
+      }
+    },
+    "colors": {
+      "name": "Färger",
+      "settings": {
+        "header__1": {
+          "content": "Grundpalett"
+        },
+        "color_ink": {
+          "label": "Bläck (text, konturer, skuggor)"
+        },
+        "color_ink_soft": {
+          "label": "Mjukt bläck (sekundär text)"
+        },
+        "color_cream": {
+          "label": "Kräm (sidbakgrund)"
+        },
+        "color_paper": {
+          "label": "Papper (kort)"
+        },
+        "header__6": {
+          "content": "Lekfulla accentfärger"
+        },
+        "color_coral": {
+          "label": "Korall"
+        },
+        "color_yellow": {
+          "label": "Solgul"
+        },
+        "color_sky": {
+          "label": "Himmelsblå"
+        },
+        "color_mint": {
+          "label": "Mintgrön"
+        },
+        "color_lavender": {
+          "label": "Lavendel"
+        },
+        "header__12": {
+          "content": "Knappar"
+        },
+        "color_button_primary_text": {
+          "label": "Text på primärknapp (korall)",
+          "info": "Bläck uppfyller tillgänglighetskraven för kontrast mot korall. Vitt liknar originalutseendet i Canva, men är svårare att läsa."
+        },
+        "color_card_button": {
+          "label": "Produktkortsknapp"
+        },
+        "color_sale": {
+          "label": "Reaetikett"
+        },
+        "color_stars": {
+          "label": "Omdömesstjärnor"
+        }
+      }
+    },
+    "typography": {
+      "name": "Typografi",
+      "settings": {
+        "use_wonderland_fonts": {
+          "label": "Använd Wonderland-teckensnitt (Fredoka + Nunito)",
+          "info": "Hämtas från Google Fonts. Avmarkera för att använda Shopifys teckensnittsväljare nedan."
+        },
+        "type_header_font": {
+          "label": "Rubriktypsnitt"
+        },
+        "type_body_font": {
+          "label": "Typsnitt för brödtext"
+        },
+        "heading_scale": {
+          "label": "Rubrikstorlek"
+        },
+        "body_scale": {
+          "label": "Brödtextstorlek"
+        }
+      }
+    },
+    "shape_playfulness": {
+      "name": "Form och lekfullhet",
+      "settings": {
+        "radius_card": {
+          "label": "Kortens hörnradie"
+        },
+        "radius_button": {
+          "label": "Knappens hörnradie"
+        },
+        "shadow_offset": {
+          "label": "Djup på kraftig skugga"
+        },
+        "enable_wiggle": {
+          "label": "Lekfulla hovringsanimationer",
+          "info": "Inaktiveras alltid för besökare som föredrar mindre rörelse."
+        }
+      }
+    },
+    "layout": {
+      "name": "Layout",
+      "settings": {
+        "page_width": {
+          "label": "Sidbredd"
+        }
+      }
+    },
+    "product_cards": {
+      "name": "Produktkort",
+      "settings": {
+        "card_image_ratio": {
+          "label": "Bildform",
+          "options__1": {
+            "label": "Anpassa till bilden (visa hela fotot)"
+          },
+          "options__2": {
+            "label": "Kvadratisk"
+          },
+          "options__3": {
+            "label": "Stående"
+          },
+          "options__4": {
+            "label": "Liggande"
+          }
+        },
+        "card_image_fit": {
+          "label": "Bildanpassning",
+          "options__1": {
+            "label": "Fyll"
+          },
+          "options__2": {
+            "label": "Anpassa (passar bra för frilagda produktbilder)"
+          }
+        },
+        "card_image_bg": {
+          "label": "Färgton för bildbakgrund"
+        },
+        "card_show_rating": {
+          "label": "Visa betyg",
+          "info": "Använder det vanliga recensionsmetafältet som de flesta recensionsappar skriver till."
+        },
+        "card_show_quick_add": {
+          "label": "Visa knappen Snabbköp"
+        },
+        "card_show_secondary_image": {
+          "label": "Visa den andra bilden när du håller pekaren över"
+        },
+        "card_show_vendor": {
+          "label": "Visa leverantör"
+        },
+        "product_image_fit": {
+          "label": "Bildanpassning för produktgalleri",
+          "options__1": {
+            "label": "Visa hela bilden"
+          },
+          "options__2": {
+            "label": "Fyll ramen (beskär)"
+          },
+          "options__3": {
+            "label": "Anpassa efter bilden"
+          }
+        }
+      }
+    },
+    "wishlist": {
+      "name": "Önskelista",
+      "settings": {
+        "wishlist_enable": {
+          "label": "Aktivera önskelistehjärtan",
+          "info": "Sparas i kundens webbläsare. Skapa en sida med mallen ”wishlist” och välj den nedan."
+        },
+        "wishlist_page": {
+          "label": "Önskelistesida"
+        }
+      }
+    },
+    "cart": {
+      "name": "Varukorg",
+      "settings": {
+        "cart_type": {
+          "label": "Typ av kundvagn",
+          "options__1": {
+            "label": "Utdragspanel"
+          },
+          "options__2": {
+            "label": "Sida"
+          }
+        },
+        "free_shipping_threshold": {
+          "label": "Gräns för fri frakt",
+          "info": "I butikens valuta. Visar en förloppsindikator i varukorgen. Ställ in på 0 för att dölja."
+        },
+        "cart_show_note": {
+          "label": "Aktivera presenthälsning"
+        },
+        "cart_reassurance": {
+          "label": "Trygghetsrad"
+        }
+      }
+    },
+    "search": {
+      "name": "Sök",
+      "settings": {
+        "predictive_search_enabled": {
+          "label": "Aktivera sökförslag"
+        }
+      }
+    },
+    "social_media": {
+      "name": "Sociala medier",
+      "settings": {
+        "social_instagram_link": {
+          "label": "Instagram",
+          "placeholder": "https://instagram.com/shopify"
+        },
+        "social_facebook_link": {
+          "label": "Facebook",
+          "placeholder": "https://facebook.com/shopify"
+        },
+        "social_pinterest_link": {
+          "label": "Pinterest",
+          "placeholder": "https://pinterest.com/shopify"
+        },
+        "social_tiktok_link": {
+          "label": "TikTok",
+          "placeholder": "https://tiktok.com/@shopify"
+        },
+        "social_youtube_link": {
+          "label": "YouTube",
+          "placeholder": "https://youtube.com/shopify"
+        }
+      }
+    }
+  }
+}

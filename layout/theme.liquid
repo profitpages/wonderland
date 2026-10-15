@@ -49,13 +49,15 @@
           saveAmount: {{ 'products.save_amount' | t: amount: '[amount]' | json }},
           unavailable: {{ 'products.unavailable' | t | json }},
           error: {{ 'general.error' | t | json }},
-          wishlistEmpty: {{ 'wishlist.empty' | t | json }}
+          wishlistEmpty: {{ 'wishlist.empty' | t | json }},
+          linkCopied: {{ 'general.link_copied' | t | json }}
         }
       };
     </script>
 
     {{ content_for_header }}
-  </head>
+    {{ 'product-media.css' | asset_url | stylesheet_tag }}
+</head>
 
   <body class="template-{{ template.name | handle }}{% if settings.enable_wiggle %} has-wiggle{% endif %}">
     <a class="skip-link visually-hidden-focusable" href="#MainContent">{{ 'general.skip_to_content' | t }}</a>

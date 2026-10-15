@@ -1,0 +1,3013 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "name": "Ankündigungsleiste",
+      "settings": {
+        "background": {
+          "label": "Hintergrund"
+        },
+        "text_color": {
+          "label": "Text"
+        },
+        "interval": {
+          "label": "Wechselintervall"
+        }
+      },
+      "blocks": {
+        "announcement": {
+          "name": "Ankündigung",
+          "settings": {
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Ankündigungsleiste"
+        }
+      }
+    },
+    "blog-posts": {
+      "name": "Blogbeiträge",
+      "settings": {
+        "blog": {
+          "label": "Blog"
+        },
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "link_label": {
+          "label": "Beschriftung für „Alle anzeigen“"
+        },
+        "limit": {
+          "label": "Beiträge"
+        },
+        "show_date": {
+          "label": "Datum anzeigen"
+        },
+        "show_author": {
+          "label": "Autor anzeigen"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Blogbeiträge"
+        }
+      }
+    },
+    "cart-drawer": {
+      "name": "Warenkorb-Schublade",
+      "settings": {
+        "title": {
+          "label": "Überschrift"
+        },
+        "empty_link": {
+          "label": "Link für den Button im leeren Warenkorb"
+        }
+      }
+    },
+    "cart-icon-bubble": {
+      "name": "Warenkorbsymbol"
+    },
+    "category-tiles": {
+      "name": "Kategorie-Kacheln",
+      "settings": {
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "columns": {
+          "label": "Kacheln pro Zeile (Desktop)"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      },
+      "blocks": {
+        "tile": {
+          "name": "Kachel",
+          "settings": {
+            "collection": {
+              "label": "Kollektion"
+            },
+            "label": {
+              "label": "Beschriftung",
+              "info": "Standardmäßig wird der Titel der Kollektion verwendet."
+            },
+            "image": {
+              "label": "Bild",
+              "info": "Verwendet standardmäßig das Kollektionsbild, danach die Illustration."
+            },
+            "illustration": {
+              "label": "Illustration",
+              "options__1": {
+                "label": "Blöcke"
+              },
+              "options__2": {
+                "label": "Rakete"
+              },
+              "options__3": {
+                "label": "Bär"
+              },
+              "options__4": {
+                "label": "Ball"
+              },
+              "options__5": {
+                "label": "Buntstifte"
+              },
+              "options__6": {
+                "label": "Geschenk"
+              },
+              "options__7": {
+                "label": "Keine"
+              }
+            },
+            "color": {
+              "label": "Kachelfarbe"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Kategorie-Kacheln"
+        }
+      }
+    },
+    "collapsible-content": {
+      "name": "Ausklappbarer Inhalt",
+      "settings": {
+        "style": {
+          "label": "Stil",
+          "options__1": {
+            "label": "Einfach"
+          },
+          "options__2": {
+            "label": "In einer Karte"
+          }
+        },
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "faq_schema": {
+          "label": "Für Google als FAQ auszeichnen"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Zeile",
+          "settings": {
+            "heading": {
+              "label": "Überschrift"
+            },
+            "use_description": {
+              "label": "Produktbeschreibung verwenden"
+            },
+            "content": {
+              "label": "Inhalt",
+              "info": "Tipp: Verknüpfe über die Schaltfläche für dynamische Quellen ein Produktmetafeld."
+            },
+            "page": {
+              "label": "Inhalt von einer Seite"
+            },
+            "open": {
+              "label": "Standardmäßig geöffnet"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Ausklappbarer Inhalt"
+        }
+      }
+    },
+    "collection-cards": {
+      "name": "Kollektionskarten",
+      "settings": {
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Randnotiz"
+        },
+        "show_tools": {
+          "label": "Filter-Chips, Suche und Sortierung anzeigen"
+        },
+        "all_label": {
+          "label": "Beschriftung des Chips „Alle“"
+        },
+        "background": {
+          "label": "Hintergrund"
+        },
+        "paragraph__7": {
+          "content": "Tipp: Wenn keine Karten hinzugefügt wurden, werden automatisch alle Kollektionen in deinem Shop angezeigt."
+        }
+      },
+      "blocks": {
+        "collection": {
+          "name": "Kollektionskarte",
+          "settings": {
+            "collection": {
+              "label": "Kollektion"
+            },
+            "title": {
+              "label": "Titel",
+              "info": "Standardmäßig wird der Titel der Kollektion verwendet."
+            },
+            "tag": {
+              "label": "Pillenförmige Beschriftung"
+            },
+            "text": {
+              "label": "Beschreibung",
+              "info": "Verwendet standardmäßig die Kollektionsbeschreibung."
+            },
+            "group": {
+              "label": "Filter-Chip",
+              "info": "Karten mit derselben Chip-Beschriftung werden gruppiert, z. B. „Rollenspiele“."
+            },
+            "image": {
+              "label": "Bild",
+              "info": "Ersetzt die Illustration. Transparente PNGs eignen sich am besten."
+            },
+            "illustration": {
+              "label": "Illustration",
+              "options__1": {
+                "label": "Blöcke"
+              },
+              "options__2": {
+                "label": "Rakete"
+              },
+              "options__3": {
+                "label": "Bär"
+              },
+              "options__4": {
+                "label": "Ball"
+              },
+              "options__5": {
+                "label": "Buntstifte"
+              },
+              "options__6": {
+                "label": "Geschenk"
+              },
+              "options__7": {
+                "label": "Keine"
+              }
+            },
+            "color": {
+              "label": "Kartenfarbe"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Kollektionskarten"
+        }
+      }
+    },
+    "comparison-table": {
+      "name": "Vergleichstabelle",
+      "settings": {
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "rows": {
+          "label": "Zeilenbeschriftungen",
+          "info": "Ein Wert pro Zeile. Die Werte jeder Spalte folgen derselben Reihenfolge."
+        },
+        "highlight_label": {
+          "label": "Markierung für hervorgehobene Spalte"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Spalte",
+          "settings": {
+            "product": {
+              "label": "Produkt"
+            },
+            "title": {
+              "label": "Titel",
+              "info": "Standardmäßig wird der Produkttitel verwendet."
+            },
+            "image": {
+              "label": "Bild"
+            },
+            "illustration": {
+              "label": "Illustration (ohne Bild)",
+              "options__1": {
+                "label": "Blöcke"
+              },
+              "options__2": {
+                "label": "Rakete"
+              },
+              "options__3": {
+                "label": "Bär"
+              },
+              "options__4": {
+                "label": "Ball"
+              },
+              "options__5": {
+                "label": "Buntstifte"
+              },
+              "options__6": {
+                "label": "Geschenk"
+              }
+            },
+            "values": {
+              "label": "Werte",
+              "info": "Ein Wert pro Zeile. Gib yes / no für Häkchen- und Kreuzsymbole ein."
+            },
+            "highlight": {
+              "label": "Diese Spalte hervorheben"
+            },
+            "color": {
+              "label": "Spaltenfarbe"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Vergleichstabelle"
+        }
+      }
+    },
+    "contact-form": {
+      "name": "Kontaktformular",
+      "settings": {
+        "heading": {
+          "label": "Überschrift"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Kontaktformular"
+        }
+      }
+    },
+    "countdown": {
+      "name": "Countdown-Banner",
+      "settings": {
+        "end_date": {
+          "label": "Enddatum",
+          "info": "Format: YYYY-MM-DD"
+        },
+        "end_time": {
+          "label": "Endzeit",
+          "info": "24-Stunden-Format HH:MM, in der Zeitzone deines Shops"
+        },
+        "when_expired": {
+          "label": "Wenn der Timer abläuft",
+          "options__1": {
+            "label": "Abschnitt ausblenden"
+          },
+          "options__2": {
+            "label": "Nachricht anzeigen"
+          }
+        },
+        "expired_text": {
+          "label": "Nachricht nach Ablauf"
+        },
+        "eyebrow": {
+          "label": "Badge"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button-Text"
+        },
+        "button_link": {
+          "label": "Button-Link"
+        },
+        "color": {
+          "label": "Bannerfarbe"
+        },
+        "background": {
+          "label": "Hintergrund des Abschnitts"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Countdown-Banner"
+        }
+      }
+    },
+    "cta-banner": {
+      "name": "Handlungsaufforderung",
+      "settings": {
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "add_to_cart": {
+          "label": "Auf Produktseiten legt der Button das Produkt in den Warenkorb"
+        },
+        "button_label": {
+          "label": "Button-Text",
+          "info": "Auf Produktseiten lautet der Standardtext „[product] in den Warenkorb“."
+        },
+        "button_link": {
+          "label": "Button-Link"
+        },
+        "color": {
+          "label": "Bannerfarbe"
+        },
+        "text_color": {
+          "label": "Textfarbe"
+        },
+        "background": {
+          "label": "Hintergrund des Abschnitts"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Handlungsaufforderung"
+        }
+      }
+    },
+    "custom-liquid": {
+      "name": "Custom Liquid",
+      "settings": {
+        "custom_liquid": {
+          "label": "Custom Liquid",
+          "info": "Füge App-Snippets oder anderen Liquid-Code hinzu."
+        },
+        "contain": {
+          "label": "Innerhalb der Seitenbreite halten"
+        },
+        "no_padding": {
+          "label": "Abschnittsabstand entfernen"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Custom Liquid"
+        }
+      }
+    },
+    "feature-cards": {
+      "name": "Feature-Karten",
+      "settings": {
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "columns": {
+          "label": "Karten pro Zeile (Desktop)"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      },
+      "blocks": {
+        "card": {
+          "name": "Karte",
+          "settings": {
+            "icon": {
+              "label": "Symbol",
+              "options__1": {
+                "label": "Funkeln"
+              },
+              "options__2": {
+                "label": "Herz"
+              },
+              "options__3": {
+                "label": "Geschenk"
+              },
+              "options__4": {
+                "label": "Schild"
+              },
+              "options__5": {
+                "label": "Glühbirne"
+              },
+              "options__6": {
+                "label": "Hand"
+              },
+              "options__7": {
+                "label": "Uhr"
+              },
+              "options__8": {
+                "label": "Lächeln"
+              },
+              "options__9": {
+                "label": "Lkw"
+              },
+              "options__10": {
+                "label": "Blatt"
+              },
+              "options__11": {
+                "label": "Stern"
+              }
+            },
+            "icon_image": {
+              "label": "Benutzerdefiniertes Symbolbild"
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "color": {
+              "label": "Kartenfarbe"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Feature-Karten"
+        }
+      }
+    },
+    "featured-collection": {
+      "name": "Ausgewählte Kollektion",
+      "settings": {
+        "collection": {
+          "label": "Kollektion"
+        },
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "link_label": {
+          "label": "Linktext"
+        },
+        "link": {
+          "label": "Link",
+          "info": "Standardmäßig wird die Kollektion verwendet."
+        },
+        "limit": {
+          "label": "Produkte"
+        },
+        "columns": {
+          "label": "Spalten (Desktop)"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Grid"
+          },
+          "options__2": {
+            "label": "Karussell"
+          }
+        },
+        "card_layout": {
+          "label": "Kartenstil",
+          "options__1": {
+            "label": "Kompakt (Preis + Hinzufügen)"
+          },
+          "options__2": {
+            "label": "Button zum Hinzufügen über die volle Breite"
+          }
+        },
+        "header__11": {
+          "content": "Farben"
+        },
+        "panel": {
+          "label": "In farbigen Bereich einschließen"
+        },
+        "panel_color": {
+          "label": "Bereichsfarbe"
+        },
+        "tint": {
+          "label": "Hintergrund des Produktbilds"
+        },
+        "background": {
+          "label": "Hintergrund des Abschnitts"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Ausgewählte Kollektion"
+        }
+      }
+    },
+    "featured-product": {
+      "name": "Hervorgehobenes Produkt",
+      "settings": {
+        "product": {
+          "label": "Produkt"
+        },
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "badge": {
+          "label": "Runder Sticker auf dem Bild"
+        },
+        "pill": {
+          "label": "Pillenförmige Beschriftung"
+        },
+        "pill_color": {
+          "label": "Pillenfarbe"
+        },
+        "show_description": {
+          "label": "Beschreibung anzeigen"
+        },
+        "gallery_bg": {
+          "label": "Galeriehintergrund"
+        },
+        "background": {
+          "label": "Hintergrund des Abschnitts"
+        },
+        "show_dots": {
+          "label": "Punktmuster"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Hervorgehobenes Produkt"
+        }
+      }
+    },
+    "footer": {
+      "name": "Fußzeile",
+      "settings": {
+        "background": {
+          "label": "Hintergrund"
+        },
+        "brand_copy": {
+          "label": "Markentext"
+        },
+        "bottom_text": {
+          "label": "Abschlusszeile"
+        },
+        "show_policies": {
+          "label": "Richtlinien-Links anzeigen"
+        },
+        "show_payment_icons": {
+          "label": "Zahlungssymbole anzeigen"
+        }
+      },
+      "blocks": {
+        "menu": {
+          "name": "Menü",
+          "settings": {
+            "heading": {
+              "label": "Überschrift"
+            },
+            "menu": {
+              "label": "Menü"
+            }
+          }
+        },
+        "social": {
+          "name": "Social-Media-Links",
+          "settings": {
+            "heading": {
+              "label": "Überschrift"
+            },
+            "paragraph__2": {
+              "content": "Füge deine Social-Media-Links unter Theme-Einstellungen › Social Media hinzu."
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "heading": {
+              "label": "Überschrift"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      }
+    },
+    "gift-banner": {
+      "name": "Banner mit Bild und Text",
+      "settings": {
+        "image": {
+          "label": "Bild"
+        },
+        "image_fit": {
+          "label": "Bildgröße",
+          "options__1": {
+            "label": "An Bild anpassen (ganzes Foto anzeigen)"
+          },
+          "options__2": {
+            "label": "Rahmen ausfüllen (zuschneiden)"
+          }
+        },
+        "illustration": {
+          "label": "Illustration (ohne Bild)",
+          "options__1": {
+            "label": "Geschenk"
+          },
+          "options__2": {
+            "label": "Bär"
+          },
+          "options__3": {
+            "label": "Rakete"
+          },
+          "options__4": {
+            "label": "Blöcke"
+          },
+          "options__5": {
+            "label": "Roboter"
+          }
+        },
+        "image_position": {
+          "label": "Bildposition",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Rechts"
+          }
+        },
+        "eyebrow": {
+          "label": "Badge"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button-Text"
+        },
+        "button_link": {
+          "label": "Button-Link"
+        },
+        "color": {
+          "label": "Bannerfarbe"
+        },
+        "background": {
+          "label": "Hintergrund des Abschnitts"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Banner mit Bild und Text"
+        }
+      }
+    },
+    "gift-finder": {
+      "name": "Geschenkfinder-Quiz",
+      "settings": {
+        "kicker": {
+          "label": "Badge"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "q_age": {
+          "label": "Frage 1"
+        },
+        "q_interest": {
+          "label": "Frage 2"
+        },
+        "q_budget": {
+          "label": "Frage 3"
+        },
+        "done_heading": {
+          "label": "Abschließende Nachricht"
+        },
+        "button_label": {
+          "label": "Ergebnis-Schaltfläche"
+        },
+        "collection": {
+          "label": "Ergebniskollektion",
+          "info": "Verwendet standardmäßig alle Produkte. Filter müssen in der Search & Discovery-App aktiviert sein."
+        },
+        "card_color": {
+          "label": "Kartenfarbe"
+        },
+        "background": {
+          "label": "Hintergrund des Abschnitts"
+        },
+        "show_dots": {
+          "label": "Punktmuster"
+        }
+      },
+      "blocks": {
+        "age": {
+          "name": "Antwort · Alter",
+          "settings": {
+            "label": {
+              "label": "Beschriftung"
+            },
+            "emoji": {
+              "label": "Emoji"
+            },
+            "param": {
+              "label": "Filterparameter",
+              "info": "Wird an die Ergebnis-URL angehängt."
+            },
+            "color": {
+              "label": "Farbe"
+            }
+          }
+        },
+        "interest": {
+          "name": "Antwort · Interesse",
+          "settings": {
+            "label": {
+              "label": "Beschriftung"
+            },
+            "emoji": {
+              "label": "Emoji"
+            },
+            "param": {
+              "label": "Filterparameter"
+            },
+            "color": {
+              "label": "Farbe"
+            }
+          }
+        },
+        "budget": {
+          "name": "Antwort · Budget",
+          "settings": {
+            "label": {
+              "label": "Beschriftung"
+            },
+            "emoji": {
+              "label": "Emoji"
+            },
+            "param": {
+              "label": "Filterparameter"
+            },
+            "color": {
+              "label": "Farbe"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Geschenkfinder-Quiz"
+        }
+      }
+    },
+    "header": {
+      "name": "Header",
+      "settings": {
+        "menu": {
+          "label": "Menü",
+          "info": "Wenn kein Menü ausgewählt ist, werden automatisch die Links „Startseite“ und „Alles ansehen“ angezeigt."
+        },
+        "header__2": {
+          "content": "Link zu Kollektionen"
+        },
+        "show_collections_link": {
+          "label": "Link zu Kollektionen immer anzeigen",
+          "info": "Verlinkt auf deine Kollektionsseite, auch wenn dein Menü das nicht tut. Wird automatisch ausgeblendet, wenn dein Menü bereits dorthin verlinkt."
+        },
+        "collections_label": {
+          "label": "Beschriftung"
+        },
+        "collections_link": {
+          "label": "Link",
+          "info": "Standardmäßig deine Kollektionsseite (/collections)."
+        },
+        "header__6": {
+          "content": "Stil"
+        },
+        "sticky": {
+          "label": "Fixierter Header"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      }
+    },
+    "hero": {
+      "name": "Verspielter Hero-Bereich",
+      "settings": {
+        "eyebrow": {
+          "label": "Badge"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Beschriftung des primären Buttons"
+        },
+        "button_link": {
+          "label": "Link des primären Buttons"
+        },
+        "button2_label": {
+          "label": "Beschriftung des sekundären Buttons"
+        },
+        "button2_link": {
+          "label": "Link des sekundären Buttons"
+        },
+        "header__8": {
+          "content": "Illustration"
+        },
+        "image": {
+          "label": "Bild",
+          "info": "Ersetzt die illustrierte Spielzeugszene. Transparente PNGs eignen sich besonders gut."
+        },
+        "header__10": {
+          "content": "Farben"
+        },
+        "background": {
+          "label": "Hintergrund"
+        },
+        "text_color": {
+          "label": "Text"
+        },
+        "show_dots": {
+          "label": "Punktmuster"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Verspielter Hero-Bereich"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "Bild mit Text",
+      "settings": {
+        "image": {
+          "label": "Bild"
+        },
+        "image_2": {
+          "label": "Zweites Foto (Polaroid-Overlay)"
+        },
+        "illustration": {
+          "label": "Illustration (ohne Bild)",
+          "options__1": {
+            "label": "Blöcke"
+          },
+          "options__2": {
+            "label": "Rakete"
+          },
+          "options__3": {
+            "label": "Bär"
+          },
+          "options__4": {
+            "label": "Ball"
+          },
+          "options__5": {
+            "label": "Buntstifte"
+          },
+          "options__6": {
+            "label": "Geschenk"
+          }
+        },
+        "sticker": {
+          "label": "Runder Aufkleber"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Offen (ohne Karte)"
+          },
+          "options__2": {
+            "label": "In einer farbigen Karte"
+          }
+        },
+        "image_position": {
+          "label": "Bildposition",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Rechts"
+          }
+        },
+        "image_ratio": {
+          "label": "Bildform",
+          "options__1": {
+            "label": "Querformat"
+          },
+          "options__2": {
+            "label": "Quadratisch"
+          },
+          "options__3": {
+            "label": "Hochformat"
+          }
+        },
+        "card_color": {
+          "label": "Hintergrundfarbe der Karte/des Bildes"
+        },
+        "background": {
+          "label": "Hintergrund des Abschnitts"
+        }
+      },
+      "blocks": {
+        "pill": {
+          "name": "Badge",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "kicker": {
+          "name": "Einleitung",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "heading": {
+          "name": "Überschrift",
+          "settings": {
+            "heading": {
+              "label": "Überschrift"
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "checklist": {
+          "name": "Checkliste",
+          "settings": {
+            "items": {
+              "label": "Elemente (je eine Zeile)"
+            }
+          }
+        },
+        "quote": {
+          "name": "Zitat",
+          "settings": {
+            "quote": {
+              "label": "Zitat"
+            },
+            "author": {
+              "label": "Autor"
+            }
+          }
+        },
+        "buttons": {
+          "name": "Buttons",
+          "settings": {
+            "label": {
+              "label": "Button-Text"
+            },
+            "link": {
+              "label": "Button-Link"
+            },
+            "style": {
+              "label": "Buttonfarbe",
+              "options__1": {
+                "label": "Koralle"
+              },
+              "options__2": {
+                "label": "Gelb"
+              },
+              "options__3": {
+                "label": "Weiß"
+              }
+            },
+            "label2": {
+              "label": "Beschriftung des zweiten Buttons"
+            },
+            "link2": {
+              "label": "Link des zweiten Buttons"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Bild mit Text"
+        }
+      }
+    },
+    "logo-list": {
+      "name": "Logostreifen",
+      "settings": {
+        "heading": {
+          "label": "Überschrift"
+        },
+        "grayscale": {
+          "label": "Logos bis zum Daraufzeigen grau anzeigen"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      },
+      "blocks": {
+        "logo": {
+          "name": "Logo",
+          "settings": {
+            "image": {
+              "label": "Logo"
+            },
+            "name": {
+              "label": "Name"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Logostreifen"
+        }
+      }
+    },
+    "main-404": {
+      "name": "404-Seite",
+      "settings": {
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      }
+    },
+    "main-account": {
+      "name": "Konto"
+    },
+    "main-addresses": {
+      "name": "Adressen"
+    },
+    "main-article": {
+      "name": "Blogbeitrag",
+      "settings": {
+        "show_author": {
+          "label": "Autor anzeigen"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "Blogbeiträge",
+      "settings": {
+        "per_page": {
+          "label": "Beiträge pro Seite"
+        },
+        "show_date": {
+          "label": "Datum anzeigen"
+        },
+        "show_author": {
+          "label": "Autor anzeigen"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      }
+    },
+    "main-cart": {
+      "name": "Warenkorb",
+      "settings": {
+        "show_express": {
+          "label": "Express-Checkout-Buttons anzeigen"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      }
+    },
+    "main-collection": {
+      "name": "Produktgrid",
+      "settings": {
+        "per_page": {
+          "label": "Produkte pro Seite"
+        },
+        "columns": {
+          "label": "Spalten (Desktop)"
+        },
+        "card_layout": {
+          "label": "Kartenstil",
+          "options__1": {
+            "label": "Kompakt (Preis + Hinzufügen)"
+          },
+          "options__2": {
+            "label": "Button zum Hinzufügen über die volle Breite"
+          }
+        },
+        "enable_filters": {
+          "label": "Filter aktivieren",
+          "info": "Richte Filter in der Shopify Search & Discovery-App ein (z. B. Alter, Preis, Produkttyp)."
+        },
+        "enable_sorting": {
+          "label": "Sortierung aktivieren"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      }
+    },
+    "main-login": {
+      "name": "Anmelden"
+    },
+    "main-order": {
+      "name": "Bestellung"
+    },
+    "main-page": {
+      "name": "Seiteninhalt",
+      "settings": {
+        "show_title": {
+          "label": "Seitentitel anzeigen",
+          "info": "Deaktiviere diese Option, wenn ein Hero-Bereich auf der Seite den Titel anzeigt."
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      }
+    },
+    "main-password-reset": {
+      "name": "Passwortformular"
+    },
+    "main-password": {
+      "name": "Passwortseite",
+      "settings": {
+        "heading": {
+          "label": "Überschrift"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      }
+    },
+    "main-product": {
+      "name": "Produktinformationen",
+      "settings": {
+        "show_breadcrumb": {
+          "label": "Brotkrümelnavigation anzeigen"
+        },
+        "enable_zoom": {
+          "label": "Bildzoom aktivieren"
+        },
+        "enable_sticky": {
+          "label": "Fixierte In-den-Warenkorb-Leiste",
+          "info": "Wird angezeigt, sobald der Hauptbutton aus dem sichtbaren Bereich scrollt."
+        },
+        "gallery_bg": {
+          "label": "Galeriehintergrund"
+        },
+        "background": {
+          "label": "Hintergrund des Abschnitts"
+        }
+      },
+      "blocks": {
+        "badges": {
+          "name": "Abzeichen",
+          "settings": {
+            "text": {
+              "label": "Eigenes Abzeichen"
+            },
+            "color": {
+              "label": "Abzeichenfarbe"
+            },
+            "show_age": {
+              "label": "Altersabzeichen anzeigen",
+              "info": "Aus dem Produkt-Metafeld custom.age_range (z. B. „6+“)."
+            },
+            "show_type": {
+              "label": "Produkttyp anzeigen"
+            }
+          }
+        },
+        "title": {
+          "name": "Titel"
+        },
+        "rating": {
+          "name": "Bewertung"
+        },
+        "description": {
+          "name": "Kurzbeschreibung",
+          "settings": {
+            "text": {
+              "label": "Text",
+              "info": "Mit einem Metafeld verknüpfen oder leer lassen, um den Anfang der Produktbeschreibung zu verwenden."
+            },
+            "words": {
+              "label": "Wörter aus der Beschreibung"
+            }
+          }
+        },
+        "price": {
+          "name": "Preis"
+        },
+        "variant_picker": {
+          "name": "Varianten-Auswahl"
+        },
+        "quantity_breaks": {
+          "name": "Mengenrabatte",
+          "settings": {
+            "heading": {
+              "label": "Überschrift"
+            },
+            "paragraph__2": {
+              "content": "Zeigt die in Profit Pages → Bundle Offers → Quantity breaks eingerichteten Mengenrabatte. Wird bei Produkten ohne Regel ausgeblendet."
+            }
+          }
+        },
+        "bundle": {
+          "name": "Zusammen gekauft",
+          "settings": {
+            "heading": {
+              "label": "Überschrift"
+            },
+            "paragraph__2": {
+              "content": "Zeigt das in Profit Pages → Bundle Offers → Bought together eingerichtete Bundle. Wird bei Produkten ohne Bundle ausgeblendet."
+            }
+          }
+        },
+        "inventory": {
+          "name": "Lagerbestand",
+          "settings": {
+            "threshold": {
+              "label": "Niedriger Lagerbestand unter"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Kauf-Buttons",
+          "settings": {
+            "show_dynamic_checkout": {
+              "label": "„Jetzt kaufen“-Button anzeigen"
+            },
+            "show_wishlist": {
+              "label": "Wunschlisten-Button anzeigen"
+            },
+            "micro_copy": {
+              "label": "Hinweis unter den Buttons"
+            }
+          }
+        },
+        "trust": {
+          "name": "Kompakte Vertrauensliste",
+          "settings": {
+            "line_1": {
+              "label": "Zeile 1"
+            },
+            "line_2": {
+              "label": "Zeile 2"
+            },
+            "line_3": {
+              "label": "Zeile 3"
+            }
+          }
+        },
+        "collapsible": {
+          "name": "Ausklappbare Zeile",
+          "settings": {
+            "heading": {
+              "label": "Überschrift"
+            },
+            "content": {
+              "label": "Inhalt"
+            },
+            "page": {
+              "label": "Inhalt von einer Seite"
+            }
+          }
+        },
+        "share": {
+          "name": "Teilen"
+        },
+        "custom_liquid": {
+          "name": "Custom Liquid",
+          "settings": {
+            "custom_liquid": {
+              "label": "Custom Liquid"
+            }
+          }
+        },
+        "benefit_list": {
+          "name": "Vorteile mit Emojis",
+          "settings": {
+            "source": {
+              "label": "Vorteile",
+              "options__1": {
+                "label": "Produkthighlights, sonst die Liste unten"
+              },
+              "options__2": {
+                "label": "Immer die Liste unten"
+              }
+            },
+            "items": {
+              "label": "Liste",
+              "info": "Eine pro Zeile. Beginne eine Zeile mit einem Emoji, um es als Symbol zu verwenden."
+            },
+            "marker": {
+              "label": "Symbol",
+              "options__1": {
+                "label": "Emoji am Zeilenanfang"
+              },
+              "options__2": {
+                "label": "Häkchen"
+              },
+              "options__3": {
+                "label": "Punkt"
+              }
+            }
+          }
+        },
+        "urgency": {
+          "name": "Dringlichkeitstext",
+          "settings": {
+            "paragraph__1": {
+              "content": "Nur echte Dringlichkeit: ein Countdown bis zum täglichen Versandannahmeschluss oder deine eigene zutreffende Zeile. Erfinde keine Lagerbestände oder Besucherzahlen."
+            },
+            "mode": {
+              "label": "Anzeigen",
+              "options__1": {
+                "label": "Countdown bis zum Versandannahmeschluss"
+              },
+              "options__2": {
+                "label": "Meine eigene Zeile"
+              }
+            },
+            "cutoff_hour": {
+              "label": "Versandannahmeschluss (Ladenzeit, Stunde)"
+            },
+            "weekdays_only": {
+              "label": "Versand nur an Werktagen"
+            },
+            "before_text": {
+              "label": "Vor dem Annahmeschluss",
+              "info": "[time] wird zum Countdown."
+            },
+            "after_text": {
+              "label": "Nach dem Annahmeschluss"
+            },
+            "text": {
+              "label": "Meine eigene Zeile"
+            },
+            "icon": {
+              "label": "Symbol",
+              "options__1": {
+                "label": "Uhr"
+              },
+              "options__2": {
+                "label": "Lieferung"
+              },
+              "options__3": {
+                "label": "Box"
+              },
+              "options__4": {
+                "label": "Blitz"
+              },
+              "options__5": {
+                "label": "Geschenk"
+              },
+              "options__6": {
+                "label": "Funkeln"
+              }
+            }
+          }
+        },
+        "discount_code": {
+          "name": "Anklickbarer Rabatt",
+          "settings": {
+            "paragraph__1": {
+              "content": "Erstelle den Rabattcode zuerst im Shopify-Adminbereich unter „Rabatte“. Durch Tippen auf die Schaltfläche wird der Code kopiert und beim Checkout angewendet."
+            },
+            "code": {
+              "label": "Rabattcode"
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "text": {
+              "label": "Linie"
+            },
+            "button_label": {
+              "label": "Button-Text"
+            },
+            "applied_label": {
+              "label": "Bestätigungslabel"
+            }
+          }
+        },
+        "checkpoints": {
+          "name": "Versandstationen",
+          "settings": {
+            "paragraph__1": {
+              "content": "Die Tage werden ab heute in der Zeitzone deines Shops gezählt. Gib deine tatsächlichen Versand- und Lieferzeiten an."
+            },
+            "ship_days": {
+              "label": "Tage bis zum Versand"
+            },
+            "min_days": {
+              "label": "Zustellung nach mindestens (Tagen)"
+            },
+            "max_days": {
+              "label": "Zustellung nach höchstens (Tagen)"
+            },
+            "skip_weekends": {
+              "label": "Nur Werktage zählen"
+            },
+            "ordered_label": {
+              "label": "Erster Schritt"
+            },
+            "shipped_label": {
+              "label": "Zweiter Schritt"
+            },
+            "delivered_label": {
+              "label": "Dritter Schritt"
+            }
+          }
+        },
+        "quantity": {
+          "name": "Mengenauswahl",
+          "settings": {
+            "paragraph__1": {
+              "content": "Wenn dieser Block verwendet wird, wird die Mengenauswahl in den Kaufbuttons automatisch ausgeblendet."
+            },
+            "label": {
+              "label": "Beschriftung"
+            }
+          }
+        }
+      }
+    },
+    "main-register": {
+      "name": "Registrieren"
+    },
+    "main-search": {
+      "name": "Suchergebnisse",
+      "settings": {
+        "per_page": {
+          "label": "Ergebnisse pro Seite"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      }
+    },
+    "main-wishlist": {
+      "name": "Wunschliste",
+      "settings": {
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      }
+    },
+    "marquee": {
+      "name": "Lauftext",
+      "settings": {
+        "label": {
+          "label": "Barrierefreier Name"
+        },
+        "separator": {
+          "label": "Trennzeichen"
+        },
+        "speed": {
+          "label": "Wiederholungsdauer (höher = langsamer)"
+        },
+        "direction": {
+          "label": "Richtung",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Rechts"
+          }
+        },
+        "tilt": {
+          "label": "Verspielte Neigung"
+        },
+        "background": {
+          "label": "Bandfarbe"
+        },
+        "text_color": {
+          "label": "Text"
+        },
+        "separator_color": {
+          "label": "Trennlinienfarbe"
+        },
+        "section_background": {
+          "label": "Hintergrund des Abschnitts"
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Lauftext"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "Mehrspaltig",
+      "settings": {
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "heading_align": {
+          "label": "Überschriftenausrichtung",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Mitte"
+          }
+        },
+        "columns": {
+          "label": "Spalten (Desktop)"
+        },
+        "style": {
+          "label": "Stil",
+          "options__1": {
+            "label": "Farbige Karten"
+          },
+          "options__2": {
+            "label": "Eingerahmte Bilder"
+          },
+          "options__3": {
+            "label": "Einfach"
+          }
+        },
+        "image_shape": {
+          "label": "Bildform",
+          "options__1": {
+            "label": "Querformat"
+          },
+          "options__2": {
+            "label": "Quadratisch"
+          },
+          "options__3": {
+            "label": "Kreis"
+          }
+        },
+        "text_align": {
+          "label": "Textausrichtung",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Mitte"
+          }
+        },
+        "swipe_mobile": {
+          "label": "Auf Mobilgeräten wischen"
+        },
+        "button_label": {
+          "label": "Button-Text"
+        },
+        "button_link": {
+          "label": "Button-Link"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Spalte",
+          "settings": {
+            "image": {
+              "label": "Bild"
+            },
+            "illustration": {
+              "label": "Illustration (ohne Bild)",
+              "options__1": {
+                "label": "Blöcke"
+              },
+              "options__2": {
+                "label": "Rakete"
+              },
+              "options__3": {
+                "label": "Bär"
+              },
+              "options__4": {
+                "label": "Ball"
+              },
+              "options__5": {
+                "label": "Buntstifte"
+              },
+              "options__6": {
+                "label": "Geschenk"
+              }
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link_label": {
+              "label": "Linktext"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "color": {
+              "label": "Kartenfarbe"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Mehrspaltig"
+        }
+      }
+    },
+    "multirow": {
+      "name": "Mehrzeilig",
+      "settings": {
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "alternate": {
+          "label": "Bildseite in jeder Zeile abwechseln"
+        },
+        "image_first": {
+          "label": "Mit Bild links beginnen"
+        },
+        "image_ratio": {
+          "label": "Bildform",
+          "options__1": {
+            "label": "Querformat"
+          },
+          "options__2": {
+            "label": "Quadratisch"
+          },
+          "options__3": {
+            "label": "Hochformat"
+          }
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Zeile",
+          "settings": {
+            "image": {
+              "label": "Bild"
+            },
+            "illustration": {
+              "label": "Illustration (ohne Bild)",
+              "options__1": {
+                "label": "Blöcke"
+              },
+              "options__2": {
+                "label": "Rakete"
+              },
+              "options__3": {
+                "label": "Bär"
+              },
+              "options__4": {
+                "label": "Ball"
+              },
+              "options__5": {
+                "label": "Buntstifte"
+              },
+              "options__6": {
+                "label": "Geschenk"
+              }
+            },
+            "sticker": {
+              "label": "Runder Aufkleber",
+              "info": "Kurz, z. B. „Öko!“"
+            },
+            "kicker": {
+              "label": "Einleitung"
+            },
+            "heading": {
+              "label": "Überschrift"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "button_label": {
+              "label": "Button-Text"
+            },
+            "button_link": {
+              "label": "Button-Link"
+            },
+            "button_style": {
+              "label": "Buttonfarbe",
+              "options__1": {
+                "label": "Koralle"
+              },
+              "options__2": {
+                "label": "Gelb"
+              },
+              "options__3": {
+                "label": "Weiß"
+              }
+            },
+            "color": {
+              "label": "Zeilenfarbe"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Mehrzeilig"
+        }
+      }
+    },
+    "newsletter": {
+      "name": "Newsletter",
+      "settings": {
+        "style": {
+          "label": "Stil",
+          "options__1": {
+            "label": "Streifen über volle Breite (zentriert)"
+          },
+          "options__2": {
+            "label": "Abgerundete Karte"
+          }
+        },
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button-Text"
+        },
+        "background": {
+          "label": "Hintergrund des Abschnitts"
+        },
+        "card_color": {
+          "label": "Kartenfarbe (Kartenstil)"
+        },
+        "paragraph__8": {
+          "content": "Abonnenten werden mit dem Tag „newsletter“ zu „Kunden“ hinzugefügt und erhalten Marketing."
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Newsletter"
+        }
+      }
+    },
+    "page-hero": {
+      "name": "Seiten-Hero-Bereich",
+      "settings": {
+        "use_resource": {
+          "label": "Titel von Kollektion, Blog oder Seite automatisch verwenden"
+        },
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "image": {
+          "label": "Bild"
+        },
+        "illustration": {
+          "label": "Illustration (ohne Bild)",
+          "options__1": {
+            "label": "Blöcke"
+          },
+          "options__2": {
+            "label": "Rakete"
+          },
+          "options__3": {
+            "label": "Bär"
+          },
+          "options__4": {
+            "label": "Ball"
+          },
+          "options__5": {
+            "label": "Buntstifte"
+          },
+          "options__6": {
+            "label": "Geschenk"
+          },
+          "options__7": {
+            "label": "Keine"
+          }
+        },
+        "show_breadcrumb": {
+          "label": "Brotkrümelnavigation anzeigen"
+        },
+        "card_color": {
+          "label": "Kartenfarbe"
+        },
+        "background": {
+          "label": "Hintergrund des Abschnitts"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Seiten-Hero-Bereich"
+        }
+      }
+    },
+    "predictive-search": {
+      "name": "Vorausschauende Suche"
+    },
+    "product-recommendations": {
+      "name": "Produktempfehlungen",
+      "settings": {
+        "intent": {
+          "label": "Typ",
+          "info": "Ergänzende Produkte werden in der Shopify Search & Discovery-App ausgewählt.",
+          "options__1": {
+            "label": "Ähnlich (Das könnte dir auch gefallen)"
+          },
+          "options__2": {
+            "label": "Ergänzend (Abenteuer vervollständigen)"
+          }
+        },
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "limit": {
+          "label": "Produkte"
+        },
+        "columns": {
+          "label": "Spalten (Raster)"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Grid"
+          },
+          "options__2": {
+            "label": "Karussell"
+          }
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      }
+    },
+    "product-reviews": {
+      "name": "Produktbewertungen",
+      "settings": {
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "summary_color": {
+          "label": "Farbe der Zusammenfassungskarte"
+        },
+        "background": {
+          "label": "Hintergrund"
+        },
+        "paragraph__5": {
+          "content": "Installiere eine Bewertungs-App und füge ihren Block hier hinzu. Die Bewertungsübersicht liest die standardmäßigen Bewertungs-Metafelder aus."
+        }
+      },
+      "blocks": {
+        "review": {
+          "name": "Hervorgehobene Bewertung",
+          "settings": {
+            "name": {
+              "label": "Name"
+            },
+            "quote": {
+              "label": "Bewertung"
+            },
+            "stars": {
+              "label": "Sterne"
+            },
+            "detail": {
+              "label": "Detail"
+            }
+          }
+        }
+      }
+    },
+    "product-tabs": {
+      "name": "Produkt-Tabs",
+      "settings": {
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "limit": {
+          "label": "Produkte pro Tab"
+        },
+        "columns": {
+          "label": "Spalten (Desktop)"
+        },
+        "show_search": {
+          "label": "Schnellsuche anzeigen"
+        },
+        "view_all_label": {
+          "label": "Button „Alle ansehen“"
+        },
+        "view_all_link": {
+          "label": "Link „Alle ansehen“"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Tab",
+          "settings": {
+            "collection": {
+              "label": "Kollektion"
+            },
+            "label": {
+              "label": "Tab-Beschriftung",
+              "info": "Standardmäßig wird der Titel der Kollektion verwendet."
+            },
+            "tint": {
+              "label": "Bildhintergrund"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Produkt-Tabs"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "Rich-Text",
+      "settings": {
+        "alignment": {
+          "label": "Ausrichtung",
+          "options__1": {
+            "label": "Links"
+          },
+          "options__2": {
+            "label": "Mitte"
+          }
+        },
+        "width": {
+          "label": "Maximale Breite"
+        },
+        "card": {
+          "label": "Als Karte anzeigen"
+        },
+        "card_color": {
+          "label": "Kartenfarbe"
+        },
+        "background": {
+          "label": "Hintergrund"
+        },
+        "show_dots": {
+          "label": "Punktmuster"
+        }
+      },
+      "blocks": {
+        "kicker": {
+          "name": "Einleitung",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "pill": {
+          "name": "Badge",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "heading": {
+          "name": "Überschrift",
+          "settings": {
+            "heading": {
+              "label": "Überschrift"
+            },
+            "size": {
+              "label": "Größe",
+              "options__1": {
+                "label": "Abschnitt"
+              },
+              "options__2": {
+                "label": "Große Anzeige"
+              }
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "buttons": {
+          "name": "Buttons",
+          "settings": {
+            "label": {
+              "label": "Button-Text"
+            },
+            "link": {
+              "label": "Button-Link"
+            },
+            "style": {
+              "label": "Buttonfarbe",
+              "options__1": {
+                "label": "Koralle"
+              },
+              "options__2": {
+                "label": "Gelb"
+              },
+              "options__3": {
+                "label": "Weiß"
+              }
+            },
+            "label2": {
+              "label": "Beschriftung des zweiten Buttons"
+            },
+            "link2": {
+              "label": "Link des zweiten Buttons"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Rich-Text"
+        }
+      }
+    },
+    "shop-by-age": {
+      "name": "Nach Alter einkaufen",
+      "settings": {
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "badge_label": {
+          "label": "Kleine Beschriftung auf jeder Kachel"
+        },
+        "background": {
+          "label": "Hintergrund"
+        },
+        "show_dots": {
+          "label": "Punktmuster"
+        }
+      },
+      "blocks": {
+        "age": {
+          "name": "Altersgruppe",
+          "settings": {
+            "age": {
+              "label": "Alter"
+            },
+            "unit": {
+              "label": "Einheit"
+            },
+            "label": {
+              "label": "Beschriftung"
+            },
+            "collection": {
+              "label": "Kollektion"
+            },
+            "link": {
+              "label": "Benutzerdefinierter Link",
+              "info": "Überschreibt die Kollektion, z. B. mit einem gefilterten Link wie /collections/all?filter.p.m.custom.age_range=3-5"
+            },
+            "color": {
+              "label": "Kachelfarbe"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Nach Alter einkaufen"
+        }
+      }
+    },
+    "shoppable-gallery": {
+      "name": "Interaktive Galerie",
+      "settings": {
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "link_label": {
+          "label": "Button-Text"
+        },
+        "link": {
+          "label": "Button-Link"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      },
+      "blocks": {
+        "photo": {
+          "name": "Foto",
+          "settings": {
+            "image": {
+              "label": "Bild"
+            },
+            "handle": {
+              "label": "Bildnachweis"
+            },
+            "caption": {
+              "label": "Bildbeschreibung (für Screenreader)"
+            },
+            "product": {
+              "label": "Markiertes Produkt"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Interaktive Galerie"
+        }
+      }
+    },
+    "slideshow": {
+      "name": "Diashow",
+      "settings": {
+        "label": {
+          "label": "Barrierefreier Name"
+        },
+        "height": {
+          "label": "Höhe",
+          "options__1": {
+            "label": "An Inhalt anpassen"
+          },
+          "options__2": {
+            "label": "Hoch"
+          }
+        },
+        "autoplay": {
+          "label": "Folien automatisch wechseln"
+        },
+        "interval": {
+          "label": "Folien wechseln alle"
+        }
+      },
+      "blocks": {
+        "slide": {
+          "name": "Folie",
+          "settings": {
+            "eyebrow": {
+              "label": "Badge"
+            },
+            "heading": {
+              "label": "Überschrift"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "button_label": {
+              "label": "Primärer Button"
+            },
+            "button_link": {
+              "label": "Primärer Link"
+            },
+            "button2_label": {
+              "label": "Sekundärer Button"
+            },
+            "button2_link": {
+              "label": "Sekundärer Link"
+            },
+            "header__8": {
+              "content": "Illustration"
+            },
+            "image": {
+              "label": "Bild"
+            },
+            "image_mobile": {
+              "label": "Mobiles Bild"
+            },
+            "illustration": {
+              "label": "Illustration (ohne Bild)",
+              "options__1": {
+                "label": "Szene mit Rakete, Bär und Bauklötzen"
+              },
+              "options__2": {
+                "label": "Roboter"
+              },
+              "options__3": {
+                "label": "Geschenk"
+              },
+              "options__4": {
+                "label": "Blöcke"
+              },
+              "options__5": {
+                "label": "Rakete"
+              },
+              "options__6": {
+                "label": "Bär"
+              },
+              "options__7": {
+                "label": "Ball"
+              },
+              "options__8": {
+                "label": "Buntstifte"
+              }
+            },
+            "layout": {
+              "label": "Position der Illustration",
+              "options__1": {
+                "label": "Rechts"
+              },
+              "options__2": {
+                "label": "Links"
+              }
+            },
+            "header__13": {
+              "content": "Farben"
+            },
+            "background": {
+              "label": "Hintergrund"
+            },
+            "text_color": {
+              "label": "Text"
+            },
+            "show_dots": {
+              "label": "Punktmuster"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Diashow"
+        }
+      }
+    },
+    "story": {
+      "name": "Geschichte mit Checkliste",
+      "settings": {
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button-Text"
+        },
+        "button_link": {
+          "label": "Button-Link",
+          "info": "Leer lassen, um zum Produktanfang zurückzuscrollen."
+        },
+        "image": {
+          "label": "Bild"
+        },
+        "video": {
+          "label": "Video (wenn kein Bild vorhanden ist)"
+        },
+        "image_first": {
+          "label": "Bild links"
+        },
+        "color": {
+          "label": "Kartenfarbe"
+        },
+        "background": {
+          "label": "Hintergrund des Abschnitts"
+        }
+      },
+      "blocks": {
+        "point": {
+          "name": "Punkt der Checkliste",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Geschichte mit Checkliste"
+        }
+      }
+    },
+    "testimonials": {
+      "name": "Kundenstimmen",
+      "settings": {
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      },
+      "blocks": {
+        "quote": {
+          "name": "Kundenstimme",
+          "settings": {
+            "quote": {
+              "label": "Zitat"
+            },
+            "name": {
+              "label": "Name"
+            },
+            "role": {
+              "label": "Detail"
+            },
+            "avatar": {
+              "label": "Foto"
+            },
+            "stars": {
+              "label": "Sterne"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Kundenstimmen"
+        }
+      }
+    },
+    "trust-badges": {
+      "name": "Vertrauensabzeichen",
+      "settings": {
+        "background": {
+          "label": "Hintergrund"
+        }
+      },
+      "blocks": {
+        "badge": {
+          "name": "Badge",
+          "settings": {
+            "icon": {
+              "label": "Symbol",
+              "options__1": {
+                "label": "Lkw"
+              },
+              "options__2": {
+                "label": "Rückgabe"
+              },
+              "options__3": {
+                "label": "Schild"
+              },
+              "options__4": {
+                "label": "Herz"
+              },
+              "options__5": {
+                "label": "Geschenk"
+              },
+              "options__6": {
+                "label": "Stern"
+              },
+              "options__7": {
+                "label": "Blatt"
+              },
+              "options__8": {
+                "label": "Lächeln"
+              }
+            },
+            "title": {
+              "label": "Titel"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "color": {
+              "label": "Symbolhintergrund"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Vertrauensabzeichen"
+        }
+      }
+    },
+    "video-reviews": {
+      "name": "Videobewertungen",
+      "settings": {
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "autoplay": {
+          "label": "Stumme Vorschauen automatisch abspielen",
+          "info": "Wird nur abgespielt, wenn es sichtbar ist. Für Besucher, die reduzierte Bewegung bevorzugen, immer deaktiviert."
+        },
+        "background": {
+          "label": "Hintergrund"
+        },
+        "paragraph__6": {
+          "content": "Tipp: Lade für optimale Ergebnisse vertikale MP4-Clips (9:16) unter 30 Sekunden unter „Inhalte › Dateien“ hoch."
+        }
+      },
+      "blocks": {
+        "review": {
+          "name": "Video-Bewertung",
+          "settings": {
+            "video": {
+              "label": "Video"
+            },
+            "poster": {
+              "label": "Titelbild",
+              "info": "Optional. Standardmäßig wird das erste Videobild verwendet."
+            },
+            "name": {
+              "label": "Name"
+            },
+            "handle": {
+              "label": "Handle/Detail"
+            },
+            "quote": {
+              "label": "Bildunterschrift"
+            },
+            "stars": {
+              "label": "Sterne"
+            },
+            "product": {
+              "label": "Angezeigtes Produkt"
+            }
+          }
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Videobewertungen"
+        }
+      }
+    },
+    "video": {
+      "name": "Video",
+      "settings": {
+        "kicker": {
+          "label": "Einleitung"
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "video": {
+          "label": "Von Shopify gehostetes Video"
+        },
+        "video_url": {
+          "label": "Oder YouTube-/Vimeo-Link"
+        },
+        "cover": {
+          "label": "Titelbild"
+        },
+        "full_width": {
+          "label": "Volle Seitenbreite verwenden"
+        },
+        "frame_color": {
+          "label": "Rahmenfarbe"
+        },
+        "background": {
+          "label": "Hintergrund"
+        }
+      },
+      "presets": {
+        "presets__1": {
+          "name": "Video"
+        }
+      }
+    },
+    "wishlist-card": {
+      "name": "Wunschlistenkachel"
+    }
+  },
+  "settings_schema": {
+    "getting_started": {
+      "name": "Erste Schritte",
+      "settings": {
+        "paragraph__1": {
+          "content": "👋 Willkommen im Wunderland! Mit fünf kurzen Schritten sieht dein Shop aus wie in der Demo."
+        },
+        "header__2": {
+          "content": "1. Menüs"
+        },
+        "paragraph__3": {
+          "content": "Gehe zu „Onlineshop › Navigation › Hauptmenü“. Verknüpfe deinen Shop-Link mit „Kollektionen“ (/collections), um die illustrierte Kollektionsseite anzuzeigen, oder mit einer einzelnen Kollektion. Vorschläge: Shop, Neuheiten, Bestseller, Geschenkideen, Kollektionen. Im Header wird außerdem automatisch ein Link zu „Kollektionen“ hinzugefügt – siehe „Header › Link zu Kollektionen“."
+        },
+        "header__4": {
+          "content": "2. Kollektionen"
+        },
+        "paragraph__5": {
+          "content": "Erstelle Kollektionen wie „Bauen & MINT“, „Rollenspiele“, „Plüschfreunde“, „Draußen spielen“ und „Kunst & Basteln“. Wähle sie dann in den Abschnitten „Kategorie-Kacheln“, „Produkt-Tabs“ und „Kollektionskarten“ aus."
+        },
+        "header__6": {
+          "content": "3. Altersabzeichen"
+        },
+        "paragraph__7": {
+          "content": "„Einstellungen › Benutzerdefinierte Daten › Produkte › Definition hinzufügen“: Name „Altersgruppe“, Namespace und Schlüssel custom.age_range, Typ „Einzeiliger Text“ (z. B. 3-5, 6+). Damit werden das Altersabzeichen sowie die Filter „Nach Alter einkaufen“ und „Geschenkefinder“ versorgt."
+        },
+        "header__8": {
+          "content": "4. Filter & „Abenteuer vervollständigen“"
+        },
+        "paragraph__9": {
+          "content": "Installiere die kostenlose Shopify Search & Discovery-App. Füge Filter hinzu (Verfügbarkeit, Preis, Produkttyp, Altersgruppe, Farbe) und lege ergänzende Produkte fest, die in der Zeile „Abenteuer vervollständigen“ angezeigt werden."
+        },
+        "header__10": {
+          "content": "5. Bewertungen & Wunschliste"
+        },
+        "paragraph__11": {
+          "content": "Installiere eine Bewertungs-App (Judge.me, Okendo, Shopify Product Reviews …) – Sternebewertungen werden automatisch angezeigt. Füge ihren Block zum Abschnitt „Produktbewertungen“ hinzu. Erstelle für die Wunschliste eine Seite mit der Vorlage „page.wishlist“ und wähle sie unter „Theme-Einstellungen › Wunschliste“ aus."
+        }
+      }
+    },
+    "logo": {
+      "name": "Logo",
+      "settings": {
+        "logo": {
+          "label": "Logobild",
+          "info": "Leer lassen, um das verspielte Sternsymbol und den Shopnamen zu verwenden."
+        },
+        "logo_width": {
+          "label": "Logobreite"
+        },
+        "brand_mark_style": {
+          "label": "Markenzeichen (ohne Logo-Bild)",
+          "options__1": {
+            "label": "Korallenrotes Stern-Kachelbild"
+          },
+          "options__2": {
+            "label": "Gelbes Funkel-Kachelbild"
+          },
+          "options__3": {
+            "label": "Smiley-Kachelbild"
+          },
+          "options__4": {
+            "label": "Keine"
+          }
+        },
+        "favicon": {
+          "label": "Favicon",
+          "info": "32 × 32 px, .png empfohlen"
+        }
+      }
+    },
+    "colors": {
+      "name": "Farben",
+      "settings": {
+        "header__1": {
+          "content": "Grundpalette"
+        },
+        "color_ink": {
+          "label": "Tintenschwarz (Text, Umrisse, Schatten)"
+        },
+        "color_ink_soft": {
+          "label": "Sanftes Schwarz (Sekundärtext)"
+        },
+        "color_cream": {
+          "label": "Creme (Seitenhintergrund)"
+        },
+        "color_paper": {
+          "label": "Papier (Karten)"
+        },
+        "header__6": {
+          "content": "Verspielte Akzentfarben"
+        },
+        "color_coral": {
+          "label": "Koralle"
+        },
+        "color_yellow": {
+          "label": "Sonnengelb"
+        },
+        "color_sky": {
+          "label": "Himmelblau"
+        },
+        "color_mint": {
+          "label": "Mint"
+        },
+        "color_lavender": {
+          "label": "Lavendel"
+        },
+        "header__12": {
+          "content": "Buttons"
+        },
+        "color_button_primary_text": {
+          "label": "Buttontext (Primärfarbe Koralle)",
+          "info": "Tintenschwarz erfüllt die Anforderungen an den Farbkontrast auf Koralle. Weiß entspricht eher dem ursprünglichen Canva-Look, ist aber schwerer lesbar."
+        },
+        "color_card_button": {
+          "label": "Produktkarten-Button"
+        },
+        "color_sale": {
+          "label": "Rabattabzeichen"
+        },
+        "color_stars": {
+          "label": "Bewertungssterne"
+        }
+      }
+    },
+    "typography": {
+      "name": "Typografie",
+      "settings": {
+        "use_wonderland_fonts": {
+          "label": "Wonderland-Schriftarten verwenden (Fredoka + Nunito)",
+          "info": "Wird von Google Fonts geladen. Deaktiviere die Option, um stattdessen die Shopify-Schriftauswahl unten zu verwenden."
+        },
+        "type_header_font": {
+          "label": "Schriftart für Überschriften"
+        },
+        "type_body_font": {
+          "label": "Schriftart für Fließtext"
+        },
+        "heading_scale": {
+          "label": "Überschriftengröße"
+        },
+        "body_scale": {
+          "label": "Fließtextgröße"
+        }
+      }
+    },
+    "shape_playfulness": {
+      "name": "Form & Verspieltheit",
+      "settings": {
+        "radius_card": {
+          "label": "Eckenradius der Karte"
+        },
+        "radius_button": {
+          "label": "Eckenradius des Buttons"
+        },
+        "shadow_offset": {
+          "label": "Tiefe des kräftigen Schattens"
+        },
+        "enable_wiggle": {
+          "label": "Verspielte Hover-Animationen",
+          "info": "Für Besucher, die reduzierte Bewegung bevorzugen, immer deaktiviert."
+        }
+      }
+    },
+    "layout": {
+      "name": "Layout",
+      "settings": {
+        "page_width": {
+          "label": "Seitenbreite"
+        }
+      }
+    },
+    "product_cards": {
+      "name": "Produktkarten",
+      "settings": {
+        "card_image_ratio": {
+          "label": "Bildform",
+          "options__1": {
+            "label": "An Bild anpassen (ganzes Foto anzeigen)"
+          },
+          "options__2": {
+            "label": "Quadratisch"
+          },
+          "options__3": {
+            "label": "Hochformat"
+          },
+          "options__4": {
+            "label": "Querformat"
+          }
+        },
+        "card_image_fit": {
+          "label": "Bildanpassung",
+          "options__1": {
+            "label": "Ausfüllen"
+          },
+          "options__2": {
+            "label": "Einpassen (ideal für freigestellte Produktbilder)"
+          }
+        },
+        "card_image_bg": {
+          "label": "Farbton des Bildhintergrunds"
+        },
+        "card_show_rating": {
+          "label": "Bewertung anzeigen",
+          "info": "Verwendet das Standard-Bewertungs-Metafeld, das von den meisten Bewertungs-Apps beschrieben wird."
+        },
+        "card_show_quick_add": {
+          "label": "Button „Schnell hinzufügen“ anzeigen"
+        },
+        "card_show_secondary_image": {
+          "label": "Zweites Bild beim Darüberfahren anzeigen"
+        },
+        "card_show_vendor": {
+          "label": "Anbieter anzeigen"
+        },
+        "product_image_fit": {
+          "label": "Passform der Produktgaleriebilder",
+          "options__1": {
+            "label": "Ganzes Bild anzeigen"
+          },
+          "options__2": {
+            "label": "Rahmen füllen (zuschneiden)"
+          },
+          "options__3": {
+            "label": "An Bild anpassen"
+          }
+        }
+      }
+    },
+    "wishlist": {
+      "name": "Wunschliste",
+      "settings": {
+        "wishlist_enable": {
+          "label": "Wunschlisten-Herzen aktivieren",
+          "info": "Wird im Browser des Kunden gespeichert. Erstelle eine Seite mit der Vorlage „wishlist“ und wähle sie unten aus."
+        },
+        "wishlist_page": {
+          "label": "Wunschlistenseite"
+        }
+      }
+    },
+    "cart": {
+      "name": "Warenkorb",
+      "settings": {
+        "cart_type": {
+          "label": "Warenkorbtyp",
+          "options__1": {
+            "label": "Schublade"
+          },
+          "options__2": {
+            "label": "Seite"
+          }
+        },
+        "free_shipping_threshold": {
+          "label": "Mindestbestellwert für kostenlosen Versand",
+          "info": "In der Währung deines Shops. Zeigt einen Fortschrittsbalken im Warenkorb an. Auf 0 setzen, um ihn auszublenden."
+        },
+        "cart_show_note": {
+          "label": "Geschenknachricht aktivieren"
+        },
+        "cart_reassurance": {
+          "label": "Vertrauenshinweis"
+        }
+      }
+    },
+    "search": {
+      "name": "Suche",
+      "settings": {
+        "predictive_search_enabled": {
+          "label": "Suchvorschläge aktivieren"
+        }
+      }
+    },
+    "social_media": {
+      "name": "Soziale Medien",
+      "settings": {
+        "social_instagram_link": {
+          "label": "Instagram",
+          "placeholder": "https://instagram.com/shopify"
+        },
+        "social_facebook_link": {
+          "label": "Facebook",
+          "placeholder": "https://facebook.com/shopify"
+        },
+        "social_pinterest_link": {
+          "label": "Pinterest",
+          "placeholder": "https://pinterest.com/shopify"
+        },
+        "social_tiktok_link": {
+          "label": "TikTok",
+          "placeholder": "https://tiktok.com/@shopify"
+        },
+        "social_youtube_link": {
+          "label": "YouTube",
+          "placeholder": "https://youtube.com/shopify"
+        }
+      }
+    }
+  }
+}

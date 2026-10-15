@@ -13,7 +13,8 @@
       "color_lavender": "#c9b7f7",
       "use_wonderland_fonts": true,
       "cart_type": "drawer",
-      "free_shipping_threshold": 50
+      "free_shipping_threshold": 50,
+      "cart_reassurance": ""
     }
   }
 }

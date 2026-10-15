@@ -34,76 +34,236 @@
 
 {% schema %}
 {
-  "name": "Multicolumn",
+  "name": "t:sections.multicolumn.name",
   "class": "section-multicolumn",
   "max_blocks": 12,
   "settings": [
-    { "type": "text", "id": "kicker", "label": "Kicker" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Playtime, three ways" },
-    { "type": "richtext", "id": "text", "label": "Text" },
     {
-      "type": "select", "id": "heading_align", "label": "Heading alignment",
-      "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }],
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.multicolumn.settings.kicker.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.multicolumn.settings.heading.label",
+      "default": "Playtime, three ways"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.multicolumn.settings.text.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "t:sections.multicolumn.settings.heading_align.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.multicolumn.settings.heading_align.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.multicolumn.settings.heading_align.options__2.label"
+        }
+      ],
       "default": "left"
     },
-    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 3 },
     {
-      "type": "select", "id": "style", "label": "Style",
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.multicolumn.settings.columns.label",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:sections.multicolumn.settings.style.label",
       "options": [
-        { "value": "cards", "label": "Colored cards" },
-        { "value": "framed", "label": "Framed images" },
-        { "value": "plain", "label": "Plain" }
+        {
+          "value": "cards",
+          "label": "t:sections.multicolumn.settings.style.options__1.label"
+        },
+        {
+          "value": "framed",
+          "label": "t:sections.multicolumn.settings.style.options__2.label"
+        },
+        {
+          "value": "plain",
+          "label": "t:sections.multicolumn.settings.style.options__3.label"
+        }
       ],
       "default": "cards"
     },
     {
-      "type": "select", "id": "image_shape", "label": "Image shape",
+      "type": "select",
+      "id": "image_shape",
+      "label": "t:sections.multicolumn.settings.image_shape.label",
       "options": [
-        { "value": "landscape", "label": "Landscape" },
-        { "value": "square", "label": "Square" },
-        { "value": "circle", "label": "Circle" }
+        {
+          "value": "landscape",
+          "label": "t:sections.multicolumn.settings.image_shape.options__1.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.multicolumn.settings.image_shape.options__2.label"
+        },
+        {
+          "value": "circle",
+          "label": "t:sections.multicolumn.settings.image_shape.options__3.label"
+        }
       ],
       "default": "landscape"
     },
     {
-      "type": "select", "id": "text_align", "label": "Text alignment",
-      "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }],
+      "type": "select",
+      "id": "text_align",
+      "label": "t:sections.multicolumn.settings.text_align.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.multicolumn.settings.text_align.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.multicolumn.settings.text_align.options__2.label"
+        }
+      ],
       "default": "left"
     },
-    { "type": "checkbox", "id": "swipe_mobile", "label": "Swipe on mobile", "default": true },
-    { "type": "text", "id": "button_label", "label": "Button label" },
-    { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "color", "id": "background", "label": "Background", "default": "#ffffff" }
+    {
+      "type": "checkbox",
+      "id": "swipe_mobile",
+      "label": "t:sections.multicolumn.settings.swipe_mobile.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.multicolumn.settings.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.multicolumn.settings.button_link.label"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.multicolumn.settings.background.label",
+      "default": "#ffffff"
+    }
   ],
   "blocks": [
     {
       "type": "column",
-      "name": "Column",
+      "name": "t:sections.multicolumn.blocks.column.name",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Image" },
         {
-          "type": "select", "id": "illustration", "label": "Illustration (when no image)",
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.multicolumn.blocks.column.settings.image.label"
+        },
+        {
+          "type": "select",
+          "id": "illustration",
+          "label": "t:sections.multicolumn.blocks.column.settings.illustration.label",
           "options": [
-            { "value": "blocks", "label": "Blocks" }, { "value": "rocket", "label": "Rocket" }, { "value": "bear", "label": "Bear" },
-            { "value": "ball", "label": "Ball" }, { "value": "crayons", "label": "Crayons" }, { "value": "gift", "label": "Gift" }
+            {
+              "value": "blocks",
+              "label": "t:sections.multicolumn.blocks.column.settings.illustration.options__1.label"
+            },
+            {
+              "value": "rocket",
+              "label": "t:sections.multicolumn.blocks.column.settings.illustration.options__2.label"
+            },
+            {
+              "value": "bear",
+              "label": "t:sections.multicolumn.blocks.column.settings.illustration.options__3.label"
+            },
+            {
+              "value": "ball",
+              "label": "t:sections.multicolumn.blocks.column.settings.illustration.options__4.label"
+            },
+            {
+              "value": "crayons",
+              "label": "t:sections.multicolumn.blocks.column.settings.illustration.options__5.label"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.multicolumn.blocks.column.settings.illustration.options__6.label"
+            }
           ],
           "default": "blocks"
         },
-        { "type": "text", "id": "title", "label": "Title", "default": "Build it" },
-        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Stack, click and invent with kits made for curious hands.</p>" },
-        { "type": "text", "id": "link_label", "label": "Link label" },
-        { "type": "url", "id": "link", "label": "Link" },
-        { "type": "color", "id": "color", "label": "Card color", "default": "#aee4f5" }
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.multicolumn.blocks.column.settings.title.label",
+          "default": "Build it"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.multicolumn.blocks.column.settings.text.label",
+          "default": "<p>Stack, click and invent with kits made for curious hands.</p>"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.multicolumn.blocks.column.settings.link_label.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.multicolumn.blocks.column.settings.link.label"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "t:sections.multicolumn.blocks.column.settings.color.label",
+          "default": "#aee4f5"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Multicolumn",
+      "name": "t:sections.multicolumn.presets.presets__1.name",
       "blocks": [
-        { "type": "column", "settings": { "illustration": "blocks", "title": "Build it", "color": "#aee4f5", "link_label": "Shop building" } },
-        { "type": "column", "settings": { "illustration": "rocket", "title": "Imagine it", "text": "<p>Costumes, kitchens and spaceships for big make-believe.</p>", "color": "#ffd84d", "link_label": "Shop pretend play" } },
-        { "type": "column", "settings": { "illustration": "crayons", "title": "Create it", "text": "<p>Paints, stamps and crafts for tiny artists.</p>", "color": "#c9b7f7", "link_label": "Shop arts & crafts" } }
+        {
+          "type": "column",
+          "settings": {
+            "illustration": "blocks",
+            "title": "Build it",
+            "color": "#aee4f5",
+            "link_label": "Shop building"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "illustration": "rocket",
+            "title": "Imagine it",
+            "text": "<p>Costumes, kitchens and spaceships for big make-believe.</p>",
+            "color": "#ffd84d",
+            "link_label": "Shop pretend play"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "illustration": "crayons",
+            "title": "Create it",
+            "text": "<p>Paints, stamps and crafts for tiny artists.</p>",
+            "color": "#c9b7f7",
+            "link_label": "Shop arts & crafts"
+          }
+        }
       ]
     }
   ]
